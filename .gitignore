@@ -1,0 +1,21 @@
+# Copyrighted sources: never commit
+input/
+inbox/
+sources/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors / OS
+.~lock.*
+.DS_Store
+
+# Test output
+test-results/
+
+# Build review lists (may quote copyrighted text)
+build/

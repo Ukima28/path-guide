@@ -1,0 +1,895 @@
+{
+ "title": "TOPOGRAPHY",
+ "groups": [
+  {
+   "level": 2,
+   "range": "C00-C14",
+   "name": "LIP, ORAL CAVITY AND PHARYNX",
+   "items": [
+    {
+     "level": 3,
+     "range": "C00",
+     "name": "LIP",
+     "items": [
+      {"code": "C00.0", "terms": [{"level": "Preferred", "text": "External upper lip"}, {"level": "Related", "text": "Vermilion border of upper lip"}, {"level": "Related", "text": "Upper lip, NOS"}]},
+      {"code": "C00.1", "terms": [{"level": "Preferred", "text": "External lower lip"}, {"level": "Related", "text": "Vermilion border of lower lip"}, {"level": "Related", "text": "Lower lip, NOS"}]},
+      {"code": "C00.2", "terms": [{"level": "Preferred", "text": "External lip, NOS"}, {"level": "Related", "text": "Vermilion border of lip, NOS"}]},
+      {"code": "C00.3", "terms": [{"level": "Preferred", "text": "Mucosa of upper lip"}, {"level": "Related", "text": "Frenulum of upper lip"}, {"level": "Synonym", "text": "Inner aspect of upper lip"}]},
+      {"code": "C00.4", "terms": [{"level": "Preferred", "text": "Mucosa of lower lip"}, {"level": "Synonym", "text": "Inner aspect of lower lip"}, {"level": "Related", "text": "Frenulum of lower lip"}]},
+      {"code": "C00.5", "terms": [{"level": "Preferred", "text": "Mucosa of lip, NOS"}, {"level": "Synonym", "text": "Inner aspect of lip, NOS"}, {"level": "Synonym", "text": "Internal lip, NOS"}, {"level": "Related", "text": "Frenulum of lip, NOS"}, {"level": "Synonym", "text": "Frenulum labii, NOS"}]},
+      {"code": "C00.6", "terms": [{"level": "Preferred", "text": "Commissure of lip"}, {"level": "Related", "text": "Labial commissure"}]},
+      {"code": "C00.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of lip"}]},
+      {"code": "C00.9", "terms": [{"level": "Preferred", "text": "Lip, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C01",
+     "name": "BASE OF TONGUE",
+     "items": [
+      {"code": "C01.9", "terms": [{"level": "Preferred", "text": "Base of tongue, NOS"}, {"level": "Related", "text": "Dorsal surface of base of tongue"}, {"level": "Related", "text": "Posterior third of tongue"}, {"level": "Related", "text": "Posterior tongue, NOS"}, {"level": "Related", "text": "Root of tongue"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C02",
+     "name": "OTHER AND UNSPECIFIED PARTS OF TONGUE",
+     "items": [
+      {"code": "C02.0", "terms": [{"level": "Preferred", "text": "Dorsal surface of tongue, NOS"}, {"level": "Related", "text": "Anterior 2/3 of tongue, dorsal surface"}, {"level": "Related", "text": "Midline of tongue"}, {"level": "Related", "text": "Dorsal surface of anterior tongue"}]},
+      {"code": "C02.1", "terms": [{"level": "Preferred", "text": "Border of tongue"}, {"level": "Related", "text": "Tip of tongue"}]},
+      {"code": "C02.2", "terms": [{"level": "Preferred", "text": "Ventral surface of tongue, NOS"}, {"level": "Related", "text": "Anterior 2/3 of tongue, ventral surface"}, {"level": "Related", "text": "Frenulum linguae"}, {"level": "Related", "text": "Ventral surface of anterior tongue, NOS"}]},
+      {"code": "C02.3", "terms": [{"level": "Preferred", "text": "Anterior 2/3 of tongue, NOS"}, {"level": "Synonym", "text": "Anterior tongue, NOS"}]},
+      {"code": "C02.4", "terms": [{"level": "Preferred", "text": "Lingual tonsil"}]},
+      {"code": "C02.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of tongue"}, {"level": "Related", "text": "Junctional zone of tongue"}]},
+      {"code": "C02.9", "terms": [{"level": "Preferred", "text": "Tongue, NOS"}, {"level": "Synonym", "text": "Lingual, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C03",
+     "name": "GUM",
+     "items": [
+      {"code": "C03.0", "terms": [{"level": "Preferred", "text": "Upper gum"}, {"level": "Synonym", "text": "Maxillary gingiva"}, {"level": "Synonym", "text": "Upper alveolar mucosa"}, {"level": "Synonym", "text": "Upper alveolar ridge mucosa"}, {"level": "Synonym", "text": "Upper alveolus"}, {"level": "Synonym", "text": "Upper gingiva"}]},
+      {"code": "C03.1", "terms": [{"level": "Preferred", "text": "Lower gum"}, {"level": "Synonym", "text": "Mandibular gingiva"}, {"level": "Synonym", "text": "Lower alveolar mucosa"}, {"level": "Synonym", "text": "Lower alveolar ridge mucosa"}, {"level": "Synonym", "text": "Lower alveolus"}, {"level": "Synonym", "text": "Lower gingiva"}]},
+      {"code": "C03.9", "terms": [{"level": "Preferred", "text": "Gum, NOS"}, {"level": "Synonym", "text": "Gingiva, NOS"}, {"level": "Synonym", "text": "Alveolar mucosa, NOS"}, {"level": "Synonym", "text": "Alveolar ridge mucosa, NOS"}, {"level": "Synonym", "text": "Alveolus, NOS"}, {"level": "Related", "text": "Periodontal tissue"}, {"level": "Related", "text": "Tooth socket"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C04",
+     "name": "FLOOR OF MOUTH",
+     "items": [
+      {"code": "C04.0", "terms": [{"level": "Preferred", "text": "Anterior floor of mouth"}]},
+      {"code": "C04.1", "terms": [{"level": "Preferred", "text": "Lateral floor of mouth"}]},
+      {"code": "C04.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of floor of mouth"}]},
+      {"code": "C04.9", "terms": [{"level": "Preferred", "text": "Floor of mouth, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C05",
+     "name": "PALATE",
+     "items": [
+      {"code": "C05.0", "terms": [{"level": "Preferred", "text": "Hard palate"}]},
+      {"code": "C05.1", "terms": [{"level": "Preferred", "text": "Soft palate, NOS"}]},
+      {"code": "C05.2", "terms": [{"level": "Preferred", "text": "Uvula"}]},
+      {"code": "C05.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of palate"}, {"level": "Related", "text": "Junction of hard and soft palate"}]},
+      {"code": "C05.9", "terms": [{"level": "Preferred", "text": "Palate, NOS"}, {"level": "Synonym", "text": "Roof of mouth"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C06",
+     "name": "OTHER AND UNSPECIFIED PARTS OF MOUTH",
+     "items": [
+      {"code": "C06.0", "terms": [{"level": "Preferred", "text": "Cheek mucosa"}, {"level": "Synonym", "text": "Buccal mucosa"}, {"level": "Synonym", "text": "Internal cheek"}]},
+      {"code": "C06.1", "terms": [{"level": "Preferred", "text": "Vestibule of mouth"}, {"level": "Related", "text": "Alveolar sulcus"}, {"level": "Related", "text": "Buccal sulcus"}, {"level": "Related", "text": "Labial sulcus"}]},
+      {"code": "C06.2", "terms": [{"level": "Preferred", "text": "Retromolar area"}, {"level": "Synonym", "text": "Retromolar triangle"}, {"level": "Synonym", "text": "Retromolar trigone"}]},
+      {"code": "C06.3", "terms": [{"level": "Preferred", "text": "Minor salivary gland, NOS"}]},
+      {"code": "C06.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of other and unspecified parts of mouth"}]},
+      {"code": "C06.9", "terms": [{"level": "Preferred", "text": "Mouth, NOS"}, {"level": "Synonym", "text": "Buccal cavity"}, {"level": "Synonym", "text": "Oral cavity"}, {"level": "Synonym", "text": "Oral mucosa"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C07",
+     "name": "PAROTID GLAND",
+     "items": [
+      {"code": "C07.9", "terms": [{"level": "Preferred", "text": "Parotid gland"}, {"level": "Synonym", "text": "Parotid, NOS"}, {"level": "Related", "text": "Stensen duct"}, {"level": "Synonym", "text": "Parotid gland duct"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C08",
+     "name": "OTHER AND UNSPECIFIED MAJOR SALIVARY GLANDS",
+     "items": [
+      {"code": "C08.0", "terms": [{"level": "Preferred", "text": "Submandibular gland"}, {"level": "Synonym", "text": "Submaxillary gland"}, {"level": "Related", "text": "Wharton duct"}, {"level": "Synonym", "text": "Submaxillary gland duct"}]},
+      {"code": "C08.1", "terms": [{"level": "Preferred", "text": "Sublingual gland"}, {"level": "Related", "text": "Sublingual gland duct"}]},
+      {"code": "C08.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of major salivary glands"}]},
+      {"code": "C08.9", "terms": [{"level": "Preferred", "text": "Major salivary gland, NOS"}, {"level": "Synonym", "text": "Salivary gland, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C09",
+     "name": "TONSIL",
+     "items": [
+      {"code": "C09.0", "terms": [{"level": "Preferred", "text": "Tonsillar fossa"}]},
+      {"code": "C09.1", "terms": [{"level": "Preferred", "text": "Tonsillar pillar"}, {"level": "Synonym", "text": "Faucial pillar"}, {"level": "Synonym", "text": "Glossopalatine fold"}]},
+      {"code": "C09.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of tonsil"}]},
+      {"code": "C09.9", "terms": [{"level": "Preferred", "text": "Tonsil, NOS"}, {"level": "Synonym", "text": "Faucial tonsil"}, {"level": "Synonym", "text": "Palatine tonsil"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C10",
+     "name": "OROPHARYNX",
+     "items": [
+      {"code": "C10.0", "terms": [{"level": "Preferred", "text": "Vallecula"}]},
+      {"code": "C10.1", "terms": [{"level": "Preferred", "text": "Anterior surface of epiglottis"}]},
+      {"code": "C10.2", "terms": [{"level": "Preferred", "text": "Lateral wall of oropharynx"}, {"level": "Synonym", "text": "Lateral wall of mesopharynx"}]},
+      {"code": "C10.3", "terms": [{"level": "Preferred", "text": "Posterior wall of oropharynx"}, {"level": "Synonym", "text": "Posterior wall of mesopharynx"}]},
+      {"code": "C10.4", "terms": [{"level": "Preferred", "text": "Branchial cleft"}]},
+      {"code": "C10.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of oropharynx"}, {"level": "Related", "text": "Junctional region of oropharynx"}]},
+      {"code": "C10.9", "terms": [{"level": "Preferred", "text": "Oropharynx, NOS"}, {"level": "Synonym", "text": "Mesopharynx, NOS"}, {"level": "Synonym", "text": "Fauces, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C11",
+     "name": "NASOPHARYNX",
+     "items": [
+      {"code": "C11.0", "terms": [{"level": "Preferred", "text": "Superior wall of nasopharynx"}, {"level": "Synonym", "text": "Roof of nasopharynx"}]},
+      {"code": "C11.1", "terms": [{"level": "Preferred", "text": "Posterior wall of nasopharynx"}, {"level": "Related", "text": "Adenoid"}, {"level": "Synonym", "text": "Pharyngeal tonsil"}]},
+      {"code": "C11.2", "terms": [{"level": "Preferred", "text": "Lateral wall of nasopharynx"}, {"level": "Related", "text": "Fossa of Rosenmuller"}]},
+      {"code": "C11.3", "terms": [{"level": "Preferred", "text": "Anterior wall of nasopharynx"}, {"level": "Related", "text": "Nasopharyngeal surface of soft palate"}, {"level": "Related", "text": "Pharyngeal fornix"}, {"level": "Related", "text": "Choana"}, {"level": "Related", "text": "Posterior margin of nasal septum"}]},
+      {"code": "C11.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of nasopharynx"}]},
+      {"code": "C11.9", "terms": [{"level": "Preferred", "text": "Nasopharynx, NOS"}, {"level": "Related", "text": "Nasopharyngeal wall"}, {"level": "Related", "text": "Postnasal space"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C12",
+     "name": "PYRIFORM SINUS",
+     "items": [
+      {"code": "C12.9", "terms": [{"level": "Preferred", "text": "Pyriform sinus"}, {"level": "Synonym", "text": "Piriform sinus"}, {"level": "Synonym", "text": "Pyriform fossa"}, {"level": "Synonym", "text": "Piriform fossa"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C13",
+     "name": "HYPOPHARYNX",
+     "items": [
+      {"code": "C13.0", "terms": [{"level": "Preferred", "text": "Postcricoid region"}, {"level": "Related", "text": "Cricopharynx"}, {"level": "Related", "text": "Cricoid, NOS"}]},
+      {"code": "C13.1", "terms": [{"level": "Preferred", "text": "Hypopharyngeal aspect of aryepiglottic fold"}, {"level": "Related", "text": "Aryepiglottic fold, NOS"}, {"level": "Related", "text": "Arytenoid fold"}]},
+      {"code": "C13.2", "terms": [{"level": "Preferred", "text": "Posterior wall of hypopharynx"}]},
+      {"code": "C13.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of hypopharynx"}]},
+      {"code": "C13.9", "terms": [{"level": "Preferred", "text": "Hypopharynx, NOS"}, {"level": "Related", "text": "Hypopharyngeal wall"}, {"level": "Related", "text": "Laryngopharynx"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C14",
+     "name": "OTHER AND ILL-DEFINED SITES IN LIP, ORAL CAVITY AND PHARYNX",
+     "items": [
+      {"code": "C14.0", "terms": [{"level": "Preferred", "text": "Pharynx, NOS"}, {"level": "Related", "text": "Pharyngeal wall, NOS"}, {"level": "Synonym", "text": "Wall of pharynx, NOS"}, {"level": "Related", "text": "Lateral wall of pharynx, NOS"}, {"level": "Related", "text": "Posterior wall of pharynx, NOS"}, {"level": "Related", "text": "Retropharynx"}, {"level": "Related", "text": "Throat"}]},
+      {"code": "C14.2", "terms": [{"level": "Preferred", "text": "Waldeyer ring"}]},
+      {"code": "C14.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of lip, oral cavity and pharynx"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C15-C26",
+   "name": "DIGESTIVE ORGANS",
+   "items": [
+    {
+     "level": 3,
+     "range": "C15",
+     "name": "Oesophagus",
+     "items": [
+      {"code": "C15.0", "terms": [{"level": "Preferred", "text": "Cervical oesophagus"}]},
+      {"code": "C15.1", "terms": [{"level": "Preferred", "text": "Thoracic oesophagus"}]},
+      {"code": "C15.2", "terms": [{"level": "Preferred", "text": "Abdominal oesophagus"}]},
+      {"code": "C15.3", "terms": [{"level": "Preferred", "text": "Upper third of oesophagus"}, {"level": "Synonym", "text": "Proximal third of oesophagus"}]},
+      {"code": "C15.4", "terms": [{"level": "Preferred", "text": "Middle third of oesophagus"}]},
+      {"code": "C15.5", "terms": [{"level": "Preferred", "text": "Lower third of oesophagus"}, {"level": "Synonym", "text": "Distal third of oesophagus"}]},
+      {"code": "C15.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of oesophagus"}]},
+      {"code": "C15.9", "terms": [{"level": "Preferred", "text": "Oesophagus, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C16",
+     "name": "STOMACH",
+     "items": [
+      {"code": "C16.0", "terms": [{"level": "Preferred", "text": "Cardia, NOS"}, {"level": "Synonym", "text": "Gastric cardia"}]},
+      {"code": "C16.1", "terms": [{"level": "Preferred", "text": "Fundus of stomach"}, {"level": "Synonym", "text": "Gastric fundus"}]},
+      {"code": "C16.2", "terms": [{"level": "Preferred", "text": "Body of stomach"}, {"level": "Synonym", "text": "Corpus of stomach"}, {"level": "Synonym", "text": "Gastric corpus"}]},
+      {"code": "C16.3", "terms": [{"level": "Preferred", "text": "Gastric antrum"}, {"level": "Synonym", "text": "Antrum of stomach"}, {"level": "Synonym", "text": "Pyloric antrum"}]},
+      {"code": "C16.4", "terms": [{"level": "Preferred", "text": "Pylorus"}, {"level": "Synonym", "text": "Pyloric canal"}, {"level": "Related", "text": "Prepylorus"}]},
+      {"code": "C16.5", "terms": [{"level": "Preferred", "text": "Lesser curvature of stomach, NOS"}]},
+      {"code": "C16.6", "terms": [{"level": "Preferred", "text": "Greater curvature of stomach, NOS"}]},
+      {"code": "C16.7", "terms": [{"level": "Preferred", "text": "Cardio-oesophageal junction"}, {"level": "Synonym", "text": "Oesophagogastric junction"}, {"level": "Synonym", "text": "Gastro-oesophageal junction"}]},
+      {"code": "C16.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of stomach"}, {"level": "Related", "text": "Anterior wall of stomach, NOS"}, {"level": "Related", "text": "Posterior wall of stomach, NOS"}]},
+      {"code": "C16.9", "terms": [{"level": "Preferred", "text": "Stomach, NOS"}, {"level": "Synonym", "text": "Gastric, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C17",
+     "name": "SMALL INTESTINE",
+     "items": [
+      {"code": "C17.0", "terms": [{"level": "Preferred", "text": "Duodenum"}]},
+      {"code": "C17.1", "terms": [{"level": "Preferred", "text": "Jejunum"}]},
+      {"code": "C17.2", "terms": [{"level": "Preferred", "text": "Ileum"}]},
+      {"code": "C17.3", "terms": [{"level": "Preferred", "text": "Meckel diverticulum"}]},
+      {"code": "C17.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of small intestine"}]},
+      {"code": "C17.9", "terms": [{"level": "Preferred", "text": "Small intestine, NOS"}, {"level": "Synonym", "text": "Small bowel, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C18",
+     "name": "COLON",
+     "items": [
+      {"code": "C18.0", "terms": [{"level": "Preferred", "text": "Caecum"}, {"level": "Related", "text": "Ileocaecal valve"}, {"level": "Related", "text": "Ileocaecal junction"}]},
+      {"code": "C18.1", "terms": [{"level": "Preferred", "text": "Appendix"}]},
+      {"code": "C18.2", "terms": [{"level": "Preferred", "text": "Ascending colon"}, {"level": "Synonym", "text": "Right colon"}]},
+      {"code": "C18.3", "terms": [{"level": "Preferred", "text": "Hepatic flexure of colon"}]},
+      {"code": "C18.4", "terms": [{"level": "Preferred", "text": "Transverse colon"}]},
+      {"code": "C18.5", "terms": [{"level": "Preferred", "text": "Splenic flexure of colon"}]},
+      {"code": "C18.6", "terms": [{"level": "Preferred", "text": "Descending colon"}, {"level": "Synonym", "text": "Left colon"}]},
+      {"code": "C18.7", "terms": [{"level": "Preferred", "text": "Sigmoid colon"}, {"level": "Synonym", "text": "Sigmoid, NOS"}, {"level": "Synonym", "text": "Sigmoid flexure of colon"}, {"level": "Synonym", "text": "Pelvic colon"}]},
+      {"code": "C18.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of colon"}]},
+      {"code": "C18.9", "terms": [{"level": "Preferred", "text": "Colon, NOS"}, {"level": "Synonym", "text": "Large intestine"}, {"level": "Synonym", "text": "Large bowel, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C19",
+     "name": "RECTOSIGMOID JUNCTION",
+     "items": [
+      {"code": "C19.9", "terms": [{"level": "Preferred", "text": "Rectosigmoid junction"}, {"level": "Synonym", "text": "Rectosigmoid, NOS"}, {"level": "Synonym", "text": "Rectosigmoid colon"}, {"level": "Related", "text": "Colon and rectum"}, {"level": "Related", "text": "Pelvirectal junction"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C20",
+     "name": "RECTUM",
+     "items": [
+      {"code": "C20.9", "terms": [{"level": "Preferred", "text": "Rectum, NOS"}, {"level": "Related", "text": "Rectal ampulla"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C21",
+     "name": "ANUS AND ANAL CANAL",
+     "items": [
+      {"code": "C21.0", "terms": [{"level": "Preferred", "text": "Anus, NOS"}]},
+      {"code": "C21.1", "terms": [{"level": "Preferred", "text": "Anal canal"}, {"level": "Related", "text": "Anal sphincter"}]},
+      {"code": "C21.2", "terms": [{"level": "Preferred", "text": "Cloacogenic zone"}]},
+      {"code": "C21.3", "terms": [{"level": "Preferred", "text": "Perianal skin"}, {"level": "Related", "text": "Skin of anus"}]},
+      {"code": "C21.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of rectum, anus and anal canal"}, {"level": "Related", "text": "Anorectal junction"}, {"level": "Related", "text": "Anorectum"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C22",
+     "name": "LIVER AND INTRAHEPATIC BILE DUCTS",
+     "items": [
+      {"code": "C22.0", "terms": [{"level": "Preferred", "text": "Liver"}, {"level": "Synonym", "text": "Hepatic, NOS"}]},
+      {"code": "C22.1", "terms": [{"level": "Preferred", "text": "Intrahepatic bile duct"}, {"level": "Related", "text": "Biliary canaliculus"}, {"level": "Related", "text": "Cholangiole"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C23",
+     "name": "GALLBLADDER",
+     "items": [
+      {"code": "C23.9", "terms": [{"level": "Preferred", "text": "Gallbladder"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C24",
+     "name": "OTHER AND UNSPECIFIED PARTS OF BILIARY TRACT",
+     "items": [
+      {"code": "C24.0", "terms": [{"level": "Preferred", "text": "Extrahepatic bile duct, NOS"}, {"level": "Synonym", "text": "Bile duct, NOS"}, {"level": "Synonym", "text": "Biliary duct, NOS"}]},
+      {"code": "C24.1", "terms": [{"level": "Preferred", "text": "Ampulla of Vater"}, {"level": "Related", "text": "Periampullary"}, {"level": "Related", "text": "Sphincter of Oddi"}]},
+      {"code": "C24.2", "terms": [{"level": "Preferred", "text": "Distal extrahepatic bile duct"}, {"level": "Related", "text": "Common bile duct"}, {"level": "Synonym", "text": "Common duct"}, {"level": "Related", "text": "Choledochal duct"}]},
+      {"code": "C24.3", "terms": [{"level": "Preferred", "text": "Proximal extrahepatic bile duct"}, {"level": "Related", "text": "Perihilar extrahepatic bile duct"}, {"level": "Related", "text": "Klatskin tumour"}, {"level": "Related", "text": "Hepatic bile duct, NOS"}, {"level": "Synonym", "text": "Hepatic duct, NOS"}, {"level": "Related", "text": "Right hepatic bile duct"}, {"level": "Related", "text": "Left hepatic bile duct"}, {"level": "Related", "text": "Common hepatic bile duct"}]},
+      {"code": "C24.4", "terms": [{"level": "Preferred", "text": "Cystic bile duct"}, {"level": "Synonym", "text": "Cystic duct"}]},
+      {"code": "C24.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of biliary tract"}]},
+      {"code": "C24.9", "terms": [{"level": "Preferred", "text": "Biliary tract, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C25",
+     "name": "PANCREAS",
+     "items": [
+      {"code": "C25.0", "terms": [{"level": "Preferred", "text": "Head of pancreas"}]},
+      {"code": "C25.1", "terms": [{"level": "Preferred", "text": "Body of pancreas"}]},
+      {"code": "C25.2", "terms": [{"level": "Preferred", "text": "Tail of pancreas"}]},
+      {"code": "C25.3", "terms": [{"level": "Preferred", "text": "Pancreatic duct"}, {"level": "Related", "text": "Duct of Santorini"}, {"level": "Related", "text": "Duct of Wirsung"}]},
+      {"code": "C25.4", "terms": [{"level": "Preferred", "text": "Islets of Langerhans"}, {"level": "Synonym", "text": "Islands of Langerhans"}, {"level": "Synonym", "text": "Endocrine pancreas"}]},
+      {"code": "C25.7", "terms": [{"level": "Preferred", "text": "Other specified parts of pancreas"}, {"level": "Related", "text": "Neck of pancreas"}]},
+      {"code": "C25.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of pancreas"}]},
+      {"code": "C25.9", "terms": [{"level": "Preferred", "text": "Pancreas, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C26",
+     "name": "OTHER AND ILL-DEFINED DIGESTIVE ORGANS",
+     "items": [
+      {"code": "C26.0", "terms": [{"level": "Preferred", "text": "Intestinal tract, NOS"}, {"level": "Synonym", "text": "Bowel, NOS"}, {"level": "Synonym", "text": "Intestine, NOS"}]},
+      {"code": "C26.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of digestive system"}]},
+      {"code": "C26.9", "terms": [{"level": "Preferred", "text": "Gastrointestinal tract, NOS"}, {"level": "Related", "text": "Alimentary tract, NOS"}, {"level": "Related", "text": "Digestive organs, NOS"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C30-C39",
+   "name": "RESPIRATORY SYSTEM AND INTRATORACIC ORGANS",
+   "items": [
+    {
+     "level": 3,
+     "range": "C30",
+     "name": "NASAL CAVITY AND MIDDLE EAR",
+     "items": [
+      {"code": "C30.0", "terms": [{"level": "Preferred", "text": "Nasal cavity"}, {"level": "Synonym", "text": "Internal nose"}, {"level": "Related", "text": "Naris"}, {"level": "Related", "text": "Nasal cartilage"}, {"level": "Related", "text": "Nasal mucosa"}, {"level": "Related", "text": "Nasal septum, NOS"}, {"level": "Related", "text": "Nasal turbinate"}, {"level": "Related", "text": "Nostril"}, {"level": "Related", "text": "Vestibule of nose"}]},
+      {"code": "C30.1", "terms": [{"level": "Preferred", "text": "Middle ear"}, {"level": "Related", "text": "Inner ear"}, {"level": "Related", "text": "Auditory tube"}, {"level": "Related", "text": "Eustachian tube"}, {"level": "Related", "text": "Mastoid antrum"}, {"level": "Related", "text": "Tympanic cavity"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C31",
+     "name": "ACCESSORY SINUSES",
+     "items": [
+      {"code": "C31.0", "terms": [{"level": "Preferred", "text": "Maxillary sinus"}, {"level": "Synonym", "text": "Maxillary antrum"}, {"level": "Synonym", "text": "Antrum, NOS"}]},
+      {"code": "C31.1", "terms": [{"level": "Preferred", "text": "Ethmoid sinus"}]},
+      {"code": "C31.2", "terms": [{"level": "Preferred", "text": "Frontal sinus"}]},
+      {"code": "C31.3", "terms": [{"level": "Preferred", "text": "Sphenoid sinus"}]},
+      {"code": "C31.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of accessory sinuses"}]},
+      {"code": "C31.9", "terms": [{"level": "Preferred", "text": "Accessory sinus, NOS"}, {"level": "Synonym", "text": "Accessory nasal sinus"}, {"level": "Synonym", "text": "Paranasal sinus"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C32",
+     "name": "LARYNX",
+     "items": [
+      {"code": "C32.0", "terms": [{"level": "Preferred", "text": "Glottis"}, {"level": "Related", "text": "Intrinsic larynx"}, {"level": "Related", "text": "Laryngeal commissure"}, {"level": "Related", "text": "Vocal cord, NOS"}, {"level": "Synonym", "text": "True vocal cord"}, {"level": "Synonym", "text": "True cord"}]},
+      {"code": "C32.1", "terms": [{"level": "Preferred", "text": "Supraglottis"}, {"level": "Related", "text": "Epiglottis, NOS"}, {"level": "Related", "text": "Extrinsic larynx"}, {"level": "Related", "text": "Laryngeal aspect of aryepiglottic fold"}, {"level": "Related", "text": "Posterior surface of epiglottis"}, {"level": "Related", "text": "Ventricular band of larynx"}, {"level": "Synonym", "text": "False vocal cord"}, {"level": "Synonym", "text": "False cord"}]},
+      {"code": "C32.2", "terms": [{"level": "Preferred", "text": "Subglottis"}]},
+      {"code": "C32.3", "terms": [{"level": "Preferred", "text": "Laryngeal cartilage"}, {"level": "Related", "text": "Arytenoid cartilage"}, {"level": "Related", "text": "Cricoid cartilage"}, {"level": "Related", "text": "Cuneiform cartilage"}, {"level": "Related", "text": "Thyroid cartilage"}]},
+      {"code": "C32.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of larynx"}]},
+      {"code": "C32.9", "terms": [{"level": "Preferred", "text": "Larynx, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C33",
+     "name": "TRACHEA",
+     "items": [
+      {"code": "C33.9", "terms": [{"level": "Preferred", "text": "Trachea"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C34",
+     "name": "BRONCHUS AND LUNG",
+     "items": [
+      {"code": "C34.0", "terms": [{"level": "Preferred", "text": "Main bronchus"}, {"level": "Related", "text": "Carina"}, {"level": "Related", "text": "Hilus of lung"}]},
+      {"code": "C34.1", "terms": [{"level": "Preferred", "text": "Upper lobe, lung"}, {"level": "Related", "text": "Lingula of lung"}, {"level": "Related", "text": "Upper lobe, bronchus"}]},
+      {"code": "C34.2", "terms": [{"level": "Preferred", "text": "Middle lobe, lung"}, {"level": "Related", "text": "Middle lobe, bronchus"}]},
+      {"code": "C34.3", "terms": [{"level": "Preferred", "text": "Lower lobe, lung"}, {"level": "Related", "text": "Lower lobe, bronchus"}]},
+      {"code": "C34.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of lung"}]},
+      {"code": "C34.9", "terms": [{"level": "Preferred", "text": "Lung, NOS"}, {"level": "Related", "text": "Bronchus, NOS"}, {"level": "Related", "text": "Bronchiole"}, {"level": "Related", "text": "Bronchogenic"}, {"level": "Related", "text": "Pulmonary, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C37",
+     "name": "THYMUS",
+     "items": [
+      {"code": "C37.9", "terms": [{"level": "Preferred", "text": "Thymus"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C38",
+     "name": "HEART, MEDIASTINUM, AND PLEURA",
+     "items": [
+      {"code": "C38.0", "terms": [{"level": "Preferred", "text": "Heart"}, {"level": "Related", "text": "Endocardium"}, {"level": "Related", "text": "Epicardium"}, {"level": "Related", "text": "Myocardium"}, {"level": "Related", "text": "Pericardium"}, {"level": "Related", "text": "Cardiac ventricle"}, {"level": "Related", "text": "Cardiac atrium"}]},
+      {"code": "C38.1", "terms": [{"level": "Preferred", "text": "Anterior mediastinum"}]},
+      {"code": "C38.2", "terms": [{"level": "Preferred", "text": "Posterior mediastinum"}]},
+      {"code": "C38.3", "terms": [{"level": "Preferred", "text": "Mediastinum, NOS"}]},
+      {"code": "C38.4", "terms": [{"level": "Preferred", "text": "Pleura, NOS"}, {"level": "Related", "text": "Parietal pleura"}, {"level": "Related", "text": "Visceral pleura"}]},
+      {"code": "C38.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of heart, mediastinum and pleura"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C39",
+     "name": "OTHER AND ILL-DEFINED SITES WITHIN RESPIRATORY SYSTEM AND INTRATHORACIC ORGANS",
+     "items": [
+      {"code": "C39.0", "terms": [{"level": "Preferred", "text": "Upper respiratory tract, NOS"}]},
+      {"code": "C39.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of respiratory system and intrathoracic organs"}]},
+      {"code": "C39.9", "terms": [{"level": "Preferred", "text": "Ill-defined sites within respiratory system"}, {"level": "Synonym", "text": "Respiratory tract, NOS"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C40-C41",
+   "name": "BONES, JOINTS and ARTICULAR CARTILAGE",
+   "items": [
+    {
+     "level": 3,
+     "range": "C40",
+     "name": "BONES, JOINTS AND ARTICULAR CARTILAGE OF LIMBS",
+     "items": [
+      {"code": "C40.0", "terms": [{"level": "Preferred", "text": "Long bones of upper limb, scapula and associated joints"}, {"level": "Related", "text": "Acromioclavicular joint"}, {"level": "Related", "text": "Bone of arm"}, {"level": "Related", "text": "Bone of forearm"}, {"level": "Related", "text": "Bone of shoulder"}, {"level": "Related", "text": "Elbow joint"}, {"level": "Related", "text": "Humerus"}, {"level": "Related", "text": "Radius"}, {"level": "Related", "text": "Scapula"}, {"level": "Related", "text": "Shoulder girdle"}, {"level": "Related", "text": "Shoulder joint"}, {"level": "Related", "text": "Ulna"}]},
+      {"code": "C40.1", "terms": [{"level": "Preferred", "text": "Short bones of upper limb and associated joints"}, {"level": "Related", "text": "Bone of finger"}, {"level": "Related", "text": "Bone of hand"}, {"level": "Related", "text": "Bone of thumb"}, {"level": "Related", "text": "Bone of wrist"}, {"level": "Related", "text": "Carpal bone"}, {"level": "Related", "text": "Hand joint"}, {"level": "Related", "text": "Metacarpal bone"}, {"level": "Related", "text": "Phalanx of hand"}, {"level": "Related", "text": "Wrist joint"}]},
+      {"code": "C40.2", "terms": [{"level": "Preferred", "text": "Long bones of lower limb and associated joints"}, {"level": "Related", "text": "Bone of leg"}, {"level": "Related", "text": "Femur"}, {"level": "Related", "text": "Fibula"}, {"level": "Related", "text": "Knee joint, NOS"}, {"level": "Related", "text": "Semilunar cartilage"}, {"level": "Synonym", "text": "Lateral meniscus of knee joint"}, {"level": "Synonym", "text": "Medial meniscus of knee joint"}, {"level": "Related", "text": "Tibia"}]},
+      {"code": "C40.3", "terms": [{"level": "Preferred", "text": "Short bones of lower limb and associated joints"}, {"level": "Related", "text": "Ankle joint"}, {"level": "Related", "text": "Bone of ankle"}, {"level": "Related", "text": "Bone of foot"}, {"level": "Related", "text": "Bone of heel"}, {"level": "Related", "text": "Bone of toe"}, {"level": "Related", "text": "Foot joint"}, {"level": "Related", "text": "Metatarsal bone"}, {"level": "Related", "text": "Patella"}, {"level": "Related", "text": "Phalanx of foot"}, {"level": "Related", "text": "Tarsal bone"}]},
+      {"code": "C40.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of bones, joints and articular cartilage of limbs"}]},
+      {"code": "C40.9", "terms": [{"level": "Preferred", "text": "Bone of limb, NOS"}, {"level": "Related", "text": "Cartilage of limb, NOS"}, {"level": "Related", "text": "Joint of limb, NOS"}, {"level": "Related", "text": "Articular cartilage of limb, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C41",
+     "name": "BONES, JOINTS AND ARTICULAR CARTILAGE OF OTHER AND UNSPECIFIED SITES",
+     "items": [
+      {"code": "C41.0", "terms": [{"level": "Preferred", "text": "Bones of skull and face and associated joints"}, {"level": "Related", "text": "Calvarium"}, {"level": "Related", "text": "Cranial bone"}, {"level": "Related", "text": "Ethmoid bone"}, {"level": "Related", "text": "Facial bone"}, {"level": "Related", "text": "Frontal bone"}, {"level": "Related", "text": "Hyoid bone"}, {"level": "Related", "text": "Maxilla"}, {"level": "Synonym", "text": "Upper jaw bone"}, {"level": "Related", "text": "Nasal bone"}, {"level": "Related", "text": "Occipital bone"}, {"level": "Related", "text": "Orbital bone"}, {"level": "Related", "text": "Parietal bone"}, {"level": "Related", "text": "Skull, NOS"}, {"level": "Related", "text": "Sphenoid bone"}, {"level": "Related", "text": "Temporal bone"}, {"level": "Related", "text": "Zygomatic bone"}]},
+      {"code": "C41.1", "terms": [{"level": "Preferred", "text": "Mandible"}, {"level": "Synonym", "text": "Jaw bone, NOS"}, {"level": "Synonym", "text": "Lower jaw bone"}, {"level": "Related", "text": "Temporomandibular joint"}]},
+      {"code": "C41.2", "terms": [{"level": "Preferred", "text": "Vertebral column"}, {"level": "Related", "text": "Atlas"}, {"level": "Related", "text": "Axis"}, {"level": "Related", "text": "Bone of back"}, {"level": "Related", "text": "Intervertebral disc"}, {"level": "Related", "text": "Nucleus pulposus"}, {"level": "Related", "text": "Spinal column"}, {"level": "Related", "text": "Spine"}, {"level": "Related", "text": "Vertebra"}]},
+      {"code": "C41.3", "terms": [{"level": "Preferred", "text": "Rib, sternum, clavicle and associated joints"}, {"level": "Related", "text": "Costal cartilage"}, {"level": "Related", "text": "Costovertebral joint"}, {"level": "Related", "text": "Sternocostal joint"}]},
+      {"code": "C41.4", "terms": [{"level": "Preferred", "text": "Pelvic bones, sacrum, coccyx and associated joints"}, {"level": "Related", "text": "Acetabulum"}, {"level": "Related", "text": "Bone of hip"}, {"level": "Related", "text": "Coccyx"}, {"level": "Related", "text": "Hip joint"}, {"level": "Related", "text": "Ilium"}, {"level": "Related", "text": "Innominate bone"}, {"level": "Related", "text": "Ischium"}, {"level": "Related", "text": "Pelvic bone"}, {"level": "Related", "text": "Pubic bone"}, {"level": "Related", "text": "Sacrum"}, {"level": "Related", "text": "Symphysis pubis"}]},
+      {"code": "C41.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of bones, joints and articular cartilage"}]},
+      {"code": "C41.9", "terms": [{"level": "Preferred", "text": "Bone, NOS"}, {"level": "Related", "text": "Joint, NOS"}, {"level": "Related", "text": "Cartilage, NOS"}, {"level": "Related", "text": "Skeletal bone"}, {"level": "Related", "text": "Articular cartilage, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C42",
+     "name": "HAEMATOPOIETIC AND RETICULOENDOTHELIAL SYSTEMS",
+     "items": [
+      {"code": "C42.0", "terms": [{"level": "Preferred", "text": "Blood"}]},
+      {"code": "C42.1", "terms": [{"level": "Preferred", "text": "Bone marrow"}]},
+      {"code": "C42.2", "terms": [{"level": "Preferred", "text": "Spleen"}]},
+      {"code": "C42.3", "terms": [{"level": "Preferred", "text": "Reticuloendothelial system, NOS"}]},
+      {"code": "C42.4", "terms": [{"level": "Preferred", "text": "Haematopoietic system, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C44",
+     "name": "SKIN",
+     "items": [
+      {"code": "C44.0", "terms": [{"level": "Preferred", "text": "Skin of lip, NOS"}, {"level": "Related", "text": "Skin of lower lip"}, {"level": "Related", "text": "Skin of upper lip"}]},
+      {"code": "C44.1", "terms": [{"level": "Preferred", "text": "Eyelid"}, {"level": "Synonym", "text": "Lid, NOS"}, {"level": "Synonym", "text": "Palpebra"}, {"level": "Related", "text": "Canthus, NOS"}, {"level": "Related", "text": "Inner canthus"}, {"level": "Related", "text": "Lower lid"}, {"level": "Related", "text": "Meibomian gland"}, {"level": "Related", "text": "Outer canthus"}, {"level": "Related", "text": "Upper lid"}]},
+      {"code": "C44.2", "terms": [{"level": "Preferred", "text": "External ear"}, {"level": "Related", "text": "Auricle, NOS"}, {"level": "Synonym", "text": "Pinna"}, {"level": "Related", "text": "Ceruminal gland"}, {"level": "Related", "text": "Concha"}, {"level": "Related", "text": "Ear, NOS"}, {"level": "Related", "text": "Ear lobule"}, {"level": "Synonym", "text": "Earlobe"}, {"level": "Related", "text": "External auditory canal"}, {"level": "Synonym", "text": "Auditory canal, NOS"}, {"level": "Synonym", "text": "Auricular canal, NOS"}, {"level": "Synonym", "text": "External auricular canal"}, {"level": "Synonym", "text": "Ear canal"}, {"level": "Synonym", "text": "External auditory meatus"}, {"level": "Related", "text": "Helix"}, {"level": "Related", "text": "Skin of auricle"}, {"level": "Synonym", "text": "Skin of ear, NOS"}, {"level": "Related", "text": "Tragus"}]},
+      {"code": "C44.3", "terms": [{"level": "Preferred", "text": "Skin of other and unspecified parts of face"}, {"level": "Related list", "text": "Skin of:"}, {"level": "Bullet", "text": "cheek", "parent": 1}, {"level": "Bullet", "text": "chin", "parent": 1}, {"level": "Bullet", "text": "face", "parent": 1}, {"level": "Bullet", "text": "forehead", "parent": 1}, {"level": "Bullet", "text": "jaw", "parent": 1}, {"level": "Bullet", "text": "nose", "parent": 1}, {"level": "Bullet", "text": "temple", "parent": 1}, {"level": "Related", "text": "Ala nasi"}, {"level": "Related", "text": "Chin, NOS"}, {"level": "Related", "text": "Columnella"}, {"level": "Related", "text": "Eyebrow"}, {"level": "Synonym", "text": "Brow"}, {"level": "Related", "text": "External cheek"}, {"level": "Related", "text": "External nose"}, {"level": "Related", "text": "Forehead, NOS"}, {"level": "Related", "text": "Temple, NOS"}, {"level": "Related", "text": "Skin of head, NOS"}]},
+      {"code": "C44.4", "terms": [{"level": "Preferred", "text": "Skin of scalp and neck"}, {"level": "Related", "text": "Skin of neck"}, {"level": "Related", "text": "Skin of scalp"}, {"level": "Synonym", "text": "Scalp, NOS"}, {"level": "Related", "text": "Skin of cervical region"}, {"level": "Related", "text": "Skin of supraclavicular region"}]},
+      {"code": "C44.5", "terms": [{"level": "Preferred", "text": "Skin of trunk"}, {"level": "Related list", "text": "Skin of:"}, {"level": "Bullet", "text": "abdomen", "parent": 1}, {"level": "Bullet", "text": "abdominal wall", "parent": 1}, {"level": "Bullet", "text": "axilla", "parent": 1}, {"level": "Bullet", "text": "back", "parent": 1}, {"level": "Bullet", "text": "breast", "parent": 1}, {"level": "Bullet", "text": "buttock", "parent": 1}, {"level": "Bullet", "text": "chest", "parent": 1}, {"level": "Bullet", "text": "chest wall", "parent": 1}, {"level": "Bullet", "text": "flank", "parent": 1}, {"level": "Bullet", "text": "groin", "parent": 1}, {"level": "Bullet", "text": "perineum", "parent": 1}, {"level": "Bullet", "text": "thoracic wall", "parent": 1}, {"level": "Bullet", "text": "thorax", "parent": 1}, {"level": "Bullet", "text": "trunk", "parent": 1}, {"level": "Bullet", "text": "umbilicus", "parent": 1}, {"level": "Bullet", "text": "gluteal region", "parent": 1}, {"level": "Bullet", "text": "infraclavicular region", "parent": 1}, {"level": "Bullet", "text": "inguinal region", "parent": 1}, {"level": "Bullet", "text": "sacrococcygeal region", "parent": 1}, {"level": "Bullet", "text": "scapular region", "parent": 1}, {"level": "Related", "text": "Umbilicus, NOS"}]},
+      {"code": "C44.6", "terms": [{"level": "Preferred", "text": "Skin of upper limb and shoulder"}, {"level": "Related list", "text": "Skin of:"}, {"level": "Bullet", "text": "antecubital space", "parent": 1}, {"level": "Bullet", "text": "arm", "parent": 1}, {"level": "Bullet", "text": "elbow", "parent": 1}, {"level": "Bullet", "text": "finger", "parent": 1}, {"level": "Bullet", "text": "forearm", "parent": 1}, {"level": "Bullet", "text": "hand", "parent": 1}, {"level": "Bullet", "text": "palm", "parent": 1}, {"level": "Bullet", "text": "shoulder", "parent": 1}, {"level": "Bullet", "text": "thumb", "parent": 1}, {"level": "Bullet", "text": "upper limb", "parent": 1}, {"level": "Bullet", "text": "wrist", "parent": 1}, {"level": "Related", "text": "Finger nail"}, {"level": "Related", "text": "Palmar skin"}]},
+      {"code": "C44.7", "terms": [{"level": "Preferred", "text": "Skin of lower limb and hip"}, {"level": "Related list", "text": "Skin of:"}, {"level": "Bullet", "text": "ankle", "parent": 1}, {"level": "Bullet", "text": "calf", "parent": 1}, {"level": "Bullet", "text": "foot", "parent": 1}, {"level": "Bullet", "text": "heel", "parent": 1}, {"level": "Bullet", "text": "hip", "parent": 1}, {"level": "Bullet", "text": "knee", "parent": 1}, {"level": "Bullet", "text": "leg", "parent": 1}, {"level": "Bullet", "text": "lower limb", "parent": 1}, {"level": "Bullet", "text": "popliteal space", "parent": 1}, {"level": "Bullet", "text": "thigh", "parent": 1}, {"level": "Bullet", "text": "toe", "parent": 1}, {"level": "Related", "text": "Plantar skin"}, {"level": "Related", "text": "Sole of foot"}, {"level": "Related", "text": "Toe nail"}]},
+      {"code": "C44.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of skin"}]},
+      {"code": "C44.9", "terms": [{"level": "Preferred", "text": "Skin, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C47",
+     "name": "PERIPHERAL NERVES AND AUTONOMIC NERVOUS SYSTEM",
+     "items": [
+      {"code": "C47.0", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of head, face, and neck"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "cheek", "parent": 1}, {"level": "Bullet", "text": "chin", "parent": 1}, {"level": "Bullet", "text": "face", "parent": 1}, {"level": "Bullet", "text": "forehead", "parent": 1}, {"level": "Bullet", "text": "head", "parent": 1}, {"level": "Bullet", "text": "neck", "parent": 1}, {"level": "Bullet", "text": "scalp", "parent": 1}, {"level": "Bullet", "text": "temple", "parent": 1}, {"level": "Bullet", "text": "cervical region", "parent": 1}, {"level": "Bullet", "text": "pterygoid fossa", "parent": 1}, {"level": "Bullet", "text": "supraclavicular region", "parent": 1}, {"level": "Related", "text": "Cervical plexus"}]},
+      {"code": "C47.1", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of upper limb and shoulder"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "antecubital space", "parent": 1}, {"level": "Bullet", "text": "arm", "parent": 1}, {"level": "Bullet", "text": "elbow", "parent": 1}, {"level": "Bullet", "text": "finger", "parent": 1}, {"level": "Bullet", "text": "forearm", "parent": 1}, {"level": "Bullet", "text": "hand", "parent": 1}, {"level": "Bullet", "text": "shoulder", "parent": 1}, {"level": "Bullet", "text": "thumb", "parent": 1}, {"level": "Bullet", "text": "wrist", "parent": 1}, {"level": "Related", "text": "Brachial nerve"}, {"level": "Related", "text": "Brachial plexus"}, {"level": "Related", "text": "Median nerve"}, {"level": "Related", "text": "Radial nerve"}, {"level": "Related", "text": "Ulnar nerve"}]},
+      {"code": "C47.2", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of lower limb and hip"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "ankle", "parent": 1}, {"level": "Bullet", "text": "calf", "parent": 1}, {"level": "Bullet", "text": "foot", "parent": 1}, {"level": "Bullet", "text": "heel", "parent": 1}, {"level": "Bullet", "text": "hip", "parent": 1}, {"level": "Bullet", "text": "knee", "parent": 1}, {"level": "Bullet", "text": "leg", "parent": 1}, {"level": "Bullet", "text": "popliteal space", "parent": 1}, {"level": "Bullet", "text": "thigh", "parent": 1}, {"level": "Bullet", "text": "toe", "parent": 1}, {"level": "Related", "text": "Femoral nerve"}, {"level": "Related", "text": "Obturator nerve"}, {"level": "Related", "text": "Sciatic nerve"}]},
+      {"code": "C47.3", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of thorax"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "axilla", "parent": 1}, {"level": "Bullet", "text": "chest", "parent": 1}, {"level": "Bullet", "text": "chest wall", "parent": 1}, {"level": "Bullet", "text": "thoracic wall", "parent": 1}, {"level": "Bullet", "text": "infraclavicular region", "parent": 1}, {"level": "Bullet", "text": "scapular region", "parent": 1}, {"level": "Related", "text": "Intercostal nerve"}]},
+      {"code": "C47.4", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of abdomen"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "abdominal wall", "parent": 1}, {"level": "Bullet", "text": "umbilicus", "parent": 1}]},
+      {"code": "C47.5", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of pelvis"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "buttock", "parent": 1}, {"level": "Bullet", "text": "groin", "parent": 1}, {"level": "Bullet", "text": "perineum", "parent": 1}, {"level": "Bullet", "text": "gluteal region", "parent": 1}, {"level": "Bullet", "text": "inguinal region", "parent": 1}, {"level": "Bullet", "text": "sacrococcygeal region", "parent": 1}, {"level": "Related", "text": "Lumbosacral plexus"}, {"level": "Related", "text": "Sacral nerve"}, {"level": "Related", "text": "Sacral plexus"}]},
+      {"code": "C47.6", "terms": [{"level": "Preferred", "text": "Peripheral nerves and autonomic nervous system of trunk, NOS"}, {"level": "Related list", "text": "Peripheral nerves and autonomic nervous system of:"}, {"level": "Bullet", "text": "back", "parent": 1}, {"level": "Bullet", "text": "flank", "parent": 1}, {"level": "Bullet", "text": "trunk", "parent": 1}, {"level": "Related", "text": "Lumbar nerve"}]},
+      {"code": "C47.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of peripheral nerves and autonomic nervous system"}]},
+      {"code": "C47.9", "terms": [{"level": "Preferred", "text": "Autonomic nervous system, NOS"}, {"level": "Related", "text": "Ganglia, NOS"}, {"level": "Related", "text": "Nerve, NOS"}, {"level": "Related", "text": "Parasympathetic nervous system, NOS"}, {"level": "Related", "text": "Peripheral nerve, NOS"}, {"level": "Related", "text": "Spinal nerve, NOS"}, {"level": "Related", "text": "Sympathetic nervous system, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C48",
+     "name": "RETROPERITONEUM AND PERITONEUM",
+     "items": [
+      {"code": "C48.0", "terms": [{"level": "Preferred", "text": "Retroperitoneum"}, {"level": "Related", "text": "Periadrenal tissue"}, {"level": "Related", "text": "Perinephric tissue"}, {"level": "Related", "text": "Peripancreatic tissue"}, {"level": "Related", "text": "Perirenal tissue"}, {"level": "Related", "text": "Retrocaecal tissue"}, {"level": "Related", "text": "Retroperitoneal tissue"}]},
+      {"code": "C48.1", "terms": [{"level": "Preferred", "text": "Specified parts of peritoneum"}, {"level": "Related", "text": "Mesentery"}, {"level": "Related", "text": "Mesoappendix"}, {"level": "Related", "text": "Mesocolon"}, {"level": "Related", "text": "Omentum"}, {"level": "Related", "text": "Pelvic peritoneum"}, {"level": "Related", "text": "Rectouterine pouch"}, {"level": "Synonym", "text": "Cul de sac"}, {"level": "Synonym", "text": "Pouch of Douglas"}]},
+      {"code": "C48.2", "terms": [{"level": "Preferred", "text": "Peritoneum, NOS"}, {"level": "Related", "text": "Peritoneal cavity"}]},
+      {"code": "C48.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of retroperitoneum and peritoneum"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C49",
+     "name": "CONNECTIVE, SUBCUTANEOUS AND OTHER SOFT TISSUES",
+     "items": [
+      {"code": "C49.0", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of head, face, and neck"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "cheek", "parent": 1}, {"level": "Bullet", "text": "chin", "parent": 1}, {"level": "Bullet", "text": "face", "parent": 1}, {"level": "Bullet", "text": "forehead", "parent": 1}, {"level": "Bullet", "text": "head", "parent": 1}, {"level": "Bullet", "text": "neck", "parent": 1}, {"level": "Bullet", "text": "scalp", "parent": 1}, {"level": "Bullet", "text": "temple", "parent": 1}, {"level": "Bullet", "text": "cervical region", "parent": 1}, {"level": "Bullet", "text": "pterygoid fossa", "parent": 1}, {"level": "Bullet", "text": "supraclavicular region", "parent": 1}, {"level": "Related", "text": "Auricular cartilage"}, {"level": "Synonym", "text": "Cartilage of ear"}, {"level": "Related", "text": "Carotid artery"}, {"level": "Related", "text": "Masseter muscle"}, {"level": "Related", "text": "Sternocleidomastoid muscle"}]},
+      {"code": "C49.1", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of upper limb and shoulder"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "antecubital space", "parent": 1}, {"level": "Bullet", "text": "arm", "parent": 1}, {"level": "Bullet", "text": "elbow", "parent": 1}, {"level": "Bullet", "text": "finger", "parent": 1}, {"level": "Bullet", "text": "forearm", "parent": 1}, {"level": "Bullet", "text": "hand", "parent": 1}, {"level": "Bullet", "text": "shoulder", "parent": 1}, {"level": "Bullet", "text": "thumb", "parent": 1}, {"level": "Bullet", "text": "wrist", "parent": 1}, {"level": "Related", "text": "Biceps brachii muscle"}, {"level": "Related", "text": "Brachialis muscle"}, {"level": "Related", "text": "Coracobrachialis muscle"}, {"level": "Related", "text": "Deltoideus muscle"}, {"level": "Related", "text": "Palmar aponeurosis"}, {"level": "Related", "text": "Palmar fascia"}, {"level": "Related", "text": "Radial artery"}, {"level": "Related", "text": "Triceps brachii muscle"}, {"level": "Related", "text": "Ulnar artery"}]},
+      {"code": "C49.2", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of lower limb and hip"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "ankle", "parent": 1}, {"level": "Bullet", "text": "calf", "parent": 1}, {"level": "Bullet", "text": "foot", "parent": 1}, {"level": "Bullet", "text": "heel", "parent": 1}, {"level": "Bullet", "text": "hip", "parent": 1}, {"level": "Bullet", "text": "knee", "parent": 1}, {"level": "Bullet", "text": "leg", "parent": 1}, {"level": "Bullet", "text": "popliteal space", "parent": 1}, {"level": "Bullet", "text": "thigh", "parent": 1}, {"level": "Bullet", "text": "toe", "parent": 1}, {"level": "Related", "text": "Biceps femoris muscle"}, {"level": "Related", "text": "Femoral artery"}, {"level": "Related", "text": "Gastrocnemius muscle"}, {"level": "Related", "text": "Plantar aponeurosis"}, {"level": "Related", "text": "Plantar fascia"}, {"level": "Related", "text": "Quadriceps femoris muscle"}]},
+      {"code": "C49.3", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of thorax"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "axilla", "parent": 1}, {"level": "Bullet", "text": "chest", "parent": 1}, {"level": "Bullet", "text": "chest wall", "parent": 1}, {"level": "Bullet", "text": "thorax", "parent": 1}, {"level": "Bullet", "text": "thoracic wall", "parent": 1}, {"level": "Bullet", "text": "infraclavicular region", "parent": 1}, {"level": "Bullet", "text": "scapular region", "parent": 1}, {"level": "Related", "text": "Aorta, NOS"}, {"level": "Related", "text": "Axillary artery"}, {"level": "Related", "text": "Diaphragm"}, {"level": "Related", "text": "Intercostal muscle"}, {"level": "Related", "text": "Internal mammary artery"}, {"level": "Related", "text": "Latissimus dorsi muscle"}, {"level": "Related", "text": "Pectoralis major muscle"}, {"level": "Related", "text": "Subclavian artery"}, {"level": "Related", "text": "Superior vena cava"}, {"level": "Related", "text": "Thoracic duct"}, {"level": "Related", "text": "Trapezius muscle"}]},
+      {"code": "C49.4", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of abdomen"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "abdomen", "parent": 1}, {"level": "Bullet", "text": "abdominal wall", "parent": 1}, {"level": "Bullet", "text": "umbilicus", "parent": 1}, {"level": "Related", "text": "Abdominal aorta"}, {"level": "Related", "text": "Abdominal vena cava"}, {"level": "Related", "text": "Abdominal wall muscle"}, {"level": "Related", "text": "Coeliac artery"}, {"level": "Related", "text": "Iliopsoas muscle"}, {"level": "Related", "text": "Inferior vena cava"}, {"level": "Related", "text": "Mesenteric artery"}, {"level": "Related", "text": "Psoas muscle"}, {"level": "Related", "text": "Rectus abdominis muscle"}, {"level": "Related", "text": "Renal artery"}, {"level": "Related", "text": "Vena cava, NOS"}]},
+      {"code": "C49.5", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of pelvis"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "buttock", "parent": 1}, {"level": "Bullet", "text": "groin", "parent": 1}, {"level": "Bullet", "text": "perineum", "parent": 1}, {"level": "Bullet", "text": "gluteal region", "parent": 1}, {"level": "Bullet", "text": "inguinal region", "parent": 1}, {"level": "Bullet", "text": "sacrococcygeal region", "parent": 1}, {"level": "Related", "text": "Gluteus maximus muscle"}, {"level": "Related", "text": "Iliac artery"}, {"level": "Related", "text": "Iliac vein"}]},
+      {"code": "C49.6", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues of trunk NOS"}, {"level": "Related list", "text": "Connective, subcutaneous and other soft tissues of:"}, {"level": "Bullet", "text": "back", "parent": 1}, {"level": "Bullet", "text": "flank", "parent": 1}, {"level": "Bullet", "text": "trunk", "parent": 1}]},
+      {"code": "C49.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of connective, subcutaneous and other soft tissues"}]},
+      {"code": "C49.9", "terms": [{"level": "Preferred", "text": "Connective, subcutaneous and other soft tissues, NOS"}, {"level": "Related", "text": "Adipose tissue, NOS"}, {"level": "Related", "text": "Aponeurosis, NOS"}, {"level": "Related", "text": "Artery, NOS"}, {"level": "Related", "text": "Blood vessel, NOS"}, {"level": "Related", "text": "Bursa, NOS"}, {"level": "Related", "text": "Connective tissue, NOS"}, {"level": "Related", "text": "Fascia, NOS"}, {"level": "Related", "text": "Fatty tissue, NOS"}, {"level": "Related", "text": "Fibrous tissue, NOS"}, {"level": "Related", "text": "Ligament, NOS"}, {"level": "Related", "text": "Lymphatic, NOS"}, {"level": "Related", "text": "Muscle, NOS"}, {"level": "Related", "text": "Skeletal muscle, NOS"}, {"level": "Related", "text": "Subcutaneous tissue, NOS"}, {"level": "Related", "text": "Synovia, NOS"}, {"level": "Related", "text": "Tendon, NOS"}, {"level": "Related", "text": "Tendon sheath, NOS"}, {"level": "Related", "text": "Vein, NOS"}, {"level": "Related", "text": "Vessel, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C50",
+     "name": "BREAST",
+     "items": [
+      {"code": "C50.0", "terms": [{"level": "Preferred", "text": "Nipple"}, {"level": "Related", "text": "Areola"}]},
+      {"code": "C50.1", "terms": [{"level": "Preferred", "text": "Central portion of breast"}]},
+      {"code": "C50.2", "terms": [{"level": "Preferred", "text": "Upper-inner quadrant of breast"}]},
+      {"code": "C50.3", "terms": [{"level": "Preferred", "text": "Lower-inner quadrant of breast"}]},
+      {"code": "C50.4", "terms": [{"level": "Preferred", "text": "Upper-outer quadrant of breast"}]},
+      {"code": "C50.5", "terms": [{"level": "Preferred", "text": "Lower-outer quadrant of breast"}]},
+      {"code": "C50.6", "terms": [{"level": "Preferred", "text": "Axillary tail of breast"}, {"level": "Synonym", "text": "Tail of breast, NOS"}]},
+      {"code": "C50.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of breast"}, {"level": "Related", "text": "Inner breast"}, {"level": "Related", "text": "Lower breast"}, {"level": "Related", "text": "Midline of breast"}, {"level": "Related", "text": "Outer breast"}, {"level": "Related", "text": "Upper breast"}]},
+      {"code": "C50.9", "terms": [{"level": "Preferred", "text": "Breast, NOS"}, {"level": "Synonym", "text": "Mammary gland"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C51-C58",
+   "name": "FEMALE GENITAL ORGANS",
+   "items": [
+    {
+     "level": 3,
+     "range": "C51",
+     "name": "VULVA",
+     "items": [
+      {"code": "C51.0", "terms": [{"level": "Preferred", "text": "Labium majus"}, {"level": "Synonym", "text": "Labia majora, NOS"}, {"level": "Related", "text": "Bartholin gland"}, {"level": "Related", "text": "Skin of labia majora"}]},
+      {"code": "C51.1", "terms": [{"level": "Preferred", "text": "Labium minus"}, {"level": "Synonym", "text": "Labia minora"}]},
+      {"code": "C51.2", "terms": [{"level": "Preferred", "text": "Clitoris"}]},
+      {"code": "C51.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of vulva"}]},
+      {"code": "C51.9", "terms": [{"level": "Preferred", "text": "Vulva, NOS"}, {"level": "Related", "text": "External female genitalia"}, {"level": "Related", "text": "Fourchette"}, {"level": "Related", "text": "Labia, NOS"}, {"level": "Related", "text": "Labium, NOS"}, {"level": "Related", "text": "Mons pubis"}, {"level": "Related", "text": "Mons veneris"}, {"level": "Related", "text": "Pudendum"}, {"level": "Related", "text": "Skin of vulva"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C52",
+     "name": "VAGINA",
+     "items": [
+      {"code": "C52.9", "terms": [{"level": "Preferred", "text": "Vagina, NOS"}, {"level": "Related", "text": "Vaginal vault"}, {"level": "Related", "text": "Fornix of vagina"}, {"level": "Related", "text": "Gartner duct"}, {"level": "Related", "text": "Hymen"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C53",
+     "name": "CERVIX UTERI",
+     "items": [
+      {"code": "C53.0", "terms": [{"level": "Preferred", "text": "Endocervix"}, {"level": "Synonym", "text": "Internal os"}, {"level": "Related", "text": "Cervical canal"}, {"level": "Related", "text": "Endocervical canal"}, {"level": "Related", "text": "Endocervical gland"}, {"level": "Related", "text": "Nabothian gland"}]},
+      {"code": "C53.1", "terms": [{"level": "Preferred", "text": "Exocervix"}, {"level": "Related", "text": "External os"}]},
+      {"code": "C53.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of cervix uteri"}, {"level": "Related", "text": "Cervical stump"}, {"level": "Related", "text": "Squamocolumnar junction of cervix"}]},
+      {"code": "C53.9", "terms": [{"level": "Preferred", "text": "Cervix uteri"}, {"level": "Synonym", "text": "Cervix, NOS"}, {"level": "Synonym", "text": "Uterine cervix"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C54",
+     "name": "CORPUS UTERI",
+     "items": [
+      {"code": "C54.0", "terms": [{"level": "Preferred", "text": "Isthmus uteri"}, {"level": "Synonym", "text": "Lower uterine segment"}]},
+      {"code": "C54.1", "terms": [{"level": "Preferred", "text": "Endometrium"}, {"level": "Related", "text": "Endometrial gland"}, {"level": "Related", "text": "Endometrial stroma"}]},
+      {"code": "C54.2", "terms": [{"level": "Preferred", "text": "Myometrium"}]},
+      {"code": "C54.3", "terms": [{"level": "Preferred", "text": "Fundus uteri"}]},
+      {"code": "C54.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of corpus uteri"}]},
+      {"code": "C54.9", "terms": [{"level": "Preferred", "text": "Corpus uteri"}, {"level": "Synonym", "text": "Body of uterus"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C55",
+     "name": "UTERUS, NOS",
+     "items": [
+      {"code": "C55.9", "terms": [{"level": "Preferred", "text": "Uterus, NOS"}, {"level": "Synonym", "text": "Uterine, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C56",
+     "name": "OVARY",
+     "items": [
+      {"code": "C56.9", "terms": [{"level": "Preferred", "text": "Ovary"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C57",
+     "name": "OTHER AND UNSPECIFIED FEMALE GENITAL ORGANS",
+     "items": [
+      {"code": "C57.0", "terms": [{"level": "Preferred", "text": "Fallopian tube"}, {"level": "Synonym", "text": "Uterine tube"}]},
+      {"code": "C57.1", "terms": [{"level": "Preferred", "text": "Broad ligament"}, {"level": "Related", "text": "Mesovarium"}, {"level": "Related", "text": "Parovarian region"}]},
+      {"code": "C57.2", "terms": [{"level": "Preferred", "text": "Round ligament"}]},
+      {"code": "C57.3", "terms": [{"level": "Preferred", "text": "Parametrium"}, {"level": "Related", "text": "Uterine ligament"}, {"level": "Related", "text": "Uterosacral ligament"}]},
+      {"code": "C57.4", "terms": [{"level": "Preferred", "text": "Uterine adnexa"}, {"level": "Related", "text": "Adnexa, NOS"}]},
+      {"code": "C57.7", "terms": [{"level": "Preferred", "text": "Other specified parts of female genital organs"}, {"level": "Synonym", "text": "Wolffian body"}, {"level": "Synonym", "text": "Wolffian duct"}]},
+      {"code": "C57.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of female genital organs"}, {"level": "Related", "text": "Tubo-ovarian"}, {"level": "Related", "text": "Utero-ovarian"}]},
+      {"code": "C57.9", "terms": [{"level": "Preferred", "text": "Female genital tract, NOS"}, {"level": "Synonym", "text": "Female genital organs, NOS"}, {"level": "Related", "text": "Female genitourinary tract, NOS"}, {"level": "Related", "text": "Urethrovaginal septum"}, {"level": "Related", "text": "Vesicocervical tissue"}, {"level": "Related", "text": "Vesicovaginal septum"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C58",
+     "name": "PLACENTA",
+     "items": [
+      {"code": "C58.9", "terms": [{"level": "Preferred", "text": "Placenta"}, {"level": "Related", "text": "Fetal membranes"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C60-C63",
+   "name": "MALE GENITAL ORGANS",
+   "items": [
+    {
+     "level": 3,
+     "range": "C60",
+     "name": "PENIS",
+     "items": [
+      {"code": "C60.0", "terms": [{"level": "Preferred", "text": "Prepuce"}, {"level": "Synonym", "text": "Foreskin"}]},
+      {"code": "C60.1", "terms": [{"level": "Preferred", "text": "Glans penis"}]},
+      {"code": "C60.2", "terms": [{"level": "Preferred", "text": "Body of penis"}, {"level": "Synonym", "text": "Corpus cavernosum"}, {"level": "Synonym", "text": "Corpus of penis"}]},
+      {"code": "C60.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of penis"}]},
+      {"code": "C60.9", "terms": [{"level": "Preferred", "text": "Penis, NOS"}, {"level": "Related", "text": "Skin of penis"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C61",
+     "name": "PROSTATE GLAND",
+     "items": [
+      {"code": "C61.9", "terms": [{"level": "Preferred", "text": "Prostate gland"}, {"level": "Synonym", "text": "Prostate, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C62",
+     "name": "TESTIS",
+     "items": [
+      {"code": "C62.0", "terms": [{"level": "Preferred", "text": "Undescended testis"}, {"level": "Synonym", "text": "Retained testis"}, {"level": "Synonym", "text": "Ectopic testis"}]},
+      {"code": "C62.1", "terms": [{"level": "Preferred", "text": "Descended testis"}, {"level": "Synonym", "text": "Scrotal testis"}]},
+      {"code": "C62.9", "terms": [{"level": "Preferred", "text": "Testis, NOS"}, {"level": "Synonym", "text": "Testicle, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C63",
+     "name": "OTHER AND UNSPECIFIED MALE GENITAL ORGANS",
+     "items": [
+      {"code": "C63.0", "terms": [{"level": "Preferred", "text": "Epididymis"}]},
+      {"code": "C63.1", "terms": [{"level": "Preferred", "text": "Spermatic cord"}, {"level": "Related", "text": "Vas deferens"}]},
+      {"code": "C63.2", "terms": [{"level": "Preferred", "text": "Scrotum, NOS"}, {"level": "Related", "text": "Skin of scrotum"}]},
+      {"code": "C63.7", "terms": [{"level": "Preferred", "text": "Other specified parts of male genital organs"}, {"level": "Related", "text": "Seminal vesicle"}, {"level": "Related", "text": "Tunica vaginalis"}]},
+      {"code": "C63.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of male genital organs"}]},
+      {"code": "C63.9", "terms": [{"level": "Preferred", "text": "Male genital organs, NOS"}, {"level": "Synonym", "text": "Male genital tract, NOS"}, {"level": "Related", "text": "Male genitourinary tract, NOS"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C64-C68",
+   "name": "URINARY TRACT",
+   "items": [
+    {
+     "level": 3,
+     "range": "C64",
+     "name": "KIDNEY",
+     "items": [
+      {"code": "C64.9", "terms": [{"level": "Preferred", "text": "Kidney, NOS"}, {"level": "Synonym", "text": "Renal, NOS"}, {"level": "Synonym", "text": "Kidney parenchyma"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C65",
+     "name": "RENAL PELVIS",
+     "items": [
+      {"code": "C65.9", "terms": [{"level": "Preferred", "text": "Renal pelvis"}, {"level": "Synonym", "text": "Pelvis of kidney"}, {"level": "Related", "text": "Renal calyces"}, {"level": "Related", "text": "Renal calyx"}, {"level": "Related", "text": "Pelviureteric junction"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C66",
+     "name": "URETER",
+     "items": [
+      {"code": "C66.9", "terms": [{"level": "Preferred", "text": "Ureter"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C67",
+     "name": "BLADDER",
+     "items": [
+      {"code": "C67.0", "terms": [{"level": "Preferred", "text": "Trigone of bladder"}]},
+      {"code": "C67.1", "terms": [{"level": "Preferred", "text": "Dome of bladder"}]},
+      {"code": "C67.2", "terms": [{"level": "Preferred", "text": "Lateral wall of bladder"}]},
+      {"code": "C67.3", "terms": [{"level": "Preferred", "text": "Anterior wall of bladder"}]},
+      {"code": "C67.4", "terms": [{"level": "Preferred", "text": "Posterior wall of bladder"}]},
+      {"code": "C67.5", "terms": [{"level": "Preferred", "text": "Bladder neck"}, {"level": "Related", "text": "Internal urethral orifice"}]},
+      {"code": "C67.6", "terms": [{"level": "Preferred", "text": "Ureteric orifice"}]},
+      {"code": "C67.7", "terms": [{"level": "Preferred", "text": "Urachus"}]},
+      {"code": "C67.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of bladder"}]},
+      {"code": "C67.9", "terms": [{"level": "Preferred", "text": "Bladder, NOS"}, {"level": "Synonym", "text": "Bladder wall, NOS"}, {"level": "Synonym", "text": "Urinary bladder, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C68",
+     "name": "OTHER AND UNSPECIFIED URINARY ORGANS",
+     "items": [
+      {"code": "C68.0", "terms": [{"level": "Preferred", "text": "Urethra"}, {"level": "Related", "text": "Urethral gland"}, {"level": "Related", "text": "Cowper gland"}, {"level": "Related", "text": "Littré gland"}, {"level": "Related", "text": "Prostatic urethra"}, {"level": "Related", "text": "Prostatic utricle"}]},
+      {"code": "C68.1", "terms": [{"level": "Preferred", "text": "Paraurethral gland"}, {"level": "Related", "text": "Skene gland"}]},
+      {"code": "C68.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of urinary organs"}]},
+      {"code": "C68.9", "terms": [{"level": "Preferred", "text": "Urinary system, NOS"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C69-C72",
+   "name": "EYE, BRAIN AND OTHER PARTS OF CENTRAL NERVOUS SYSTEM",
+   "items": [
+    {
+     "level": 3,
+     "range": "C69",
+     "name": "EYE AND ADNEXA",
+     "items": [
+      {"code": "C69.0", "terms": [{"level": "Preferred", "text": "Conjunctiva"}]},
+      {"code": "C69.1", "terms": [{"level": "Preferred", "text": "Cornea, NOS"}, {"level": "Related", "text": "Limbus of cornea"}]},
+      {"code": "C69.2", "terms": [{"level": "Preferred", "text": "Retina"}]},
+      {"code": "C69.3", "terms": [{"level": "Preferred", "text": "Choroid"}, {"level": "Related", "text": "Crystalline lens"}]},
+      {"code": "C69.4", "terms": [{"level": "Preferred", "text": "Ciliary body"}, {"level": "Related", "text": "Iris"}, {"level": "Related", "text": "Sclera"}, {"level": "Related", "text": "Uveal tract"}, {"level": "Related", "text": "Intraocular"}, {"level": "Related", "text": "Eyeball"}]},
+      {"code": "C69.5", "terms": [{"level": "Preferred", "text": "Lacrimal gland"}, {"level": "Related", "text": "Lacrimal duct, NOS"}, {"level": "Synonym", "text": "Nasal lacrimal duct"}, {"level": "Synonym", "text": "Nasolacrimal duct"}, {"level": "Related", "text": "Lacrimal sac"}]},
+      {"code": "C69.6", "terms": [{"level": "Preferred", "text": "Orbit, NOS"}, {"level": "Related", "text": "Autonomic nervous system of orbit"}, {"level": "Related", "text": "Connective tissue of orbit"}, {"level": "Related", "text": "Extraocular muscle"}, {"level": "Related", "text": "Peripheral nerves of orbit"}, {"level": "Related", "text": "Retrobulbar tissue"}, {"level": "Related", "text": "Soft tissue of orbit"}]},
+      {"code": "C69.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of eye and adnexa"}]},
+      {"code": "C69.9", "terms": [{"level": "Preferred", "text": "Eye, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C70",
+     "name": "MENINGES",
+     "items": [
+      {"code": "C70.0", "terms": [{"level": "Preferred", "text": "Cerebral meninges"}, {"level": "Related", "text": "Cranial dura mater"}, {"level": "Related", "text": "Cranial meninges"}, {"level": "Related", "text": "Cranial pia mater"}, {"level": "Related", "text": "Falx cerebelli"}, {"level": "Related", "text": "Falx cerebri"}, {"level": "Related", "text": "Falx, NOS"}, {"level": "Related", "text": "Intracranial meninges"}, {"level": "Related", "text": "Intracranial arachnoid"}, {"level": "Related", "text": "Tentorium cerebelli"}, {"level": "Synonym", "text": "Tentorium, NOS"}]},
+      {"code": "C70.1", "terms": [{"level": "Preferred", "text": "Spinal meninges"}, {"level": "Related", "text": "Spinal arachnoid"}, {"level": "Related", "text": "Spinal dura mater"}, {"level": "Related", "text": "Spinal pia mater"}]},
+      {"code": "C70.9", "terms": [{"level": "Preferred", "text": "Meninges, NOS"}, {"level": "Related", "text": "Arachnoid, NOS"}, {"level": "Related", "text": "Dura, NOS"}, {"level": "Related", "text": "Dura mater, NOS"}, {"level": "Related", "text": "Pia mater, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C71",
+     "name": "BRAIN",
+     "items": [
+      {"code": "C71.0", "terms": [{"level": "Preferred", "text": "Cerebrum"}, {"level": "Related", "text": "Basal ganglia"}, {"level": "Related", "text": "Central white matter"}, {"level": "Related", "text": "Cerebral cortex"}, {"level": "Related", "text": "Cerebral hemisphere"}, {"level": "Related", "text": "Cerebral white matter"}, {"level": "Related", "text": "Corpus striatum"}, {"level": "Related", "text": "Globus pallidus"}, {"level": "Related", "text": "Hypothalamus"}, {"level": "Related", "text": "Insula"}, {"level": "Related", "text": "Internal capsule"}, {"level": "Related", "text": "Island of Reil"}, {"level": "Related", "text": "Operculum"}, {"level": "Related", "text": "Pallium"}, {"level": "Related", "text": "Putamen"}, {"level": "Related", "text": "Rhinencephalon"}, {"level": "Related", "text": "Supratentorial brain, NOS"}, {"level": "Related", "text": "Thalamus"}, {"level": "Related", "text": "Suprasellar"}, {"level": "Related", "text": "Tapetum"}, {"level": "Related", "text": "Corpus callosum"}]},
+      {"code": "C71.1", "terms": [{"level": "Preferred", "text": "Frontal lobe"}, {"level": "Synonym", "text": "Frontal pole"}]},
+      {"code": "C71.2", "terms": [{"level": "Preferred", "text": "Temporal lobe"}, {"level": "Related", "text": "Hippocampus"}, {"level": "Related", "text": "Uncus"}]},
+      {"code": "C71.3", "terms": [{"level": "Preferred", "text": "Parietal lobe"}]},
+      {"code": "C71.4", "terms": [{"level": "Preferred", "text": "Occipital lobe"}, {"level": "Synonym", "text": "Occipital pole"}]},
+      {"code": "C71.5", "terms": [{"level": "Preferred", "text": "Ventricle, NOS"}, {"level": "Related", "text": "Cerebral ventricle"}, {"level": "Related", "text": "Choroid plexus, NOS"}, {"level": "Related", "text": "Choroid plexus of lateral ventricle"}, {"level": "Related", "text": "Choroid plexus of third ventricle"}, {"level": "Related", "text": "Ependyma"}, {"level": "Related", "text": "Lateral ventricle, NOS"}, {"level": "Related", "text": "Third ventricle, NOS"}]},
+      {"code": "C71.6", "terms": [{"level": "Preferred", "text": "Cerebellum, NOS"}, {"level": "Related", "text": "Cerebellopontine angle"}, {"level": "Related", "text": "Vermis of cerebellum"}]},
+      {"code": "C71.7", "terms": [{"level": "Preferred", "text": "Brain stem"}, {"level": "Related", "text": "Cerebral peduncle"}, {"level": "Synonym", "text": "Basis pedunculi"}, {"level": "Related", "text": "Choroid plexus of fourth ventricle"}, {"level": "Related", "text": "Fourth ventricle, NOS"}, {"level": "Related", "text": "Infratentorial brain, NOS"}, {"level": "Related", "text": "Medulla oblongata"}, {"level": "Related", "text": "Midbrain"}, {"level": "Related", "text": "Olive"}, {"level": "Related", "text": "Pons"}, {"level": "Related", "text": "Pyramid"}]},
+      {"code": "C71.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of brain"}]},
+      {"code": "C71.9", "terms": [{"level": "Preferred", "text": "Brain, NOS"}, {"level": "Related", "text": "Intracranial site"}, {"level": "Related", "text": "Cranial fossa, NOS"}, {"level": "Related", "text": "Anterior cranial fossa"}, {"level": "Related", "text": "Middle cranial fossa"}, {"level": "Related", "text": "Posterior cranial fossa"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C72",
+     "name": "SPINAL CORD, CRANIAL NERVES, AND OTHER PARTS OF CENTRAL NERVOUS SYSTEM",
+     "items": [
+      {"code": "C72.0", "terms": [{"level": "Preferred", "text": "Spinal cord"}, {"level": "Related", "text": "Cervical cord"}, {"level": "Related", "text": "Conus medullaris"}, {"level": "Related", "text": "Filum terminale"}, {"level": "Related", "text": "Lumbar cord"}, {"level": "Related", "text": "Sacral cord"}, {"level": "Related", "text": "Thoracic cord"}]},
+      {"code": "C72.1", "terms": [{"level": "Preferred", "text": "Cauda equina"}]},
+      {"code": "C72.2", "terms": [{"level": "Preferred", "text": "Olfactory nerve"}]},
+      {"code": "C72.3", "terms": [{"level": "Preferred", "text": "Optic nerve"}, {"level": "Related", "text": "Optic chiasm"}, {"level": "Related", "text": "Optic tract"}]},
+      {"code": "C72.4", "terms": [{"level": "Preferred", "text": "Vestibulocochlear nerve"}, {"level": "Synonym", "text": "Acoustic nerve"}]},
+      {"code": "C72.5", "terms": [{"level": "Preferred", "text": "Cranial nerve, NOS"}, {"level": "Related", "text": "Abducens nerve"}, {"level": "Related", "text": "Accessory nerve, NOS"}, {"level": "Synonym", "text": "Spinal accessory nerve"}, {"level": "Related", "text": "Facial nerve"}, {"level": "Related", "text": "Glossopharyngeal nerve"}, {"level": "Related", "text": "Hypoglossal nerve"}, {"level": "Related", "text": "Oculomotor nerve"}, {"level": "Related", "text": "Trigeminal nerve"}, {"level": "Related", "text": "Trochlear nerve"}, {"level": "Related", "text": "Vagus nerve"}]},
+      {"code": "C72.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of brain and central nervous system"}]},
+      {"code": "C72.9", "terms": [{"level": "Preferred", "text": "Nervous system, NOS"}, {"level": "Related", "text": "Central nervous system"}, {"level": "Related", "text": "Epidural"}, {"level": "Related", "text": "Extradural"}, {"level": "Related", "text": "Parasellar"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C73-C75",
+   "name": "THYROID AND OTHER ENDOCRINE GLANDS",
+   "items": [
+    {
+     "level": 3,
+     "range": "C73",
+     "name": "THYROID GLAND",
+     "items": [
+      {"code": "C73.9", "terms": [{"level": "Preferred", "text": "Thyroid gland"}, {"level": "Synonym", "text": "Thyroid, NOS"}, {"level": "Related", "text": "Thyroglossal duct"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C74",
+     "name": "ADRENAL GLAND",
+     "items": [
+      {"code": "C74.0", "terms": [{"level": "Preferred", "text": "Cortex of adrenal gland"}]},
+      {"code": "C74.1", "terms": [{"level": "Preferred", "text": "Medulla of adrenal gland"}]},
+      {"code": "C74.9", "terms": [{"level": "Preferred", "text": "Adrenal gland, NOS"}, {"level": "Synonym", "text": "Suprarenal gland"}, {"level": "Synonym", "text": "Adrenal, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C75",
+     "name": "OTHER ENDOCRINE GLANDS AND RELATED STRUCTURES",
+     "items": [
+      {"code": "C75.0", "terms": [{"level": "Preferred", "text": "Parathyroid gland"}]},
+      {"code": "C75.1", "terms": [{"level": "Preferred", "text": "Pituitary gland"}, {"level": "Synonym", "text": "Pituitary, NOS"}, {"level": "Synonym", "text": "Hypophysis"}, {"level": "Related", "text": "Rathke pouch"}, {"level": "Related", "text": "Sella turcica"}, {"level": "Related", "text": "Pituitary fossa"}]},
+      {"code": "C75.2", "terms": [{"level": "Preferred", "text": "Craniopharyngeal duct"}]},
+      {"code": "C75.3", "terms": [{"level": "Preferred", "text": "Pineal gland"}]},
+      {"code": "C75.4", "terms": [{"level": "Preferred", "text": "Carotid body"}]},
+      {"code": "C75.5", "terms": [{"level": "Preferred", "text": "Aortic body and other paraganglia"}, {"level": "Related", "text": "Coccygeal body"}, {"level": "Related", "text": "Coccygeal glomus"}, {"level": "Related", "text": "Glomus jugulare"}, {"level": "Related", "text": "Para-aortic body"}, {"level": "Synonym", "text": "Organ of Zuckerkandl"}, {"level": "Related", "text": "Paraganglion"}]},
+      {"code": "C75.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of endocrine glands and related structures"}, {"level": "Related", "text": "Multiple endocrine glands"}, {"level": "Synonym", "text": "Pluriglandular"}]},
+      {"code": "C75.9", "terms": [{"level": "Preferred", "text": "Endocrine gland, NOS"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": null,
+     "name": "OTHER AND ILL-DEFINED SITES",
+     "items": [
+      {"code": "C76.0", "terms": [{"level": "Preferred", "text": "Head, face or neck, NOS"}, {"level": "Related", "text": "Cheek, NOS"}, {"level": "Related", "text": "Jaw, NOS"}, {"level": "Related", "text": "Nose, NOS"}, {"level": "Related", "text": "Cervical region, NOS"}, {"level": "Related", "text": "Supraclavicular region, NOS"}, {"level": "Related", "text": "Head and neck neoplasm, primary site unknown, so stated"}]},
+      {"code": "C76.1", "terms": [{"level": "Preferred", "text": "Thorax, NOS"}, {"level": "Related", "text": "Axilla, NOS"}, {"level": "Related", "text": "Chest, NOS"}, {"level": "Related", "text": "Chest wall, NOS"}, {"level": "Related", "text": "Intrathoracic site, NOS"}, {"level": "Related", "text": "Thoracic wall, NOS"}, {"level": "Related", "text": "Infraclavicular region, NOS"}, {"level": "Related", "text": "Scapular region, NOS"}]},
+      {"code": "C76.2", "terms": [{"level": "Preferred", "text": "Abdomen, NOS"}, {"level": "Related", "text": "Abdominal wall, NOS"}, {"level": "Related", "text": "Intra-abdominal site, NOS"}]},
+      {"code": "C76.3", "terms": [{"level": "Preferred", "text": "Pelvis, NOS"}, {"level": "Related", "text": "Buttock, NOS"}, {"level": "Related", "text": "Groin, NOS"}, {"level": "Related", "text": "Ischiorectal fossa"}, {"level": "Related", "text": "Pelvic wall, NOS"}, {"level": "Related", "text": "Perineum, NOS"}, {"level": "Related", "text": "Rectovaginal septum"}, {"level": "Related", "text": "Rectovesical septum"}, {"level": "Related", "text": "Gluteal region, NOS"}, {"level": "Related", "text": "Inguinal region, NOS"}, {"level": "Related", "text": "Perirectal region, NOS"}, {"level": "Related", "text": "Presacral region, NOS"}, {"level": "Related", "text": "Sacrococcygeal region, NOS"}]},
+      {"code": "C76.4", "terms": [{"level": "Preferred", "text": "Upper limb, NOS"}, {"level": "Related", "text": "Antecubital space, NOS"}, {"level": "Related", "text": "Arm, NOS"}, {"level": "Related", "text": "Elbow, NOS"}, {"level": "Related", "text": "Finger, NOS"}, {"level": "Related", "text": "Forearm, NOS"}, {"level": "Related", "text": "Hand, NOS"}, {"level": "Related", "text": "Shoulder, NOS"}, {"level": "Related", "text": "Thumb, NOS"}, {"level": "Related", "text": "Wrist, NOS"}]},
+      {"code": "C76.5", "terms": [{"level": "Preferred", "text": "Lower limb, NOS"}, {"level": "Related", "text": "Ankle, NOS"}, {"level": "Related", "text": "Calf, NOS"}, {"level": "Related", "text": "Foot, NOS"}, {"level": "Related", "text": "Heel, NOS"}, {"level": "Related", "text": "Hip, NOS"}, {"level": "Related", "text": "Knee, NOS"}, {"level": "Related", "text": "Leg, NOS"}, {"level": "Related", "text": "Popliteal space, NOS"}, {"level": "Related", "text": "Thigh, NOS"}, {"level": "Related", "text": "Toe, NOS"}]},
+      {"code": "C76.7", "terms": [{"level": "Preferred", "text": "Other ill-defined sites"}, {"level": "Related", "text": "Back, NOS"}, {"level": "Related", "text": "Flank, NOS"}, {"level": "Related", "text": "Trunk, NOS"}]},
+      {"code": "C76.8", "terms": [{"level": "Preferred", "text": "Overlapping lesion of ill-defined sites"}]}
+     ]
+    },
+    {
+     "level": 3,
+     "range": "C77",
+     "name": "LYMPH NODES",
+     "items": [
+      {"code": "C77.0", "terms": [{"level": "Preferred", "text": "Lymph nodes of head, face and neck"}, {"level": "Related", "text": "Auricular lymph node"}, {"level": "Related", "text": "Cervical lymph node"}, {"level": "Related", "text": "Facial lymph node"}, {"level": "Related", "text": "Jugular lymph node"}, {"level": "Related", "text": "Mandibular lymph node"}, {"level": "Related", "text": "Occipital lymph node"}, {"level": "Related", "text": "Parotid lymph node"}, {"level": "Related", "text": "Preauricular lymph node"}, {"level": "Related", "text": "Prelaryngeal lymph node"}, {"level": "Related", "text": "Pretracheal lymph node"}, {"level": "Related", "text": "Retropharyngeal lymph node"}, {"level": "Related", "text": "Scalene lymph node"}, {"level": "Related", "text": "Sublingual lymph node"}, {"level": "Related", "text": "Submandibular lymph node"}, {"level": "Related", "text": "Submaxillary lymph node"}, {"level": "Related", "text": "Submental lymph node"}, {"level": "Related", "text": "Supraclavicular lymph node"}]},
+      {"code": "C77.1", "terms": [{"level": "Preferred", "text": "Intrathoracic lymph nodes"}, {"level": "Related", "text": "Bronchial lymph node"}, {"level": "Related", "text": "Bronchopulmonary lymph node"}, {"level": "Related", "text": "Diaphragmatic lymph node"}, {"level": "Related", "text": "Oesophageal lymph node"}, {"level": "Related", "text": "Hilar lymph node, NOS"}, {"level": "Related", "text": "Innominate lymph node"}, {"level": "Related", "text": "Intercostal lymph node"}, {"level": "Related", "text": "Mediastinal lymph node"}, {"level": "Related", "text": "Parasternal lymph node"}, {"level": "Related", "text": "Pulmonary hilar lymph node"}, {"level": "Related", "text": "Pulmonary lymph node, NOS"}, {"level": "Related", "text": "Thoracic lymph node"}, {"level": "Related", "text": "Tracheal lymph node"}, {"level": "Related", "text": "Tracheobronchial lymph node"}]},
+      {"code": "C77.2", "terms": [{"level": "Preferred", "text": "Intra-abdominal lymph nodes"}, {"level": "Related", "text": "Abdominal lymph node"}, {"level": "Related", "text": "Aortic lymph node"}, {"level": "Related", "text": "Coeliac lymph node"}, {"level": "Related", "text": "Colic lymph node"}, {"level": "Related", "text": "Common duct lymph node"}, {"level": "Related", "text": "Gastric lymph node"}, {"level": "Related", "text": "Hepatic lymph node"}, {"level": "Related", "text": "Ileocolic lymph node"}, {"level": "Related", "text": "Inferior mesenteric lymph node"}, {"level": "Related", "text": "Intestinal lymph node"}, {"level": "Related", "text": "Lumbar lymph node"}, {"level": "Related", "text": "Mesenteric lymph node, NOS"}, {"level": "Related", "text": "Midcolic lymph node"}, {"level": "Related", "text": "Pancreatic lymph node, NOS"}, {"level": "Related", "text": "Para-aortic lymph node"}, {"level": "Related", "text": "Periaortic lymph node"}, {"level": "Related", "text": "Peripancreatic lymph node"}, {"level": "Related", "text": "Porta hepatis lymph node"}, {"level": "Related", "text": "Portal lymph node"}, {"level": "Related", "text": "Pyloric lymph node"}, {"level": "Related", "text": "Retroperitoneal lymph node"}, {"level": "Related", "text": "Splenic hilar lymph node"}, {"level": "Related", "text": "Splenic lymph node, NOS"}, {"level": "Related", "text": "Superior mesenteric lymph node"}]},
+      {"code": "C77.3", "terms": [{"level": "Preferred", "text": "Lymph nodes of axilla or arm"}, {"level": "Related", "text": "Axillary lymph node"}, {"level": "Related", "text": "Brachial lymph node"}, {"level": "Related", "text": "Cubital lymph node"}, {"level": "Related", "text": "Epitrochlear lymph node"}, {"level": "Related", "text": "Infraclavicular lymph node"}, {"level": "Related", "text": "Lymph node of upper limb"}, {"level": "Related", "text": "Pectoral lymph node"}, {"level": "Related", "text": "Subclavicular lymph node"}, {"level": "Related", "text": "Subscapular lymph node"}]},
+      {"code": "C77.4", "terms": [{"level": "Preferred", "text": "Lymph nodes of inguinal region or leg"}, {"level": "Related", "text": "Femoral lymph node"}, {"level": "Related", "text": "Inguinal lymph node"}, {"level": "Related", "text": "Lymph node of Cloquet"}, {"level": "Related", "text": "Lymph node of groin"}, {"level": "Related", "text": "Lymph node of lower limb"}, {"level": "Related", "text": "Lymph node of Rosenmuller"}, {"level": "Related", "text": "Popliteal lymph node"}, {"level": "Related", "text": "Subinguinal lymph node"}, {"level": "Related", "text": "Tibial lymph node"}]},
+      {"code": "C77.5", "terms": [{"level": "Preferred", "text": "Pelvic lymph nodes"}, {"level": "Related", "text": "Hypogastric lymph node"}, {"level": "Related", "text": "Iliac lymph node"}, {"level": "Related", "text": "Inferior epigastric lymph node"}, {"level": "Related", "text": "Intrapelvic lymph node"}, {"level": "Related", "text": "Obturator lymph node"}, {"level": "Related", "text": "Paracervical lymph node"}, {"level": "Related", "text": "Parametrial lymph node"}, {"level": "Related", "text": "Presymphysial lymph node"}, {"level": "Related", "text": "Sacral lymph node"}]},
+      {"code": "C77.8", "terms": [{"level": "Preferred", "text": "Lymph nodes of multiple regions"}]},
+      {"code": "C77.9", "terms": [{"level": "Preferred", "text": "Lymph node, NOS"}]}
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "range": "C80",
+   "name": "UNKNOWN PRIMARY SITE",
+   "items": [
+    {"code": "C80.0", "terms": [{"level": "Preferred", "text": "Primary site unknown, so stated"}]},
+    {"code": "C80.9", "terms": [{"level": "Preferred", "text": "Primary site unspecified"}]}
+   ]
+  }
+ ]
+}
