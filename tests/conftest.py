@@ -28,10 +28,3 @@ def base_url():
     yield f"http://127.0.0.1:{server.server_port}/"
     server.shutdown()
     server.server_close()
-
-
-@pytest.fixture(scope="session")
-def browser_context_args(browser_context_args):
-    # The offline service worker is tested on its own (test_offline.py); elsewhere it is
-    # blocked so that every test talks to the server directly (and page.route works).
-    return {**browser_context_args, "service_workers": "block"}

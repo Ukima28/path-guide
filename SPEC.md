@@ -12,7 +12,7 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   (the user's earlier single-file HTML prototype) showed only Preferred morphology terms.
 
 ## Main scenario
-1. The user opens the site (locally, or the installed app, also offline).
+1. The user opens the site (GitHub Pages or locally).
 2. Picks a reference book with the header tabs (Morphology, Topography, WHO groups,
    TNM 9), or a calculator in Tools.
 3. Types a code or a word in the search box, or browses the groups.
@@ -283,15 +283,15 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   library for the docx (it is a zip of XML; no extra package), `pdfplumber` (reads the
   TNM PDF text with positions, needed for indentation of sub-categories), `pytest`.
 - **Site: static HTML + CSS + plain JavaScript**, no framework and no front-end build
-  step. Served locally with `python -m http.server`. A web app manifest + service
-  worker make it installable and offline.
+  step. Served locally with `python -m http.server`. No offline app / service worker
+  (built in step 15, removed by user decision 2026-12-04).
 - **UI tests: `pytest-playwright`** (headless Chromium) so all tests run with one command.
 - Layout: `pathguide/` (build script) → `site/data/*.json` → `site/` (one shared
   classifier page script used by both references; each reference is a small config:
   data file, code normaliser, title). A new reference book = new data file + config +
   tab in the header.
 - Why: ~6k rows fit easily in the browser, so search runs on the device, which also
-  gives offline use for free. Hosting: GitHub Pages from the public repo `Ukima28/path-guide`
+  needs no server. Hosting: GitHub Pages from the public repo `Ukima28/path-guide`
   (user decision 2026-12-04), deployed by `.github/workflows/pages.yml`.
   Python is used only where it is best (reading Excel reliably).
 - Rejected: a server (FastAPI) and database: nothing to compute on a server.
@@ -317,6 +317,5 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - Tools: MORPHEOS's calculation tests are ported and pass; each of the 34 MORPHEOS tools has a
   browser test with one worked example whose result matches MORPHEOS for the same input;
   the user checks a few tools of their choice side by side with MORPHEOS.
-- The installed app opens and searches with the network off.
 - Every page works at 390px (phone), 820px (tablet) and 1440px (desktop): Playwright
   tests check there is no sideways scroll and the main controls are visible.

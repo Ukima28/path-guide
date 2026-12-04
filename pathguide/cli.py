@@ -5,12 +5,11 @@ import json
 import sys
 from pathlib import Path
 
-from pathguide import icdo, morphology, offline, tnm, topography, who
+from pathguide import icdo, morphology, tnm, topography, who
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
-SITE = ROOT / "site"
-DATA = SITE / "data"
+DATA = ROOT / "site" / "data"
 ICDO_FILE = "ICD-O-4.xlsx"
 WHO_FILE = "WHO group.docx"
 TNM_FILE = "tnm 9th.pdf"
@@ -102,23 +101,13 @@ def build(sources: Path = SOURCES, out: Path = DATA) -> int:
     return 0
 
 
-def precache(site: Path = SITE) -> int:
-    version, count, changed = offline.write_precache(site)
-    state = "updated" if changed else "unchanged"
-    print(f"precache.js: {count} files, version {version} ({state})")
-    return 0
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="pathguide", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("build", help="read sources/ and write site/data/*.json")
-    sub.add_parser("precache", help="write site/precache.js (files for the offline app)")
     args = parser.parse_args(argv)
     if args.command == "build":
-        return build() or precache()
-    if args.command == "precache":
-        return precache()
+        return build()
     return 0
 
 

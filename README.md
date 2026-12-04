@@ -7,8 +7,7 @@ Basis: order of the Ministry of Health of Ukraine No. 473 of 07.04.2026.
 
 **Site:** https://ukima28.github.io/path-guide/
 
-It works on phone, tablet and desktop, and can be installed as an app that works offline
-(in Chrome: the "Install" icon in the address bar).
+It works on phone, tablet and desktop.
 
 ## Run locally
 
@@ -29,5 +28,4 @@ uv run ruff check . && uv run ruff format --check .
 ## Publishing
 
 Every push to `main` publishes the `site/` folder to GitHub Pages
-(`.github/workflows/pages.yml`). After changing any file in `site/`, run
-`uv run pathguide precache` so the installed app picks up the change.
+(`.github/workflows/pages.yml`).

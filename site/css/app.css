@@ -435,11 +435,11 @@ button.slot { width: 100%; font-family: inherit; text-align: left; cursor: point
 .cat.x3 { grid-template-columns: max(4.6em, var(--lab, 0ch)) 6.5em minmax(0, 1fr); }
 .cat.x3.l1 { padding-left: 0; }
 .cat.x3.l1 .lab { padding-left: calc(var(--lvl, 1) * 2ch); }
-.cat.hd { padding-bottom: var(--space-2); font-size: 13px; line-height: 18px; }
+.cat.hd { padding-bottom: var(--space-2); font-size: 14px; line-height: 19px; }
 .ttab-wrap { overflow-x: auto; margin: var(--space-2) 0; }
 .ttab { border-collapse: collapse; font-size: 16px; line-height: 23px; }
 .ttab th, .ttab td { padding: var(--space-1) var(--space-4) var(--space-1) 0; text-align: left; vertical-align: top; font-weight: 400; }
-.ttab th { font-size: 13px; line-height: 18px; }
+.ttab th { font-size: 14px; line-height: 19px; }
 .cat.x { grid-template-columns: max(4.6em, var(--lab, 0ch)) minmax(0, 1fr) minmax(0, 14em); }
 .blk.ss .cat { grid-template-columns: 2em minmax(0, 1fr); gap: var(--space-2); }
 .blk.ss .cat.x { grid-template-columns: 2em minmax(0, 1fr) minmax(0, 14em); }
@@ -490,7 +490,7 @@ button.slot { width: 100%; font-family: inherit; text-align: left; cursor: point
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .tab {
     justify-content: center;
-    padding: 0 2px;
+    padding: 0 var(--space-1);
     font-size: 15px;
     border: var(--border-px) solid var(--frame-inner);
     border-radius: var(--radius-md);
@@ -619,7 +619,7 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .tcw > .star { position: absolute; top: var(--space-2); right: var(--space-2); border-color: transparent; background: transparent; box-shadow: none; }
 .tools .star svg { width: 22px; height: 22px; fill: none; stroke: var(--ink-muted); stroke-width: .9; stroke-linejoin: miter; }
 .tools .star[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--outline); }
-.tools .star:focus-visible { outline: 3px dashed var(--info); outline-offset: 2px; }
+.tools .star:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
 .tbtns { display: flex; gap: var(--space-2); flex: none; }
 .tbtns .star { width: 48px; height: 48px; }
 .tools .clr[hidden] { display: none; }
@@ -637,15 +637,39 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .f > span:first-child { font-size: 15px; line-height: 21px; }
 .f.site { max-width: 640px; }
 .tools .hint { display: block; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
-.tools select.pg-field__input { padding-right: var(--space-2); }
+/* Pixel ▼ (7x4 pixels at 3px, ink #484848) instead of the browser's select arrow. */
+.tools select.pg-field__input {
+  appearance: none;
+  padding-right: calc(var(--space-4) + 21px + var(--space-3));
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges' fill='%23484848'%3E%3Cpath d='M0 0h7v1h-7zM1 1h5v1h-5zM2 2h3v1h-3zM3 3h1v1h-1z'/%3E%3C/svg%3E") right var(--space-4) center / 21px 12px no-repeat;
+}
 .tools .narrow { max-width: 140px; }
 .tools .pick { width: auto; max-width: 240px; height: 36px; font-size: 15px; }
-.tools output.big { font-size: 22px; line-height: 48px; }
+.tools output.big { font-size: 24px; line-height: 48px; }
 .hrow { display: flex; align-items: center; gap: var(--space-3); }
 .hrow.nowrap { flex-wrap: nowrap; }
 .chk { cursor: pointer; }
-.chk input, .seg input { accent-color: var(--accent); }
-.chk input { flex: none; width: 20px; height: 20px; margin: 0; }
+.seg input { accent-color: var(--accent); }
+/* Pixel checkbox (Pixel GBA field look) instead of the browser's own; the tick is a
+   pixel SVG in accent-ink (#202020). */
+.chk input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: var(--border-px) solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: inset 0 3px 0 var(--ink-shadow);
+  cursor: pointer;
+}
+.chk input[type="checkbox"]:checked {
+  border-color: var(--accent-edge);
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges' fill='%23202020'%3E%3Cpath d='M5 0h1v2h-1zM4 1h1v2h-1zM3 2h1v2h-1zM2 3h1v2h-1zM1 2h1v2h-1zM0 1h1v2h-1z'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  box-shadow: none;
+}
+.chk input[type="checkbox"]:focus-visible { outline: 3px dashed var(--focus); outline-offset: 3px; }
 .checks { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-4); }
 .tools .icon { width: 36px; padding: 0; font-size: 20px; }
 .tools .danger { color: var(--danger); }
@@ -695,9 +719,9 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .tablebox { overflow-x: auto; margin: 0 0 var(--space-4); }
 .tbl { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 22px; }
 .tbl th { font-size: 14px; line-height: 19px; color: var(--ink-muted); text-align: left; vertical-align: bottom; }
-.tbl th, .tbl td { padding: var(--space-2) var(--space-3); border-bottom: 2px solid var(--frame-inner); }
+.tbl th, .tbl td { padding: var(--space-2) var(--space-3); border-bottom: var(--border-px) solid var(--frame-inner); }
 .tbl .num { text-align: right; white-space: nowrap; }
-.tbl .strong { color: var(--accent-edge); font-size: 19px; }
+.tbl .strong { color: var(--accent-edge); font-size: 20px; }
 .tbl .pg-field__input { height: 36px; min-width: 64px; font-size: 16px; }
 .tbl .mag { display: inline-flex; align-items: center; gap: var(--space-1); }
 .tbl .mag input { width: 72px; }
@@ -729,7 +753,7 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .key .kn { font-size: 30px; line-height: 34px; text-align: right; }
 .key .kname { grid-column: 1 / -1; font-size: 15px; line-height: 19px; }
 .key .kp { grid-column: 1 / -1; font-size: 14px; line-height: 18px; color: var(--ink-muted); }
-.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 var(--space-1); border: 2px solid var(--outline); border-radius: var(--radius-sm); background: var(--surface-alt); font: inherit; font-size: 15px; }
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 27px; height: 27px; padding: 0 var(--space-1); border: var(--border-px) solid var(--outline); border-radius: var(--radius-sm); background: var(--surface-alt); font: inherit; font-size: 15px; }
 .total { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-4); }
 .bar-t { flex: 1 1 160px; height: 15px; border: var(--border-px) solid var(--outline); border-radius: var(--radius-sm); background: var(--meter-track); overflow: hidden; }
 .bar-t i { display: block; height: 100%; background: var(--meter-high); }
@@ -758,10 +782,10 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .tdialog[open] { display: flex; flex-direction: column; }
 .tdialog::backdrop { background: rgba(64, 64, 64, .45); }
 .tdialog .dh { padding: var(--space-4) var(--space-6) var(--space-2); }
-.tdialog .dh h3 { margin: 0; font-size: 22px; line-height: 28px; }
+.tdialog .dh h3 { margin: 0; font-size: 24px; line-height: 30px; }
 .tdialog .db { overflow-y: auto; padding: 0 var(--space-6); font-size: 16px; line-height: 23px; }
 .tdialog .df { display: flex; justify-content: end; padding: var(--space-4) var(--space-6); }
-.man h3 { margin: var(--space-4) 0 var(--space-1); font-size: 19px; line-height: 24px; color: var(--frame); }
+.man h3 { margin: var(--space-4) 0 var(--space-1); font-size: 20px; line-height: 26px; color: var(--frame); }
 .man h3:first-child { margin-top: 0; }
 .man p { margin: 0 0 var(--space-2); }
 .man ul { margin: 0 0 var(--space-2); padding-left: var(--space-8); }
@@ -797,10 +821,20 @@ a.tcard:active { transform: translateY(3px); box-shadow: none; }
 .tfields { display: flex; flex-direction: column; align-items: start; gap: var(--space-2); }
 .tfields .pg-field__input { max-width: 160px; }
 .tbl .pat { width: 72px; height: 36px; font-size: 16px; }
+.tools .tbl select.pat { padding: 0 calc(var(--space-2) + 21px + var(--space-2)) 0 var(--space-3); background-position: right var(--space-2) center; }
 .tbl.cores td:first-child .pg-field__input { min-width: 128px; }
 /* Phone: segmented choices wrap, so each option is its own outlined chip. */
 @media (max-width: 599px) {
   .seg { gap: var(--space-2); border: 0; border-radius: 0; overflow: visible; background: none; }
   .seg label, .seg label + label { border: var(--border-px) solid var(--outline); border-radius: var(--radius-md); overflow: hidden; }
   .seg span { min-height: 40px; }
+}
+
+/* Style consistency (Pixel GBA): commands in capitals, like CLEAR in the references;
+   on phones every control is a 45px touch target (the system asks for at least 44px). */
+.tools .pg-btn, .tdialog .pg-btn { text-transform: uppercase; }
+@media (max-width: 599px) {
+  .tools .pg-btn--sm, .tdialog .pg-btn--sm, .tools .tbl .pg-field__input, .tools .pick, .tools .tbl .pat,
+  .tools .mag .pg-field__input, .cats-edit .pg-field__input { min-height: 45px; height: 45px; }
+  .tools .icon, .tools .hrow .icon { width: 45px; min-width: 45px; min-height: 45px; }
 }

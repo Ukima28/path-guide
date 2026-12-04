@@ -41,7 +41,7 @@ Status: approved by the user (2026-12-04): repo name `path-guide`, keep the Free
 - `uv run pytest` green incl. the source-folder test.
 - `git log` on `main` has one commit; no commit on GitHub names the source folder.
 - The Pages URL opens in Chrome: home, all four references, Tools, ICD-O search; the service
-  worker works under the repo sub-path (install the app, network off, it still opens).
+  worker was removed later (see Progress).
 
 ## User answers (2026-12-04)
 1. Repo name: `path-guide` → `https://ukima28.github.io/path-guide/`.
@@ -53,4 +53,5 @@ Status: approved by the user (2026-12-04): repo name `path-guide`, keep the Free
   commit by the no-reply address; local `user.email` set to it). Pages deploy green;
   in Chrome the site opens at https://ukima28.github.io/path-guide/, ICD-O search
   `8140/3` → 13 found, service worker scope `/path-guide/`, 43 files cached, font loaded.
-  Waiting for the user's check: install the app, network off (also closes step 15).
+- 2026-12-04: user: "прибери PWA" — offline app removed (step 15 cancelled); `site/sw.js`
+  stays as a clean-up worker that unregisters itself and clears the old cache.

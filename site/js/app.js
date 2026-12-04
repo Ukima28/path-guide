@@ -92,9 +92,11 @@ window.addEventListener("hashchange", route);
 // Run after every deferred script (e.g. classifier.js) has registered its view.
 document.addEventListener("DOMContentLoaded", route);
 
-// Offline app (SPEC "Stack"): the service worker caches the whole site on the first visit.
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Path Guide: offline cache not available", e));
-  });
+// No offline app any more (user decision 2026-12-04): remove a service worker and its
+// caches left by an earlier version, so pages always come from the server.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+}
+if ("caches" in window) {
+  caches.keys().then((keys) => keys.filter((k) => k.startsWith("pathguide-")).forEach((k) => caches.delete(k)));
 }

@@ -3,9 +3,8 @@ Personal reference site for a pathologist: ICD-O-4 morphology and topography cla
 
 ## Commands
 - Build data: `uv run pathguide build` (reads `sources/ICD-O-4.xlsx`, `sources/WHO group.docx`, `sources/tnm 9th.pdf`; writes `site/data/*.json`)
-- Offline file list: `uv run pathguide precache` (writes `site/precache.js`; `build` runs it too). Run it after changing any file in `site/`, or a test fails
 - Site: `uv run python -m http.server 8000 -d site` → http://localhost:8000
-- Publish: commit on `main`, then `git push` (the Pages workflow deploys `site/` to https://ukima28.github.io/path-guide/). Run the tests and `pathguide precache` first
+- Publish: commit on `main`, then `git push` (the Pages workflow deploys `site/` to https://ukima28.github.io/path-guide/). Run the tests first
 - Tests: `uv run pytest` (first time: `uv run playwright install chromium`)
 - Lint / format: `uv run ruff check . && uv run ruff format --check .`
 
