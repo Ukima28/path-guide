@@ -47,3 +47,10 @@ Status: approved by the user (2026-12-04): repo name `path-guide`, keep the Free
 1. Repo name: `path-guide` → `https://ukima28.github.io/path-guide/`.
 2. Font: keep Free Pixel (licence "DEMO - not for commercial use"; the site is non-commercial).
 3. Step 16 is done after 17; step 15 is checked on the Pages site.
+
+## Progress
+- 2026-12-04: published. Repo https://github.com/Ukima28/path-guide (public, `main`, one
+  commit by the no-reply address; local `user.email` set to it). Pages deploy green;
+  in Chrome the site opens at https://ukima28.github.io/path-guide/, ICD-O search
+  `8140/3` → 13 found, service worker scope `/path-guide/`, 43 files cached, font loaded.
+  Waiting for the user's check: install the app, network off (also closes step 15).
