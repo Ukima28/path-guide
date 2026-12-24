@@ -129,12 +129,14 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
     use it. Otherwise the general rule on page 8: **pM1** "Distant metastasis
     microscopically confirmed" with the note "pM0 and pMX are not valid categories".
     If the site's cM1 has sub-categories (cM1a, cM1b…), they are shown under pM1 as
-    pM1a, pM1b… (page 8: "pM1 may be further specified in the same way as M1").
+    pM1a, pM1b… (page 8: "pM1 may be further specified in the same way as M1"), also
+    where the book prints them without an indent (Ovary, Urinary Bladder, Adrenal Medulla).
     No pM0, no pMX.
   - Notes the book prints after the clinical M list are kept too (user decision,
     2026-12-24): shown under pM as printed. Lung is the exception, because its notes
     explain marks in two lists: a–d are shown under pT, e–f under pM. Affected sites:
-    Stomach, Lung, Carcinoma of Skin, Melanoma of Skin, Cervix Uteri, Prostate. The build
+    Stomach, Lung, Carcinoma of Skin, Melanoma of Skin, Cervix Uteri, Prostate. A note
+    printed under the pathological T heading itself (Breast) is shown under pT. The build
     never drops a note silently: a note that is not shown (e.g. one that belongs to a cN
     list replaced by a separate pN list) is named in the review list.
   - If the book says a category is not applicable (e.g. Brain: "Not applicable for

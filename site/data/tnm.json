@@ -813,7 +813,8 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["Distant metastasis includes peritoneal seeding, positive peritoneal cytology, and omental tumour not part of continuous extension."]}
          ]
         }
        ]
@@ -1621,7 +1622,8 @@
           {"c": "pT2a", "d": "Tumour more than 3 cm but not more than 4 cm in greatest dimension\nor\nTumour not more than 4 cm in greatest dimension that invades one or more of the following:\nThe main bronchus (up to the carina, but without involvement of the carina)\nInvades the visceral pleura\nAn adjacent lobe\nIs associated with atelectasis or obstructive pneumonitis that extends to The hilar region either involving part of or the entire lung\nInvades an adjacent lobe", "l": 0},
           {"c": "pT2b", "d": "Tumour more than 4 cm but not more than 5 cm in greatest dimension", "l": 0},
           {"c": "pT3", "d": "Tumour more than 5 cm but not more than 7 cm in greatest dimension\nor\nTumour not more than 7 cm that directly invades any of the following:\nParietal pleura, chest wall (including superior sulcus tumours), pericardium,\nPhrenic nerve, azygos vein <sup>d</sup>, thoracic nerve roots (i.e., T1, T2), stellate ganglion\nor\nSeparate tumour nodule(s) in the same lobe as the primary", "l": 0},
-          {"c": "pT4", "d": "Tumour more than 7 cm\nor\nTumour of any size that invades any of the following:\nMediastinum, thymus, trachea, carina,\nRecurrent laryngeal nerve, vagus nerve,\nOesophagus, diaphragm,\nHeart, aorta, superior or inferior vena cava, intrapericardial pulmonary arteries or veins, supra-aortic arteries, brachiocephalic veins, subclavian vessels,\nVertebral body, lamina, spinal canal, cervical nerve roots, brachial plexus or separate tumour nodule(s) in a different ipsilateral lobe to that of the primary", "l": 0}
+          {"c": "pT4", "d": "Tumour more than 7 cm\nor\nTumour of any size that invades any of the following:\nMediastinum, thymus, trachea, carina,\nRecurrent laryngeal nerve, vagus nerve,\nOesophagus, diaphragm,\nHeart, aorta, superior or inferior vena cava, intrapericardial pulmonary arteries or veins, supra-aortic arteries, brachiocephalic veins, subclavian vessels,\nVertebral body, lamina, spinal canal, cervical nerve roots, brachial plexus or separate tumour nodule(s) in a different ipsilateral lobe to that of the primary", "l": 0},
+          {"notes": ["<sup>a</sup> Tis includes adenocarcinoma in situ – Tis(AIS) – and squamous carcinoma in situ – Tis (SCIS).", "<sup>b</sup> The uncommon superficial spreading tumour of any size with its invasive component limited to the bronchial wall, which may extend proximal to the main bronchus, is also classified as T1a.", "<sup>c</sup> Solitary adenocarcinoma (not more than 3 cm in greatest dimension), with a predominantly lepidic pattern and not more than 5 mm invasion in greatest dimension in any one focus.", "Invasive mucinous adenocarcinomas should be staged as other invasive adenocarcinomas, i.e., only the invasive size being used as the T descriptor (regardless of the extent of the lepidic component).", "<sup>d</sup> Although these structures lie within the mediastinum invasion of these structure is not considered sufficient mediastinal penetration to be classified as a T4 category."]}
          ]
         },
         {
@@ -1646,7 +1648,8 @@
           {"c": "pM1c", "d": "Multiple extrathoracic metastases in a single or multiple organ(s) or organ system(s)", "l": 1},
           {"c": "pM1c1", "d": "Multiple extrathoracic metastases in a single organ or organ system", "l": 1},
           {"c": "pM1c2", "d": "Multiple extrathoracic metastases in multiple organs or organ systems(s)", "l": 1},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["<sup>e</sup> Most pleural (pericardial) effusions with lung cancer are due to the tumour. In a few patients, however, multiple microscopic examinations of pleural (pericardial) fluid are negative for tumour, and the fluid is non-bloody and is not an exudate. Where these elements and clinical judgment dictate that the effusion is not related to the tumour, the effusion should be excluded as a staging descriptor.", "<sup>f</sup> This includes the involvement of a single non-regional node."]}
          ]
         }
        ]
@@ -1959,7 +1962,8 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["* Contralateral nodes in non-melanoma non-head and neck cancer are distant metastases."]}
          ]
         }
        ]
@@ -2135,7 +2139,8 @@
           {"c": "pM1b", "d": "Lung", "l": 1},
           {"c": "pM1c", "d": "Other non-central nervous system sites", "l": 1},
           {"c": "pM1d", "d": "Central nervous system", "l": 1},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["* Suffixes for M category:", "(0) lactic dehydrogenase (LDH) – not elevated", "(1) LDH – elevated", "so that M1a(1) is metastasis in skin, subcutaneous tissue, or lymph node(s) beyond the regional lymph nodes with elevated LDH.", "No suffix is used if LDH is not recorded or unspecified."]}
          ]
         }
        ]
@@ -2239,7 +2244,8 @@
           {"c": "pT4b", "d": "Ulceration, ipsilateral satellite skin nodules or skin oedema (including peau d’orange)", "l": 1},
           {"c": "pT4c", "d": "Both 4a and 4b", "l": 1},
           {"c": "pT4d", "d": "Inflammatory carcinoma <sup>d</sup>", "l": 1},
-          {"notes": ["<sup>a</sup> The AJCC exclude Tis (LCIS).", "<sup>b</sup> Microinvasion is the extension of cancer cells beyond the basement membrane into the adjacent tissues with no focus more than 0.1 cm in greatest dimension. When there are multiple foci of microinvasion, the size of only the largest focus is used to classify the microinvasion. (Do not use the sum of all individual foci.) The presence of multiple foci of microinvasion should be noted, as it is with multiple larger invasive carcinomas.", "<sup>c</sup> Invasion of the dermis alone does not qualify as T4. Chest wall includes ribs, intercostal muscles and serratus anterior muscle but not pectoral muscle.", "<sup>d</sup> Inflammatory carcinoma of the breast is characterised by diffuse, brawny induration of the skin with an erysipeloid edge, usually with no underlying mass. If the skin biopsy is negative and there is no localised measurable primary cancer, the T category is pTX when pathologically staging a clinical inflammatory carcinoma (T4d). Dimpling of the skin, nipple retraction or other skin changes, except those in T4b and T4d, may occur in T1, T2 or T3 without affecting the classification."]}
+          {"notes": ["<sup>a</sup> The AJCC exclude Tis (LCIS).", "<sup>b</sup> Microinvasion is the extension of cancer cells beyond the basement membrane into the adjacent tissues with no focus more than 0.1 cm in greatest dimension. When there are multiple foci of microinvasion, the size of only the largest focus is used to classify the microinvasion. (Do not use the sum of all individual foci.) The presence of multiple foci of microinvasion should be noted, as it is with multiple larger invasive carcinomas.", "<sup>c</sup> Invasion of the dermis alone does not qualify as T4. Chest wall includes ribs, intercostal muscles and serratus anterior muscle but not pectoral muscle.", "<sup>d</sup> Inflammatory carcinoma of the breast is characterised by diffuse, brawny induration of the skin with an erysipeloid edge, usually with no underlying mass. If the skin biopsy is negative and there is no localised measurable primary cancer, the T category is pTX when pathologically staging a clinical inflammatory carcinoma (T4d). Dimpling of the skin, nipple retraction or other skin changes, except those in T4b and T4d, may occur in T1, T2 or T3 without affecting the classification."]},
+          {"notes": ["When classifying pT, the tumour size is a measurement of the invasive component. If there is a large in situ component (e.g., 4 cm) and a small invasive component (e.g., 0.5 cm), the tumour is coded pT1a."]}
          ]
         },
         {
@@ -2450,7 +2456,8 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["<sup>1</sup> FIGO excludes uterine serosa and adnexal involvement from M1. UICC and AJCC align and include uterine serosa and adnexal involvement in M1."]}
          ]
         }
        ]
@@ -2668,6 +2675,8 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1a", "d": "Pleural effusion with positive cytology", "l": 1},
+          {"c": "pM1b", "d": "Parenchymal metastasis and metastasis to extra-abdominal organs (including inguinal lymph nodes and lymph nodes outside the abdominal cavity)", "l": 1},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -2815,7 +2824,8 @@
           {"c": "pM1a", "d": "Non‐regional lymph node(s)", "l": 1},
           {"c": "pM1b", "d": "Bone(s)", "l": 1},
           {"c": "pM1c", "d": "Other site(s)", "l": 1},
-          {"notes": ["* pM0 and pMX are not valid categories."]}
+          {"notes": ["* pM0 and pMX are not valid categories."]},
+          {"notes": ["Due to the effect of stage migration (see page 14), it is important that the procedures for determining the T, N, and M categories are recorded when known. The use of different imaging techniques in prostate cancer has resulted in increasing stage migration, particularly when MRI is used rather than palpation to determine the T category or PSMAPET is used to assess lymph node status and metastases. If the imaging technique used is known, the suffix abbreviations for MRI and PET below should be used. If not known or nor recorded, it is assumed that the T category has been determined by palpation", "MRI: (mr), e.g., T2b(mr), Stage II(mr)", "PSMAPET: (PET), e.g., N1(PET), Stage IV(PET)", "<sup>1</sup> Metastasis no larger than 0.2 cm can be designated pNmi. (See Introduction, pN, page 7.)", "<sup>2</sup> When more than one site of metastasis is present, the most advanced category is used. (p)M1c is the most advanced category."]}
          ]
         }
        ]
@@ -3039,6 +3049,8 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1a", "d": "Non‐regional lymph nodes", "l": 1},
+          {"c": "pM1b", "d": "Other distant metastasis", "l": 1},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -3174,6 +3186,9 @@
          "h": "pM – Distant Metastasis*",
          "items": [
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1a", "d": "Bone only", "l": 1},
+          {"c": "pM1b", "d": "Distant sites excluding bone", "l": 1},
+          {"c": "pM1c", "d": "Bone and other distant sites", "l": 1},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }

@@ -27,6 +27,7 @@ from pathguide.tnm_pdf import PAGE_OFFSET, Line, join_words, page_lines, read_pa
 LABEL = re.compile(r"^[cCp]?([TNM])(?:X|is|a|\d[a-z]{0,2}\d?)?(?:\((?:sn|i\+|mol\+)\))?:?$")
 ANAT_LABEL = re.compile(r"^(?:\d+\.|[a-z]\)|▪)$")
 LABEL_IN_TEXT = re.compile(r"\bc([TNM](?:X|is|\d[a-z]{0,2}\d?)?)\b")
+M1_SUB = re.compile(r"^c?M1[a-z]")
 MARK = re.compile(r"^(\*+|<sup>)")
 CORRESPOND = re.compile(
     r"^The (p[TNM][^.]*?) categor(?:y|ies) corresponds? to the ([^.]*?) categor(?:y|ies)"
@@ -591,7 +592,10 @@ class SiteParser:
     # notes
     def note_line(self, ln: Line):
         nl = self.note_lines
-        if nl and (MARK.match(ln.text) or ln.x0 > self.margin(ln) + 3 or self.short(nl[-1])):
+        # an indented line starts a paragraph, unless the line above has the same indent
+        # (Melanoma of Skin: a whole note is indented)
+        indented = ln.x0 > self.margin(ln) + 3 and nl and abs(ln.x0 - nl[-1].x0) > 1
+        if nl and (MARK.match(ln.text) or indented or self.short(nl[-1])):
             self.flush_notes()
         self.note_lines.append(ln)
 
@@ -761,6 +765,33 @@ def rename_heading(h: str) -> str:
     return re.sub(r"^c?([TNM]) – ", r"p\1 – ", h)
 
 
+def notes_in(block: Block) -> list[str]:
+    return [n for it in block.items if isinstance(it, dict) for n in it.get("notes", [])]
+
+
+def clinical_m_notes(sp: SiteParser, part: str, log: list[str]) -> dict[str, list[str]]:
+    """Notes printed after the clinical M list, by the p block they are shown under."""
+    out: dict[str, list[str]] = {"T": [], "M": []}
+    block = sp.blocks.get((part, False, "M"))
+    kind = "M"
+    for note in notes_in(block) if block else []:
+        mark = re.match(r"<sup>(\w)</sup>", note)
+        if mark:  # a paragraph without a mark belongs to the note above it
+            kind = "T" if mark[1] in ov.M_NOTES_OF_T.get(sp.name, ()) else "M"
+        out[kind].append(rename_text(note, log))
+    return out
+
+
+def hidden_notes(sp: SiteParser, part: str, used: set) -> list[str]:
+    """Review lines for the notes of the part's blocks that are not shown on the site."""
+    return [
+        f"note not shown ({'p' if path else 'c'}{kind} list, p. {min(block.pages)}): {note}"
+        for (p, path, kind), block in sp.blocks.items()
+        if p == part and (path, kind) not in used
+        for note in notes_in(block)
+    ]
+
+
 def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
     j = sp.j
     site = {"name": sp.name, "page": sp.lines[0].page if sp.lines else 0, "blocks": [], "parts": []}
@@ -771,6 +802,10 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
         log: list[str] = []
         blocks = []
         name = part or "(whole site)"
+        used: set[tuple[bool, str]] = set()  # (pathological, kind) of the blocks shown
+        own_m = sp.blocks.get((part, True, "M"))
+        own_m = own_m if own_m and any(isinstance(x, Row) for x in own_m.items) else None
+        m_notes = {} if own_m else clinical_m_notes(sp, part, log)
         for kind in "TN":
             sep = sp.blocks.get((part, True, kind))
             intro = sp.intros.get((part, kind), [])
@@ -780,6 +815,7 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
                     sp.heads.get((part, False, kind), "")
                 )
                 items = finish_items(sep.items, j, False, log)
+                used.add((True, kind))
                 cols = table_cols(sep.table)
                 how = f"separate p list (p. {min(sep.pages)})"
             elif sp.corr.get((part, kind)) == "ref":
@@ -800,6 +836,10 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
                     raise SourceError(f"{sp.name}/{name}: p{kind} corresponds but no c{kind} list")
                 h = rename_heading(sp.heads.get((part, False, kind), ""))
                 items = finish_items(clin.items, j, True, log)
+                used.add((False, kind))
+                if sep and notes_in(sep):  # Breast: a note under the pT heading, no pT list
+                    items.append({"notes": notes_in(sep)})
+                    used.add((True, kind))
                 cols = table_cols(clin.table)
                 how = f"renamed from c{kind} (p. {min(clin.pages)}): {sp.corr[(part, kind)]}"
             elif intro and sp.heads.get((part, True, kind)):
@@ -814,11 +854,13 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
             if not h:
                 raise SourceError(f"{sp.name}/{name}: no heading for p{kind}")
             items = [{"p": t} for t in intro] + items
+            if m_notes.get(kind):
+                items.append({"notes": m_notes[kind]})
             blocks.append({"h": h, **({"cols": cols} if cols else {}), "items": items})
             review.append(f"  {name}: {h}: {how}")
         # pM: the site's own pM list, else page 8 + sub-categories of cM1
-        own_m = sp.blocks.get((part, True, "M"))
-        if own_m and any(isinstance(x, Row) for x in own_m.items):
+        if own_m:
+            used.add((True, "M"))
             h = sp.heads.get((part, True, "M")) or rename_heading(
                 sp.heads.get((part, False, "M"), "")
             )
@@ -833,13 +875,17 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
             clin_m = sp.blocks.get((part, False, "M"))
             subs = []
             if clin_m:
-                subs = [x for x in clin_m.items if isinstance(x, Row) and x.level >= 1]
+                # by label: some sites print them without an indent (Ovary, Urinary Bladder)
+                subs = [x for x in clin_m.items if isinstance(x, Row) and M1_SUB.match(x.c)]
             items = [dict(x) for x in sp.pm["items"] if "notes" not in x]
             for s in subs:
                 new = rename_label(s.c)
-                items.append({"c": new, "d": j.definition(s.lines), "l": s.level})
+                items.append({"c": new, "d": j.definition(s.lines), "l": max(s.level, 1)})
                 log.append(f"pM sub-category {s.c} -> {new}")
             items += [dict(x) for x in sp.pm["items"] if "notes" in x]
+            used.add((False, "M"))
+            if m_notes["M"]:
+                items.append({"notes": m_notes["M"]})
             blocks.append({"h": sp.pm["h"], "items": items})
             review.append(
                 f"  {name}: {sp.pm['h']}: page 8"
@@ -847,6 +893,7 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
             )
         s_block = sp.blocks.get((part, True, "S"))
         if s_block:  # Testis: S – Serum Tumour Markers (user decision)
+            used.add((True, "S"))
             h = sp.heads[(part, True, "S")]
             blocks.append({"h": h, "items": finish_items(s_block.items, j, False, log)})
             review.append(f"  {name}: {h}: as printed")
@@ -856,7 +903,7 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
             del entry["intro"]
         site["parts"].append(entry)
         built[(sp.name, part)] = blocks
-        for x in log:
+        for x in log + hidden_notes(sp, part, used):
             review.append(f"    {x}")
     return site
 

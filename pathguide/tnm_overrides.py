@@ -84,6 +84,10 @@ YP_HEADINGS = {"Breast Tumours": "Post-treatment yp Classification:"}
 # paragraphs (they stay notes of the block above).
 NOTE_CONTINUES = {"Breast Tumours": ("Not clinically detected is defined",)}
 
+# Notes the book prints after the clinical M list are shown under pM (user decision, step 18).
+# Site -> marks of those notes that explain marks in the T list instead: shown under pT.
+M_NOTES_OF_T = {"Lung": ("a", "b", "c", "d")}
+
 # Lists printed after the parts' own lists that belong to every part: site -> the first
 # category (N: from "N – Regional Lymph Nodes" on, all parts share the lists).
 SHARED_FROM = {"Uterine Sarcomas": "N"}
