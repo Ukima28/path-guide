@@ -1,6 +1,6 @@
-"""Step 9: TNM viewer. Systems (sidebar; swipe strip on phones) -> sites -> site page with
+"""Steps 9 and 21b: TNM viewer. Systems (side list; swipe strip on phones) -> sites -> site page with
 Anatomical Sites and Subsites, then pT, pN, pM (per part) with notes and the lymph node
-requirement, as in the approved preview. Text on the page is compared with site/data/tnm.json."""
+requirement. Text on the page is compared with site/data/tnm.json."""
 
 import json
 import re
@@ -20,7 +20,7 @@ HN = DATA["systems"][0]
 def open_tnm(page: Page, width: int = DESKTOP, hash_: str = "#tnm"):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(f"/{hash_}")
-    expect(page.locator(".tnm-site h2")).to_be_visible()
+    expect(page.locator(".tnm-site .blk").first).to_be_visible()
 
 
 def sites(page: Page):
@@ -44,7 +44,7 @@ def test_oral_cavity_page(page: Page, width: int):
     open_tnm(page, width)
     expect(page.locator(".slot[aria-current]")).to_have_text("Head and Neck Tumours")
     expect(sites(page)).to_have_text([s["name"] for s in HN["sites"]])
-    expect(page.locator(".tnm-site h2")).to_have_text("Oral Cavity and Mucosal Lip")
+    expect(page.locator("h1")).to_have_text("Oral Cavity and Mucosal Lip")
     expect(page.locator(".blk-h")).to_have_text(
         [
             "Anatomical Sites and Subsites",
@@ -75,8 +75,8 @@ def test_oral_cavity_page(page: Page, width: int):
 def test_pharynx_parts(page: Page, width: int):
     open_tnm(page, width)
     sites(page).filter(has_text=re.compile("^Pharynx$")).click()
-    expect(page.locator(".tnm-site h2")).to_have_text("Pharynx")
-    expect(page.locator(".tpart h3")).to_have_text([p["name"] for p in HN["sites"][1]["parts"]])
+    expect(page.locator("h1")).to_have_text("Pharynx")
+    expect(page.locator(".tpart-h")).to_have_text([p["name"] for p in HN["sites"][1]["parts"]])
     naso = block(page, "pM – Distant Metastasis*", "Nasopharynx (C11)")
     assert labels(naso) == ["pM1", "pM1a", "pM1b"]
     expect(page).to_have_url(re.compile("#tnm/head-and-neck-tumours/pharynx$"))
@@ -85,7 +85,7 @@ def test_pharynx_parts(page: Page, width: int):
 
 def test_link_opens_site_and_footnote_marks_are_superscript(page: Page):
     open_tnm(page, hash_="#tnm/head-and-neck-tumours/larynx")
-    expect(page.locator(".tnm-site h2")).to_have_text("Larynx")
+    expect(page.locator("h1")).to_have_text("Larynx")
     expect(page.locator(".tsites:visible .tsite[aria-current]")).to_have_text("Larynx")
     expect(page.locator(".tsub")).to_have_text(["Supraglottis", "Glottis", "Subglottis"])
     open_tnm(page, hash_="#tnm")
@@ -103,7 +103,7 @@ def test_labels_never_overlap_definitions_on_any_site(page: Page):
     bad = []
     for system, site in hrefs:
         page.goto(f"/#tnm/{slug(system)}/{slug(site)}")
-        expect(page.locator(".tnm-site h2")).to_have_text(site)
+        expect(page.locator("h1")).to_have_text(site)
         bad += page.evaluate(
             """() => [...document.querySelectorAll('.cat .lab')].filter(l =>
                  l.getBoundingClientRect().right > l.nextElementSibling.getBoundingClientRect().left + 0.5
@@ -148,13 +148,13 @@ def test_systems_open_and_close_like_an_accordion(page: Page, width: int):
     expect(skin).to_have_attribute("aria-expanded", "true")
     expect(head).to_have_attribute("aria-expanded", "false")  # the other one closes
     expect(sites(page)).to_have_text([s["name"] for s in DATA["systems"][4]["sites"]])
-    expect(page.locator(".tnm-site h2")).to_have_text("Oral Cavity and Mucosal Lip")  # unchanged
+    expect(page.locator("h1")).to_have_text("Oral Cavity and Mucosal Lip")  # unchanged
     skin.click()
     expect(skin).to_have_attribute("aria-expanded", "false")
     expect(page.locator(".tsites:visible")).to_have_count(0)
     skin.click()
     sites(page).filter(has_text=re.compile("^Melanoma of Skin$")).click()
-    expect(page.locator(".tnm-site h2")).to_have_text("Melanoma of Skin")
+    expect(page.locator("h1")).to_have_text("Melanoma of Skin")
     expect(skin).to_have_attribute("aria-expanded", "true")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
 
@@ -188,7 +188,7 @@ def test_opening_a_system_keeps_the_sidebar_in_place(page: Page):
     assert abs(skin.evaluate("e => e.getBoundingClientRect().top") - y) < 2
 
 
-def test_open_system_is_orange_and_the_sidebar_stays_put(page: Page):
+def test_open_system_has_the_book_colour_and_the_sidebar_stays_put(page: Page):
     page.set_viewport_size({"width": DESKTOP, "height": 650})
     page.goto("/#tnm/digestive-system-tumours/stomach")
     nav = page.locator(".tnm .slots")
@@ -196,11 +196,13 @@ def test_open_system_is_orange_and_the_sidebar_stays_put(page: Page):
     bg = "e => getComputedStyle(e).backgroundColor"
     digestive = nav.locator("button.slot", has_text="Digestive System Tumours")
     skin = nav.locator("button.slot", has_text="Skin Tumours")
-    orange = digestive.evaluate(bg)
-    blue = skin.evaluate(bg)
-    assert orange != blue
+    open_, closed = "rgb(210, 236, 87)", "rgba(0, 0, 0, 0)"
+    assert (digestive.evaluate(bg), skin.evaluate(bg)) == (open_, closed)
+    page.mouse.move(900, 400)
     skin.click()
-    assert skin.evaluate(bg) == orange and digestive.evaluate(bg) == blue
+    page.mouse.move(900, 400)
+    assert (digestive.evaluate(bg), skin.evaluate(bg)) == (closed, open_)
+    expect(nav.locator(".tsites .tsite")).to_have_count(5)
     # no scrollbar on the sidebar
     assert nav.evaluate("e => getComputedStyle(e).scrollbarWidth") == "none"
     # scrolling the article to its end does not push the sidebar up
@@ -223,3 +225,57 @@ def test_long_system_names_fit_their_buttons(page: Page, width: int):
              .map(b => b.textContent)"""
     )
     assert over == []
+
+
+@pytest.mark.parametrize("width", [PHONE, DESKTOP])
+def test_title_buttons_jump_to_the_categories_or_parts(page: Page, width: int):
+    open_tnm(page, width, "#tnm/digestive-system-tumours/stomach")
+    buttons = page.locator(".jump button")
+    expect(buttons).to_have_text(["pT", "pN", "pM"])
+    buttons.nth(1).click()
+    expect(block(page, "pN – Regional Lymph Nodes").locator(".blk-h")).to_be_focused()
+    assert abs(block(page, "pN – Regional Lymph Nodes").bounding_box()["y"]) < 20
+    expect(page).to_have_url(re.compile("#tnm/digestive-system-tumours/stomach$"))
+    # a site with parts: a button per part
+    page.goto("/#tnm/head-and-neck-tumours/pharynx")
+    names = [p["name"] for p in HN["sites"][1]["parts"]]
+    expect(buttons).to_have_text(names)
+    buttons.nth(2).click()
+    expect(page.locator(".tpart-h").nth(2)).to_be_focused()
+    assert abs(page.locator(".tpart").nth(2).bounding_box()["y"]) < 20
+
+
+@pytest.mark.parametrize("height", [700, 900])
+def test_last_system_is_reachable_at_the_top_of_the_page(page: Page, height: int):
+    """The side list ends inside the window although it starts below the page title."""
+    page.set_viewport_size({"width": DESKTOP, "height": height})
+    page.goto("/#tnm/digestive-system-tumours/stomach")
+    nav = page.locator(".tnm .slots")
+    expect(nav.locator("button.slot").first).to_be_visible()
+    nav.evaluate("e => { e.scrollTop = e.scrollHeight }")
+    last = nav.locator("button.slot", has_text="Brain and Spinal Cord").bounding_box()
+    assert last["y"] + last["height"] <= height
+    assert page.evaluate("window.scrollY") == 0
+
+
+def test_phone_site_names_are_whole_in_their_strip(page: Page):
+    open_tnm(page, PHONE, "#tnm/gynaecological-tumours/cervix-uteri")
+    cut = page.locator(".phone-sites .tsite").evaluate_all(
+        "els => els.filter(e => e.scrollWidth > e.clientWidth).map(e => e.textContent)"
+    )
+    assert cut == []
+    expect(page.locator(".phone-sites .tsite[aria-current]")).to_be_in_viewport(ratio=1)
+
+
+@pytest.mark.parametrize("width", [360, TABLET])
+def test_no_sideways_scroll_on_any_site(page: Page, width: int):
+    page.set_viewport_size({"width": width, "height": 900})
+    slug = lambda s: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", s.lower()))
+    wide = []
+    for system in DATA["systems"]:
+        for site in system["sites"]:
+            page.goto(f"/#tnm/{slug(system['name'])}/{slug(site['name'])}")
+            expect(page.locator("h1")).to_have_text(site["name"])
+            if page.evaluate("document.documentElement.scrollWidth") > width:
+                wide.append(site["name"])
+    assert wide == []

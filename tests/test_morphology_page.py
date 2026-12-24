@@ -1,5 +1,6 @@
-"""Step 3: morphology page. Group headings -> code cards (code + first term), accordion with the
-other terms in file order. Text on the page is compared with site/data/morphology.json."""
+"""Morphology page (steps 3 and 21a). Side list of groups -> code cards (code + first term) under
+their headings, accordion with the other terms in file order. Text on the page is compared with
+site/data/morphology.json."""
 
 import json
 import re
@@ -39,13 +40,15 @@ def all_groups(groups):
 def open_morphology(page: Page, width: int) -> None:
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/#morphology")
-    expect(page.locator(".gh").first).to_be_visible()
+    expect(page.locator(".card").first).to_be_visible()
 
 
 def group(page: Page, name: str):
-    return page.locator(".gh").filter(
-        has=page.locator(".gname", has_text=re.compile(f"^{re.escape(name)}$"))
-    )
+    """Button of a level 2 group: in the side list, on phones in the swipe strip."""
+    exact = re.compile(f"^{re.escape(name)}$")
+    if page.viewport_size["width"] < 600:
+        return page.locator(".chips button", has_text=exact)
+    return page.locator(".side button").filter(has=page.locator(".gname", has_text=exact))
 
 
 def group_path(code: str, groups=None, trail=()):
@@ -60,9 +63,8 @@ def group_path(code: str, groups=None, trail=()):
 
 
 def show_code(page: Page, code: str):
-    """Open the groups that hold a code and return its card."""
-    for name in group_path(code):
-        group(page, name).click()
+    """Pick the group that holds a code and return its card."""
+    group(page, group_path(code)[0]).click()
     return card(page, code)
 
 
@@ -94,49 +96,65 @@ def test_neoplasms_nos_80000_3_opens_to_its_five_other_terms(page: Page, width: 
     expect(c.locator(".terms")).to_be_hidden()
 
 
-def test_top_level_headings_are_the_files_level_2_headings_with_range_and_name(page: Page):
+def test_side_list_has_the_files_level_2_headings_with_range_and_name(page: Page):
     open_morphology(page, DESKTOP)
-    level2 = [g for g in DATA["groups"]]
-    expect(page.locator(".browse > .group > .gh .gname")).to_have_text([g["name"] for g in level2])
-    expect(page.locator(".browse > .group > .gh")).to_have_count(49)
-    first_with_range = next(g for g in level2 if g["range"])
-    expect(group(page, first_with_range["name"]).locator(".rng")).to_have_text(
-        first_with_range["range"]
-    )
+    level2 = DATA["groups"]
+    expect(page.locator(".side .gname")).to_have_text([g["name"] for g in level2])
+    expect(page.locator(".side button")).to_have_count(49)
+    expect(page.locator(".side .rng")).to_have_text([g["range"] for g in level2 if g["range"]])
     expect(group(page, "Neoplasms, NOS").locator(".rng")).to_have_count(0)
 
 
 def test_every_code_and_first_term_is_shown_in_file_order(page: Page):
-    """Open every group: the page lists all 2390 codes with their first term, as in the JSON."""
+    """Pick every group in turn: all 2390 codes with their first term, as in the JSON."""
     open_morphology(page, DESKTOP)
-    while (closed := page.locator('button.gh[aria-expanded="false"]')).count():
-        closed.first.click()
-    expect(page.locator(".gh.empty")).to_have_count(1)  # Non-Hodgkin lymphomas, as in the file
-    shown = page.eval_on_selector_all(
-        ".card .row",
-        "rows => rows.map(r => [r.querySelector('.code').textContent,"
-        " r.querySelector('.term').textContent])",
-    )
+    shown, headings = [], []
+    for button in page.locator(".side button").all():
+        button.click()
+        shown += page.eval_on_selector_all(
+            ".card .row",
+            "rows => rows.map(r => [r.querySelector('.code').textContent,"
+            " r.querySelector('.term').textContent])",
+        )
+        headings += page.eval_on_selector_all(
+            ".browse .gname", "els => els.map(e => e.textContent)"
+        )
     expected = [[c["code"], c["terms"][0]["text"]] for c in all_codes(DATA["groups"])]
     assert len(shown) == 2390
     assert shown == expected
-    headings = page.eval_on_selector_all(".gh .gname", "els => els.map(e => e.textContent)")
     assert headings == [g["name"] for g in all_groups(DATA["groups"])]
-    assert page.evaluate("document.documentElement.scrollWidth") <= DESKTOP
 
 
-def test_level_3_groups_are_inside_their_level_2_group(page: Page):
+def test_all_groups_are_listed_in_portions_until_one_is_picked(page: Page):
+    """Nothing picked: codes of all groups from the start of the file, 30 at a time."""
+    open_morphology(page, DESKTOP)
+    codes = [c["code"] for c in all_codes(DATA["groups"])]
+    expect(page.locator(".browse .code")).to_have_text(codes[:30])
+    page.locator(".moreb").click()
+    expect(page.locator(".browse .code")).to_have_text(codes[:60])
+    g = group(page, "Neoplasms, NOS")
+    g.click()
+    expect(g).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".browse .card")).to_have_count(15)
+    expect(page.locator(".moreb")).to_have_count(0)
+    g.click()  # a second click shows all groups again
+    expect(g).to_have_attribute("aria-pressed", "false")
+    expect(page.locator(".browse .code")).to_have_text(codes[:30])
+
+
+def test_level_3_headings_are_inside_their_level_2_group(page: Page):
     open_morphology(page, DESKTOP)
     group(page, "Leukaemias").click()
-    sub = page.locator(".gh.l3 .gname")
-    expect(sub).to_have_text(
+    expect(page.locator(".browse h2.gh")).to_have_text("980-994 Leukaemias")
+    expect(page.locator(".browse h3.gh .gname")).to_have_text(
         ["Leukaemias, NOS", "Lymphoid leukaemias", "Myeloid leukaemias", "Other leukaemias"]
     )
     group(page, "Hodgkin and non-Hodgkin lymphomas").click()
-    empty = page.locator(".gh.empty")
-    expect(empty.locator(".gname")).to_have_text("Non-Hodgkin lymphomas")
-    expect(empty.locator(".rng")).to_have_text("967-972")
-    expect(empty.locator(".count")).to_have_count(0)
+    # A heading without codes of its own is shown as in the file.
+    after = page.locator("h3.gh", has_text="967-972 Non-Hodgkin lymphomas").locator(
+        "xpath=following-sibling::*[1]"
+    )
+    expect(after).to_have_text("967-969 Mature B-cell lymphomas")
 
 
 def test_code_without_other_terms_has_no_expand_control(page: Page):
@@ -144,7 +162,7 @@ def test_code_without_other_terms_has_no_expand_control(page: Page):
     group(page, "Neoplasms, NOS").click()
     c = card(page, "80001/3")
     expect(c.locator("button")).to_have_count(0)
-    expect(c.locator(".more")).to_have_count(0)
+    expect(c.locator(".chev")).to_have_count(0)
     expect(c.locator(".term")).to_have_text("Hepatocellular neoplasm, NOS")
 
 
@@ -170,7 +188,7 @@ def test_keyboard_opens_group_and_card(page: Page):
     g = group(page, "Neoplasms, NOS")
     g.focus()
     page.keyboard.press("Enter")
-    expect(g).to_have_attribute("aria-expanded", "true")
+    expect(g).to_have_attribute("aria-pressed", "true")
     row = card(page, "80000/3").locator(".row")
     row.focus()
     page.keyboard.press("Space")
@@ -181,8 +199,8 @@ def test_open_state_survives_switching_tabs(page: Page):
     open_morphology(page, DESKTOP)
     group(page, "Neoplasms, NOS").click()
     card(page, "80000/3").locator(".row").click()
-    page.locator(".tab", has_text="WHO GROUPS").click()
-    page.locator(".tab", has_text="MORPHOLOGY").click()
+    page.locator(".tab", has_text="WHO groups").click()
+    page.locator(".tab", has_text="Morphology").click()
     expect(card(page, "80000/3").locator(".terms li")).to_have_text(BLASTOMA_ETC)
 
 
@@ -195,8 +213,9 @@ def test_no_sideways_scroll_with_long_terms_open(page: Page, width: int):
     if row.get_attribute("aria-expanded") is not None:
         row.click()
     assert page.evaluate("document.documentElement.scrollWidth") <= width
-    for gh in page.locator(".gh").all()[:5]:
-        assert gh.bounding_box()["height"] >= 44
+    buttons = ".chips button" if width < 600 else ".side button"
+    for b in page.locator(buttons).all()[:5]:
+        assert b.bounding_box()["height"] >= 44
 
 
 def test_data_load_failure_shows_a_message(page: Page):

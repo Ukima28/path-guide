@@ -2,7 +2,7 @@
 // count or as a percentage estimate), TAP and IC (by area); thresholds by indication.
 import { fmtN, num } from "./calc.js";
 import { PD_INDICATIONS, cps, tps, tpsBand } from "./ihc.js";
-import { block, esc, field, fieldDiv, kv, mount, numIn, resultText, seg, select } from "./ui.js";
+import { block, esc, field, fieldDiv, kv, mount, numIn, resultText, seg, select, split } from "./ui.js";
 
 export default function pdl1(root) {
   mount(root, {
@@ -57,10 +57,10 @@ export default function pdl1(root) {
         ? `<div class="tablebox"><table class="tbl"><thead><tr><th>Поріг</th><th>Клон</th><th>Примітка</th><th>Результат</th></tr></thead><tbody>` +
           cuts.map((c) =>
             `<tr><td>${c.score} ≥ ${c.cut}${c.score === "CPS" ? "" : " %"}</td><td>${esc(c.clone)}</td><td class="muted">${esc(c.note)}</td>` +
-            `<td>${c.v == null ? '<span class="muted">не оцінено</span>' : c.v >= c.cut ? '<span class="pg-badge pg-badge--success">досягнуто</span>' : '<span class="pg-badge">не досягнуто</span>'}</td></tr>`).join("") +
+            `<td>${c.v == null ? '<span class="muted">не оцінено</span>' : c.v >= c.cut ? '<span class="badge yes">досягнуто</span>' : '<span class="badge">не досягнуто</span>'}</td></tr>`).join("") +
           `</tbody></table></div>`
         : "";
-      return (
+      return split(
         block("Показання й метод",
           field("Пухлина (пороги)", select("s.ind", st.ind, PD_INDICATIONS.map((x) => [x.id, x.name])), "", "site") +
           fieldDiv("Як оцінено", seg("s.mode", st.mode, [["count", "Підрахунок клітин"], ["pct", "Оцінка у відсотках"]], "Метод")) +
@@ -70,15 +70,14 @@ export default function pdl1(root) {
             field("IC (SP142), % площі пухлини", numIn("s.icArea", st.icArea, { ph: "необов'язково" }), "Площа, зайнята PD-L1+ імунними клітинами.") +
           `</div>` +
           (tooMuch ? `<p class="errbox">PD-L1+ пухлинних клітин більше, ніж усього.</p>` : "") +
-          (st.mode === "count" && tc != null && tc > 0 && tc < 100 ? `<p class="why">Менше 100 життєздатних пухлинних клітин — для 22C3 зразок вважають неадекватним.</p>` : "")) +
-        block("Результат",
+          (st.mode === "count" && tc != null && tc > 0 && tc < 100 ? `<p class="why">Менше 100 життєздатних пухлинних клітин — для 22C3 зразок вважають неадекватним.</p>` : "")),
           kv([
             ...SC.map((s) => [s, vals[s] != null ? show(s, vals[s]) : "—"]),
             ...(ind.id === "nsclc" && vals.TPS != null ? [["Категорія TPS", tpsBand(vals.TPS)]] : []),
           ]) +
           table +
           (cuts.length ? `<p class="ro">Поріг чинний лише для свого клону й препарату; перевірте інструкцію до препарату, зареєстровану в Україні.</p>` : "") +
-          resultText(text, "Введіть підрахунок або оцінку — тут з'явиться формулювання."))
+          resultText(text, "Введіть підрахунок або оцінку — тут з'явиться формулювання."),
       );
     },
   });

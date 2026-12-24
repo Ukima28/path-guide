@@ -260,8 +260,7 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - **Approved look**: design artifact https://claude.ai/artifact/4bPngqRf1kcvmy9aMFCCQG
   (screens: home, Morphology, Topography, WHO groups, TNM 9, one calculator; home, Morphology
   and the calculator on a phone; sample data). Build the real pages to match it. Where the
-  artifact and this file differ on content or behaviour, this file wins. Until step 21 is
-  done, the site still has the old look.
+  artifact and this file differ on content or behaviour, this file wins.
 - **One colour per reference book**: a full-width band at the top of its pages (header,
   title, search box), its home tile, and the light tint for selected and matched items.
 

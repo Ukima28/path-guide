@@ -1,4 +1,4 @@
-// Path Guide: TNM 9 viewer (browse only). Systems (sidebar; swipe strip on phones) -> sites of
+// Path Guide: TNM 9 viewer (browse only). Systems (side list; swipe strips on phones) -> sites of
 // the selected system -> site page: Anatomical Sites and Subsites, then for each part of the
 // site pT, pN, pM with their notes and the lymph node requirement (SPEC "TNM viewer").
 // Text exactly as in site/data/tnm.json; only <sup> footnote marks are rendered as markup.
@@ -9,7 +9,8 @@
   let data = null;
   let loading = null;
   let els = null;
-  let openSys = -1; // system whose site list is open in the sidebar
+  let openSys = -1; // system whose site list is open in the side list
+  let navTop = 0; // scroll position of the side list, kept when another site is picked
 
   const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // Escaped text; footnote marks stored as <sup>…</sup> become real superscripts.
@@ -82,9 +83,38 @@
       .join("");
   }
 
+  // "pT – Primary Tumour": the category letters large, the name below (the dash stays in the text).
+  const HEAD = /^(p?[TNMS]) – (.+)$/;
+  function headHtml(h) {
+    const m = HEAD.exec(h);
+    if (!m) return `<span class="bn">${rich(h)}</span>`;
+    return `<span class="bl">${m[1]}</span><span class="vh"> – </span><span class="bd">${rich(m[2])}</span>`;
+  }
+
+  // Buttons in the page title: to pT, pN, pM; on a site with parts, to its parts.
+  function jumpHtml(site) {
+    const named = site.parts.filter((p) => p.name);
+    const labels = named.length
+      ? named.map((p) => p.name)
+      : site.parts.flatMap((p) => p.blocks.map((b) => HEAD.exec(b.h)?.[1] ?? b.h));
+    return labels
+      .map((x, i) => `<button type="button" class="${named.length ? "part" : "cat-j"}" data-jump="${i}">${esc(x)}</button>`)
+      .join("");
+  }
+
+  function onJump(e) {
+    const b = e.target.closest("[data-jump]");
+    if (!b) return;
+    const parts = els.site.querySelectorAll(".tpart");
+    const target = (parts.length ? parts : els.site.querySelectorAll(".blk:not(.ss)"))[Number(b.dataset.jump)];
+    target.scrollIntoView({ block: "start" });
+    target.querySelector("h2, h3").focus({ preventScroll: true });
+  }
+
   function blockHtml(b, tag, anat) {
-    // label column as wide as the longest label ("pTis (Paget)"); the font is monospaced
-    // (in tables with an extra column the level indent is inside the label column: 2ch a level)
+    // label column as wide as the longest label ("pTis (Paget)"), in characters of the
+    // monospaced font (in tables with an extra column the level indent is inside the label
+    // column: 2 characters a level)
     const rows = b.items.filter((it) => "c" in it);
     const width = (it) => it.c.replace(/<\/?sup>/g, "").length + (b.cols ? 2 * it.l : 0);
     const lab = Math.max(0, ...rows.map(width));
@@ -92,11 +122,9 @@
       ? `<div class="cat x3 hd">${b.cols.map((c) => `<span>${rich(c)}</span>`).join("")}</div>`
       : "";
     return (
-      `<section class="blk${anat ? " ss" : ""}" style="--lab:${lab}ch">` +
-      `<${tag} class="blk-h">${rich(b.h)}</${tag}>` +
-      head +
-      itemsHtml(b.items, b.cols) +
-      `</section>`
+      `<section class="blk${anat ? " ss" : ""}" style="--lab:${lab}">` +
+      `<${tag} class="blk-h" tabindex="-1">${headHtml(b.h)}</${tag}>` +
+      `<div class="blk-b">${head}${itemsHtml(b.items, b.cols)}</div></section>`
     );
   }
 
@@ -105,17 +133,13 @@
       .map((p) => {
         const inner =
           (p.intro || []).map((t) => `<p class="intro">${rich(t)}</p>`).join("") +
-          p.blocks.map((b) => blockHtml(b, p.name ? "h4" : "h3", false)).join("");
+          p.blocks.map((b) => blockHtml(b, p.name ? "h3" : "h2", false)).join("");
         return p.name
-          ? `<section class="tpart"><h3>${esc(p.name)}</h3>${inner}</section>`
+          ? `<section class="tpart"><h2 class="tpart-h" tabindex="-1">${esc(p.name)}</h2>${inner}</section>`
           : inner;
       })
       .join("");
-    return (
-      `<h2>${esc(site.name)}</h2>` +
-      site.blocks.map((b) => blockHtml(b, "h3", true)).join("") +
-      parts
-    );
+    return site.blocks.map((b) => blockHtml(b, "h2", true)).join("") + parts;
   }
 
   function sitesHtml(system, t) {
@@ -125,7 +149,7 @@
         .map(
           (x, j) =>
             `<li><a class="tsite" href="${href(system, x)}"${j === t ? ' aria-current="page"' : ""}>` +
-            `${CURSOR}<span>${esc(x.name)}</span></a></li>`,
+            `${esc(x.name)}</a></li>`,
         )
         .join("") +
       `</ul>`
@@ -139,7 +163,7 @@
       .map(
         (x, i) =>
           `<button class="slot" type="button" data-sys="${i}" aria-expanded="${i === openSys}"` +
-          `${i === s ? ' aria-current="true"' : ""}>${CURSOR}<span>${esc(x.name)}</span></button>` +
+          `${i === s ? ' aria-current="true"' : ""}><span>${esc(x.name)}</span>${CHEVRON}</button>` +
           (i === openSys ? `<div class="side-sites">${sitesHtml(x, i === s ? t : -1)}</div>` : ""),
       )
       .join("");
@@ -156,8 +180,15 @@
     const [s, t] = current();
     openSys = s;
     showNav();
-    els.site.innerHTML = siteHtml(data.systems[s].sites[t]);
-    els.slots.querySelector(".slot[aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const site = data.systems[s].sites[t];
+    els.title.textContent = site.name;
+    els.jump.innerHTML = jumpHtml(site);
+    els.site.innerHTML = siteHtml(site);
+    fitSide();
+    els.slots.scrollTop = navTop;
+    keepVisible(els.slots, els.slots.querySelector(".slot[aria-current]"));
+    keepVisible(els.slots, els.slots.querySelector(".tsite[aria-current]"));
+    keepVisible(els.phoneSites, els.phoneSites.querySelector("[aria-current]"));
   }
 
   function onNavClick(e) {
@@ -173,28 +204,27 @@
     btn.focus({ preventScroll: true });
   }
 
-  VIEWS.tnm = (view, ref) => {
+  VIEWS.tnm = (view) => {
+    navTop = els?.slots.isConnected ? els.slots.scrollTop : 0;
     view.innerHTML =
-      `<section class="who tnm" aria-labelledby="tnm-title">` +
-      `<h2 class="vh" id="tnm-title">${esc(ref.title)}</h2>` +
-      `<nav class="slots" aria-label="Systems and sites"></nav>` +
-      `<div class="tmain"><nav class="phone-sites" aria-label="Sites"></nav>` +
-      `<article class="pg-window tnm-site"></article></div></section>`;
+      `<section class="tnm" aria-labelledby="tnm-title">` +
+      `<div class="hero plain"><div class="in"><h1 id="tnm-title">&nbsp;</h1>` +
+      `<nav class="jump" aria-label="On this page"></nav></div></div>` +
+      `<div class="in cols"><nav class="side slots" aria-label="Systems and sites"></nav>` +
+      `<div class="col"><nav class="phone-sites" aria-label="Sites"></nav>` +
+      `<article class="tnm-site"></article></div></div></section>`;
     els = {
+      title: view.querySelector("h1"),
+      jump: view.querySelector(".jump"),
       slots: view.querySelector(".slots"),
       phoneSites: view.querySelector(".phone-sites"),
       site: view.querySelector(".tnm-site"),
     };
     els.slots.addEventListener("click", onNavClick);
-    load().then(
-      () => {
-        show();
-        // a new site starts at the top of its page
-        window.scrollTo(0, 0);
-      },
-      (err) => {
-        els.site.innerHTML = `<p>Could not load the data (${esc(err.message)}).</p>`;
-      },
-    );
+    els.jump.addEventListener("click", onJump);
+    load().then(show, (err) => {
+      els.title.textContent = "TNM 9";
+      els.site.innerHTML = errorHtml(err);
+    });
   };
 })();

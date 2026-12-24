@@ -1,6 +1,6 @@
-// Path Guide: WHO groups viewer (browse only). Systems (sidebar; swipe strip on phones) ->
-// sections of the selected system (windows, closed until opened; a system with one section opens
-// it at once) -> collapsible tree: headings toggle, entities show code + name, subtypes nested.
+// Path Guide: WHO groups viewer (browse only). Systems (side list; swipe strip on phones) ->
+// sections of the selected system (closed until opened; a system with one section opens it at
+// once) -> collapsible tree: headings toggle, entities show code + name, subtypes nested.
 // Text, codes and italic parts of names exactly as in site/data/who.json. URL: #who/<system>.
 "use strict";
 
@@ -56,12 +56,12 @@
     if (node.heading) {
       if (!kids.length) {
         // A heading with nothing of its own, shown as in the source.
-        return `<li><div class="wh empty">${CURSOR}<span>${esc(node.text)}</span></div></li>`;
+        return `<li><div class="wh empty"><span>${esc(node.text)}</span></div></li>`;
       }
       const open = !closedNodes.has(key);
       return (
         `<li><button class="wh" type="button" data-node="${key}" aria-expanded="${open}">` +
-        `${CURSOR}<span>${esc(node.text)}</span></button>${sub}</li>`
+        `<span>${esc(node.text)}</span>${CHEVRON}</button>${sub}</li>`
       );
     }
     return (
@@ -74,13 +74,12 @@
     const key = `${s}/${si}`;
     const open = openSections.has(key);
     return (
-      `<section class="pg-window wsec" data-sec="${key}">` +
+      `<section class="wsec" data-sec="${key}">` +
       `<h2 class="wst"><button class="wsb" type="button" aria-expanded="${open}">` +
-      `${CURSOR}<span>${esc(sec.title)}</span></button></h2>` +
+      `<span>${esc(sec.title)}</span>${CHEVRON}</button></h2>` +
       (open
-        ? `<div class="acts"><button class="pg-btn pg-btn--sm" type="button" data-all="1">` +
-          `EXPAND ALL</button><button class="pg-btn pg-btn--sm" type="button" data-all="0">` +
-          `COLLAPSE ALL</button></div>` +
+        ? `<div class="acts"><button type="button" data-all="1">Expand all</button>` +
+          `<button type="button" data-all="0">Collapse all</button></div>` +
           `<ul class="wtree">${sec.items.map((n, i) => nodeHtml(n, `${key}/${i}`)).join("")}</ul>`
         : "") +
       `</section>`
@@ -95,13 +94,13 @@
       .map(
         (x, i) =>
           `<a class="slot" href="#who/${slug(x.name)}"${i === s ? ' aria-current="page"' : ""}>` +
-          `${CURSOR}<span>${esc(x.name)}</span></a>`,
+          `${esc(x.name)}</a>`,
       )
       .join("");
-    els.secs.innerHTML =
-      `<h2 class="vh">${esc(system.name)}</h2>` +
-      system.sections.map((sec, si) => sectionHtml(si, sec, s)).join("");
-    els.slots.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    els.title.textContent = system.name;
+    els.secs.innerHTML = system.sections.map((sec, si) => sectionHtml(si, sec, s)).join("");
+    fitSide();
+    keepVisible(els.slots, els.slots.querySelector("[aria-current]"));
   }
 
   // Keys of every heading with children in a section (as used in nodeHtml).
@@ -155,17 +154,21 @@
     }
   }
 
-  VIEWS.who = (view, ref) => {
+  VIEWS.who = (view) => {
     view.innerHTML =
       `<section class="who" aria-labelledby="who-title">` +
-      `<h2 class="vh" id="who-title">${esc(ref.title)}</h2>` +
-      `<nav class="slots" aria-label="Systems"></nav><div class="wsecs"></div></section>`;
-    els = { slots: view.querySelector(".slots"), secs: view.querySelector(".wsecs") };
+      `<div class="hero plain"><div class="in"><h1 id="who-title">&nbsp;</h1></div></div>` +
+      `<div class="in cols"><nav class="side slots" aria-label="Systems"></nav>` +
+      `<div class="col wsecs"></div></div></section>`;
+    els = {
+      title: view.querySelector("h1"),
+      slots: view.querySelector(".slots"),
+      secs: view.querySelector(".wsecs"),
+    };
     els.secs.addEventListener("click", onClick);
     load().then(show, (err) => {
-      els.secs.innerHTML =
-        `<div class="pg-window page"><div class="pg-window__body">` +
-        `<p>Could not load the data (${esc(err.message)}).</p></div></div>`;
+      els.title.textContent = "WHO groups";
+      els.secs.innerHTML = errorHtml(err);
     });
   };
 })();

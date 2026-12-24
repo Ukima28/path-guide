@@ -209,19 +209,30 @@ def control(page, label):
     return page.locator(xp).first
 
 
+def choose(page, field, label=None, value=None):
+    """One of the options of a field: a select in MORPHEOS; here up to 4 options are buttons."""
+    c = control(page, field)
+    if c.get_attribute("type") != "radio":
+        c.select_option(label=label) if label else c.select_option(value=value)
+        return
+    group = page.get_by_role("radiogroup", name=field, exact=True)
+    has = page.get_by_text(label, exact=True) if label else page.locator(f'input[value="{value}"]')
+    group.locator("label", has=has).click()
+
+
 def run_steps(page, steps):
     for kind, *args in steps:
         if kind == "fill":
             control(page, args[0]).fill(args[1])
         elif kind == "pick":
-            control(page, args[0]).select_option(label=args[1])
+            choose(page, args[0], label=args[1])
         elif kind == "seg":
             group = page.get_by_role("radiogroup", name=args[0], exact=True)
             group.locator("label", has=page.get_by_text(args[1], exact=True)).click()
         elif kind == "check":
             page.get_by_label(args[0], exact=True).check()
         elif kind == "pickv":
-            control(page, args[0]).select_option(value=args[1])
+            choose(page, args[0], value=args[1])
         elif kind == "segn":
             group = page.get_by_role("radiogroup", name=args[0], exact=True).nth(args[1])
             group.locator("label", has=page.get_by_text(args[2], exact=True)).click()

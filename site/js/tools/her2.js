@@ -2,7 +2,7 @@
 // breast (ASCO/CAP 2018/2023), stomach and GEJ, colon (HERACLES).
 import { fmtN, num } from "./calc.js";
 import { her2BreastIhc, her2Crc, her2GastricResection, ishFinal, ishGroup } from "./ihc.js";
-import { block, check, field, fieldDiv, kv, mount, numIn, resultText, seg, select, verdict } from "./ui.js";
+import { block, check, field, fieldDiv, kv, mount, numIn, resultText, seg, select, split, verdict } from "./ui.js";
 
 const p = (s) => {
   const x = num(s);
@@ -96,12 +96,10 @@ export default function her2(root) {
           field("Помірне (2+), % клітин", numIn("s.c2", st.c2)) +
           `<p class="hint wide">Мембранне забарвлення повне, базолатеральне чи латеральне.</p></div>`;
 
-      return (
+      return split(
         block("Імуногістохімія",
           ihcBody +
-          (sumBad ? `<p class="errbox">Сума часток більша за 100 %.</p>` : "") +
-          (v && !sumBad ? verdict(v[1], v[0], v[2]) : "") +
-          (crcV && !sumBad ? verdict(crcV[1], crcV[0], crcV[2]) : ""),
+          (sumBad ? `<p class="errbox">Сума часток більша за 100 %.</p>` : ""),
           seg("s.organ", st.organ, [["breast", "Молочна залоза"], ["gastric", "Шлунок"], ["crc", "Товста кишка"]], "Орган")) +
         block("In situ гібридизація (ISH)",
           `<div class="fgrid g3">` +
@@ -110,6 +108,12 @@ export default function her2(root) {
             field("Сигналів CEP17 (сума)", numIn("s.cep", st.cep)) +
           `</div>` +
           (cells != null && cells < 20 ? `<p class="why">Настанови вимагають підрахунку щонайменше 20 клітин.</p>` : "") +
+          (group && group >= 2 && group <= 4
+            ? (!ihc ? field("ІГХ на тому самому зразку", select("s.ihcManual", st.ihcManual, [["", "Не вказано"], ["0", "0"], ["1+", "1+"], ["2+", "2+"], ["3+", "3+"]]), "", "site") : "") +
+              (ihcForIsh === "2+" ? check("s.recount", st.recount, "Повторний сліпий підрахунок (≥ 20 клітин у ділянці ІГХ 2+) підтвердив ту саму групу", "hrow small") : "")
+            : "")),
+          (v && !sumBad ? verdict(v[1], v[0], v[2]) : "") +
+          (crcV && !sumBad ? verdict(crcV[1], crcV[0], crcV[2]) : "") +
           (ratio != null
             ? kv([
                 ["HER2 на клітину", fmtN(avgH, 2)],
@@ -118,14 +122,10 @@ export default function her2(root) {
                 ...(group ? [["Група ISH", String(group)]] : []),
               ])
             : "") +
-          (group && group >= 2 && group <= 4
-            ? (!ihc ? field("ІГХ на тому самому зразку", select("s.ihcManual", st.ihcManual, [["", "Не вказано"], ["0", "0"], ["1+", "1+"], ["2+", "2+"], ["3+", "3+"]]), "", "site") : "") +
-              (ihcForIsh === "2+" ? check("s.recount", st.recount, "Повторний сліпий підрахунок (≥ 20 клітин у ділянці ІГХ 2+) підтвердив ту саму групу", "hrow small") : "")
-            : "") +
           (fin ? verdict(fin.status === "pos" ? "pos" : fin.status === "neg" ? "neg" : "warn", `Група ${group}`, fin.text) : "") +
           (ishPosOther != null ? verdict(ishPosOther ? "pos" : "neg", ishPosOther ? "Ампліфікація HER2" : "Ампліфікації немає",
             `HER2/CEP17 ${fmtN(ratio, 2)} (поріг ≥ 2,0)${st.organ === "crc" ? "; для HERACLES — у ≥ 50 % клітин" : ""}.`) : "") +
-          resultText(text, "Заповніть ІГХ і/або ISH — тут з'явиться формулювання."))
+          resultText(text, "Заповніть ІГХ і/або ISH — тут з'явиться формулювання."),
       );
     },
   });

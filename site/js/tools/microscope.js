@@ -44,12 +44,12 @@ export default function microscope(root) {
         return (
           `<tr><td><span class="mag">${numIn(`${k}.objectives.${i}.mag`, o.mag ? String(o.mag) : "", { label: "Збільшення об'єктива", tonum: true })}×</span></td>` +
           `<td>${numIn(`${k}.objectives.${i}.measured`, o.measured, { ph: "не виміряно", label: `Виміряний діаметр поля, об'єктив ${o.mag}×` })}</td>` +
-          `<td class="num">${f ? `${fmtN(f.d, 3)}${f.measured ? ' <span class="pg-badge pg-badge--success">виміряно</span>' : ""}` : "—"}</td>` +
+          `<td class="num">${f ? `${fmtN(f.d, 3)}${f.measured ? ' <span class="badge yes">виміряно</span>' : ""}` : "—"}</td>` +
           `<td class="num">${f ? fmtN(f.area, 4) : "—"}</td>` +
           `<td class="num">${f ? fieldsFor(1, f.area) : "—"}</td>` +
           `<td class="num">${f ? fieldsFor(2, f.area) : "—"}</td>` +
           `<td class="num">${f ? fieldsFor(5, f.area) : "—"}</td>` +
-          `<td class="num">${btn("delObj", ICON.close, { i, cls: "pg-btn--ghost icon", title: "Прибрати об'єктив", disabled: s.objectives.length < 2 })}</td></tr>`
+          `<td class="num">${btn("delObj", ICON.close, { i, cls: "ghost icon", title: "Прибрати об'єктив", disabled: s.objectives.length < 2 })}</td></tr>`
         );
       });
       return (

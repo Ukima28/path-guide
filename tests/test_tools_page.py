@@ -1,4 +1,4 @@
-"""Steps 11-13: TOOLS tab (SPEC "Tools"). Home with category cards and search; each of the 34
+"""Steps 11-14 and 21c: Tools tab (SPEC "Tools"). Home with category cards and search; each of the 34
 ported tools gives MORPHEOS's result for one sample input (tests/tools_scenarios.py, results
 recorded from MORPHEOS in tests/tools_expected.json: wording, verdicts, key values); values
 survive a reload; the "?" manual; no sideways scroll at 390 / 820 / 1440; "Обране"
@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, TABLET
+from tests.conftest import DESKTOP, PHONE, TABLET, WIDTHS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tools_scenarios import SCENARIOS, capture, control, run_steps
@@ -38,12 +38,12 @@ for _own, _after in OWN_AFTER.items():
 def open_tools(page: Page, hash_: str = "#tools", width: int = DESKTOP):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(f"/{hash_}")
-    expect(page.locator(".tools h2").first).to_be_visible()
+    expect(page.locator(".tools h1")).to_be_visible()
 
 
 def test_home_lists_categories_in_morpheos_order_all_ready(page: Page):
     open_tools(page)
-    expect(page.locator(".tcat h3")).to_have_text(
+    expect(page.locator(".tcat h2")).to_have_text(
         [
             "Базові утиліти",
             "Оцінка ІГХ",
@@ -82,11 +82,11 @@ def test_card_opens_tool_and_back_returns(page: Page):
     open_tools(page)
     page.locator("a.tcard", has_text="H-score").click()
     expect(page).to_have_url(re.compile(r"#tools/hscore$"))
-    expect(page.locator(".tools h2")).to_have_text("H-score")
-    expect(page.locator(".tools .thead .muted")).to_have_text(
+    expect(page.locator(".tools h1")).to_have_text("H-score")
+    expect(page.locator(".tools .about")).to_have_text(
         "Оцінка ІГХ · 1 × слабкі + 2 × помірні + 3 × сильні, 0–300"
     )
-    page.get_by_role("link", name="◀ Назад").click()
+    page.get_by_role("link", name="Назад").click()
     expect(page).to_have_url(re.compile(r"#tools$"))
 
 
@@ -157,7 +157,7 @@ def test_microscope_profile_feeds_hpf(page: Page):
     expect(page.locator(".tools output.big")).to_contain_text("0,1963 мм²")
 
 
-@pytest.mark.parametrize("width", [PHONE, TABLET, DESKTOP])
+@pytest.mark.parametrize("width", WIDTHS)
 @pytest.mark.parametrize("hash_", ["#tools", *[f"#tools/{t}" for t in CARDS]])
 def test_no_sideways_scroll(page: Page, width: int, hash_: str):
     open_tools(page, hash_, width)
@@ -197,9 +197,9 @@ def test_favourites_on_top_in_order_of_adding(page: Page):
     expect(
         page.get_by_role("button", name="Gleason / ISUP: прибрати з обраного")
     ).to_have_attribute("aria-pressed", "true")
-    page.get_by_role("link", name="◀ Назад").click()
+    page.get_by_role("link", name="Назад").click()
     first = page.locator(".tcat").first
-    expect(first.locator("h3")).to_have_text("Обране")
+    expect(first.locator("h2")).to_have_text("Обране")
     expect(first.locator(".tcard .tn")).to_have_text(["HER2", "Gleason / ISUP"])
     # They stay in their own categories too.
     expect(page.locator(".tcard .tn", has_text=re.compile("^HER2$"))).to_have_count(2)
@@ -227,7 +227,7 @@ def test_favourites_fit_without_sideways_scroll(page: Page, width: int):
     box = page.locator(".tcat.fav .tcard").first.bounding_box()
     btn = page.locator(".tcat.fav .star").first.bounding_box()
     assert btn["x"] + btn["width"] <= box["x"] + box["width"] + 1
-    assert btn["height"] >= 36
+    assert btn["height"] >= 44
 
 
 # --- Own tools (step 14): one worked example each, wording from docs/plans/step-14-own-tools.md ---
@@ -303,3 +303,37 @@ def test_own_tool_worked_example(page: Page, tool: str):
     got = capture(page, tool, "here")
     assert got["verdicts"][0][0] == title
     assert got["texts"] == [text]
+
+
+# --- Look (step 21c) ---
+
+
+@pytest.mark.parametrize("width", [PHONE, TABLET, DESKTOP])
+def test_result_is_a_dark_panel_beside_or_below_the_fields(page: Page, width: int):
+    open_tools(page, "#tools/nottingham", width)
+    run_steps(page, SCENARIOS["nottingham"])
+    fields, panel = page.locator(".inputs").bounding_box(), page.locator(".panel").bounding_box()
+    if width == DESKTOP:
+        assert panel["x"] >= fields["x"] + fields["width"]
+    else:
+        assert panel["y"] >= fields["y"] + fields["height"]
+    expect(page.locator(".panel")).to_have_css("background-color", "rgb(26, 18, 32)")
+    # Scores of the three parts as bars: 3 + 2 + 2 of 9.
+    expect(page.locator(".panel .dots i")).to_have_count(9)
+    expect(page.locator(".panel .dots i.on")).to_have_count(7)
+
+
+@pytest.mark.parametrize("tool", CARDS)
+def test_touch_targets_and_input_text_on_a_phone(page: Page, tool: str):
+    open_tools(page, f"#tools/{tool}", PHONE)
+    small = page.evaluate(
+        """() => [...document.querySelectorAll('.tools button, .tools select, .tools .seg label,'
+                + ' .tools .chk, .tools .back, .tools input:not([type=checkbox]):not([type=radio])')]
+              .filter(e => e.offsetParent && e.getBoundingClientRect().height < 44)
+              .map(e => e.outerHTML.slice(0, 90))"""
+    )
+    assert small == []
+    sizes = page.locator(".tools .inp").evaluate_all(
+        "els => els.map(e => parseFloat(getComputedStyle(e).fontSize))"
+    )
+    assert all(s >= 16 for s in sizes)

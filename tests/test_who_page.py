@@ -1,4 +1,4 @@
-"""Step 8: WHO groups viewer. Systems sidebar (swipe strip on phones) -> section windows (closed
+"""Steps 8 and 21b: WHO groups viewer. Systems in a side list (swipe strip on phones) -> sections (closed
 until opened; one-section systems open at once) -> collapsible tree, expand / collapse all.
 Text on the page is compared with site/data/who.json."""
 
@@ -32,6 +32,7 @@ def open_who(page: Page, width: int = DESKTOP, hash_: str = "#who"):
 def system(page: Page, name: str):
     page.locator(".slot", has_text=re.compile(f"^{re.escape(name)}$")).click()
     expect(page.locator(".slot[aria-current]")).to_have_text(name)
+    expect(page.locator("h1")).to_have_text(name)
 
 
 def section(page: Page, part: str):
@@ -134,7 +135,7 @@ def test_italic_parts_of_names_and_one_text_colour(page: Page):
         ".map(e => getComputedStyle(e).color))]"
     )
     ink = page.evaluate(
-        "getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()"
+        "getComputedStyle(document.documentElement).getPropertyValue('--text').trim()"
     )
     assert len(colours) == 1, colours
     probe = page.evaluate(
@@ -148,9 +149,9 @@ def test_italic_parts_of_names_and_one_text_colour(page: Page):
 def test_hash_selects_the_system_and_keeps_the_tab(page: Page):
     open_who(page, hash_="#who/skin")
     expect(page.locator(".slot[aria-current]")).to_have_text("Skin")
-    expect(page.locator(".tab[aria-current]")).to_have_text("WHO GROUPS")
-    page.locator(".tab", has_text="MORPHOLOGY").click()
-    page.locator(".tab", has_text="WHO GROUPS").click()
+    expect(page.locator(".tab[aria-current]")).to_have_text("WHO groups")
+    page.locator(".tab", has_text="Morphology").click()
+    page.locator(".tab", has_text="WHO groups").click()
     expect(page.locator(".slot[aria-current]")).to_have_text("Digestive")
 
 
@@ -175,7 +176,7 @@ def test_phone_systems_are_a_swipe_strip(page: Page):
     sec = page.locator(".wsec").first.bounding_box()
     assert sec["y"] > box["y"] + box["height"] - 1, "strip above the sections"
     open_section(page, "tumours of the oesophagus")
-    btns = page.locator(".acts .pg-btn")
+    btns = page.locator(".acts button")
     widths = [btns.nth(i).bounding_box()["width"] for i in range(2)]
     assert sum(widths) > 0.8 * page.locator(".acts").bounding_box()["width"], "buttons fill the row"
     code = page.locator(".ent .code").first.bounding_box()
@@ -197,7 +198,7 @@ def test_tablet_and_desktop_have_a_sticky_sidebar(page: Page, width: int):
 def test_touch_targets_are_at_least_44px(page: Page):
     open_who(page, PHONE)
     open_section(page, "tumours of the oesophagus")
-    for sel in [".slot", ".wsb", "button.wh", ".acts .pg-btn"]:
+    for sel in [".slot", ".wsb", "button.wh", ".acts button"]:
         h = page.locator(sel).first.bounding_box()["height"]
         assert h >= 44, (sel, h)
 
@@ -213,3 +214,17 @@ def test_no_indentation_at_any_level(page: Page, width: int):
         ".map(e => Math.round(e.getBoundingClientRect().x))"
     )
     assert len(xs) > 100 and len(set(xs)) == 1, sorted(set(xs))
+
+
+def test_no_sideways_scroll_in_any_system_at_360px(page: Page):
+    open_who(page, 360)
+    wide = []
+    for sysd in DATA["systems"]:
+        system(page, sysd["name"])
+        page.evaluate(
+            "() => { let b; while ((b = document.querySelector('.wsb[aria-expanded=false]')))"
+            " b.click(); }"
+        )
+        if page.evaluate("document.documentElement.scrollWidth") > 360:
+            wide.append(sysd["name"])
+    assert wide == []

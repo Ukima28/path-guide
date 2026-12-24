@@ -3,7 +3,7 @@
 // shares and "per 100"; with the "Ki-67" preset the Ki-67 panel below gives the index.
 import { fmtN, pct, per100, plural } from "./calc.js";
 import { KI67_STORE, ki67Panel } from "./ihc-simple.js";
-import { ICON, block, btn, check, esc, field, kv, mount, resultText, select, toast } from "./ui.js";
+import { ICON, block, btn, check, esc, field, kv, mount, resultText, select, split, toast } from "./ui.js";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
 const PRESETS = [
@@ -136,34 +136,35 @@ export default function counter(root) {
       ? `<div class="cats-edit">` +
           st.cats.map((c, i) =>
             `<div class="hrow"><kbd class="kbd">${KEYS[i]}</kbd>` +
-            `<input class="pg-field__input" type="text" autocomplete="off" data-k="c.cats.${i}" value="${esc(c)}" aria-label="Назва категорії ${KEYS[i]}">` +
-            btn("delCat", ICON.close, { i, cls: "pg-btn--ghost icon", title: "Прибрати категорію", disabled: st.cats.length < 2 }) + `</div>`).join("") +
+            `<input class="inp" type="text" autocomplete="off" data-k="c.cats.${i}" value="${esc(c)}" aria-label="Назва категорії ${KEYS[i]}">` +
+            btn("delCat", ICON.close, { i, cls: "ghost icon", title: "Прибрати категорію", disabled: st.cats.length < 2 }) + `</div>`).join("") +
           (st.cats.length < KEYS.length ? btn("addCat", `${ICON.plus} Категорія`) : "") +
         `</div>`
       : "";
     const keys = st.cats.map((c, i) =>
       `<button type="button" class="key${hit === i ? " hit" : ""}" data-a="bump" data-i="${i}">` +
       `<kbd class="kbd">${KEYS[i]}</kbd><span class="kn">${st.counts[i]}</span><span class="kname">${esc(c)}</span><span class="kp">${pct(st.counts[i], tot)}</span></button>`).join("");
-    return (
+    const ki = st.preset === "ki67" ? ki67Panel(S.k, { pos: st.counts[0] ?? 0, total: (st.counts[0] ?? 0) + (st.counts[1] ?? 0) }) : null;
+    const per100Kv = st.base >= 0 && baseN > 0 ? kv(st.cats.flatMap((c, i) => (i === st.base ? [] : [[`${c} на 100 (${st.cats[st.base]})`, fmtN(per100(st.counts[i], baseN), 1)]]))) : "";
+    return split(
       block("Набір категорій",
         `<div class="fgrid g3">` +
-          field("Набір", `<select class="pg-field__input" data-preset>${PRESETS.map((p) => `<option value="${p.id}"${p.id === st.preset ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>`) +
+          field("Набір", `<select class="inp" data-preset>${PRESETS.map((p) => `<option value="${p.id}"${p.id === st.preset ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>`) +
           field("Ціль, клітин", select("c.target", st.target, [[0, "Без цілі"], ...[100, 200, 300, 500, 1000, 2000].map((n) => [n, String(n)])], { numeric: true })) +
           field("Показник «на 100»", select("c.base", st.base, [[-1, "Не показувати"], ...st.cats.map((c, i) => [i, `на 100: ${c}`])], { numeric: true })) +
         `</div>` + editor,
-        btn("edit", "Налаштувати", { cls: edit ? "pg-btn--primary" : "", pressed: edit })) +
+        btn("edit", "Налаштувати", { cls: edit ? "on" : "", pressed: edit })) +
       block("Підрахунок",
         `<div class="keys">${keys}</div>` +
         `<div class="total"><span>Усього: <b>${tot}</b>${st.target > 0 ? `<span class="muted"> із ${st.target}</span>` : ""}</span>` +
         (st.target > 0 ? `<span class="bar-t" aria-hidden="true"><i style="width:${Math.min(100, (tot / st.target) * 100)}%"></i></span>` : "") + `</div>` +
         (done ? `<p class="ok">Ціль досягнуто: ${tot} ${plural(tot, ["клітина", "клітини", "клітин"])}. Можна рахувати далі.</p>` : "") +
-        (st.base >= 0 && baseN > 0 ? kv(st.cats.flatMap((c, i) => (i === st.base ? [] : [[`${c} на 100 (${st.cats[st.base]})`, fmtN(per100(st.counts[i], baseN), 1)]]))) : "") +
-        `<p class="hint">Клавіші 1–9 і 0 — категорії (працюють, коли курсор не в полі введення); Backspace — скасувати останнє. Підрахунок зберігається в браузері й переживає оновлення сторінки.</p>` +
-        (st.preset !== "ki67" ? resultText(text, "Почніть рахувати — тут з'явиться формулювання.") : ""),
+        `<p class="hint">Клавіші 1–9 і 0 — категорії (працюють, коли курсор не в полі введення); Backspace — скасувати останнє. Підрахунок зберігається в браузері й переживає оновлення сторінки.</p>`,
         check("c.sound", st.sound, "Звук", "hrow small snd") +
         btn("undo", "Скасувати останнє", { title: "Backspace або Ctrl+Z", disabled: !st.log.length }) +
         btn("reset", "Скинути", { cls: "danger", disabled: !tot })) +
-      (st.preset === "ki67" ? ki67Panel(S.k, { pos: st.counts[0] ?? 0, total: (st.counts[0] ?? 0) + (st.counts[1] ?? 0) }) : "")
+      (ki ? ki.fields : ""),
+      per100Kv + (ki ? ki.result : resultText(text, "Почніть рахувати — тут з'явиться формулювання.")),
     );
   }
 }

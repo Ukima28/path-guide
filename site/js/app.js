@@ -1,21 +1,18 @@
-// Path Guide: page shell. Header tabs, home start screen and a hash router (#morphology, #who...).
-// A reference book = one entry in REFERENCES (its header tab) + a view registered in VIEWS (added in later steps).
+// Path Guide: page shell. Header tabs and a hash router (#morphology, #who...; empty = home).
+// A reference book = one entry in REFERENCES (its header tab and home tile) + a view registered
+// in VIEWS. Its colour comes from css/app.css by the data-book attribute.
 "use strict";
 
 const REFERENCES = [
-  { id: "morphology", tab: "MORPHOLOGY", title: "ICD-O-4 Morphology" },
-  { id: "topography", tab: "TOPOGRAPHY", title: "ICD-O-4 Topography" },
-  { id: "who", tab: "WHO GROUPS", title: "WHO groups" },
+  { id: "morphology", tab: "Morphology", title: "ICD-O-4 Morphology" },
+  { id: "topography", tab: "Topography", title: "ICD-O-4 Topography" },
+  { id: "who", tab: "WHO groups", title: "WHO groups" },
   { id: "tnm", tab: "TNM 9", title: "TNM 9 pathological categories" },
-  { id: "tools", tab: "TOOLS", title: "Інструменти" },
+  { id: "tools", tab: "Tools", title: "Інструменти" },
 ];
 
-// Views for each reference book: id -> function(container, reference). Filled in later steps.
+// Views: reference id (or "home") -> function(container, reference).
 const VIEWS = {};
-
-const CURSOR =
-  '<svg class="pg-cursor" viewBox="0 0 4 7" aria-hidden="true">' +
-  '<path d="M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z"/></svg>';
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -30,67 +27,53 @@ function renderTabs(active) {
   document.getElementById("tabs").innerHTML = REFERENCES.map(
     (r) =>
       `<li><a class="tab" href="#${r.id}"${r.id === active ? ' aria-current="page"' : ""}>` +
-      `${CURSOR}<span>${esc(r.tab)}</span></a></li>`,
+      `${esc(r.tab)}</a></li>`,
   ).join("");
 }
 
-// Home: 16-bit start screen. The menu lists the reference books; ▶ marks the selected one.
-function renderHome(view) {
-  view.replaceChildren(document.getElementById("title-tpl").content.cloneNode(true));
-  const menu = document.getElementById("title-menu");
-  menu.innerHTML = REFERENCES.map(
-    (r, i) =>
-      `<li><a class="title-item${i === 0 ? " sel" : ""}" href="#${r.id}">` +
-      `${CURSOR}<span>${esc(r.tab)}</span></a></li>`,
-  ).join("");
-  const items = [...menu.querySelectorAll("a")];
-  const select = (a) => items.forEach((x) => x.classList.toggle("sel", x === a));
-  menu.addEventListener("mouseover", (e) => {
-    const a = e.target.closest("a");
-    if (a) select(a);
-  });
-  menu.addEventListener("focusin", (e) => select(e.target.closest("a")));
+// Side lists (groups, systems) scroll on their own: at the top of a page, where the list starts
+// lower, it is shorter, so that its last lines are never below the window.
+function fitSide() {
+  const side = document.querySelector(".side");
+  if (side) side.style.setProperty("--free", `${window.innerHeight - side.getBoundingClientRect().top}px`);
 }
+window.addEventListener("scroll", fitSide, { passive: true });
+window.addEventListener("resize", fitSide);
 
-// Arrow keys move the start-screen cursor; Enter opens the selected book.
-document.addEventListener("keydown", (e) => {
-  const items = [...document.querySelectorAll("#title-menu a")];
-  if (!items.length || e.altKey || e.ctrlKey || e.metaKey) return;
-  const i = items.findIndex((a) => a.classList.contains("sel"));
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    const next = items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length];
-    next.focus();
-  } else if (e.key === "Enter" && !e.target.closest("a, button, input")) {
-    e.preventDefault();
-    location.hash = items[Math.max(i, 0)].getAttribute("href");
-  }
-});
-
-function renderReference(view, ref) {
-  if (VIEWS[ref.id]) {
-    VIEWS[ref.id](view, ref);
-    return;
-  }
-  view.innerHTML =
-    `<section class="pg-window page"><div class="pg-window__body">` +
-    `<h2>${esc(ref.title)}</h2><p>Not built yet.</p></div></section>`;
+// Scrolls a side list (or a phone strip) just enough to show one of its lines, never the page.
+function keepVisible(list, el) {
+  if (!el) return;
+  const a = list.getBoundingClientRect();
+  const b = el.getBoundingClientRect();
+  if (b.top < a.top) list.scrollTop -= a.top - b.top;
+  else if (b.bottom > a.bottom) list.scrollTop += b.bottom - a.bottom;
+  if (b.left < a.left) list.scrollLeft -= a.left - b.left + 16;
+  else if (b.right > a.right) list.scrollLeft += b.right - a.right + 16;
 }
 
 function route() {
   const id = currentId();
   const ref = REFERENCES.find((r) => r.id === id);
-  renderTabs(id);
   const view = document.getElementById("view");
-  document.body.classList.toggle("is-home", !ref);
-  if (ref) renderReference(view, ref);
-  else renderHome(view);
+  renderTabs(id);
+  document.body.dataset.book = id || "home";
+  VIEWS[id || "home"](view, ref);
+  window.scrollTo(0, 0);
+  fitSide();
   document.title = ref ? `${ref.title} · Path Guide` : "Path Guide";
 }
 
 window.addEventListener("hashchange", route);
 // Run after every deferred script (e.g. classifier.js) has registered its view.
 document.addEventListener("DOMContentLoaded", route);
+
+// "Path Guide" on the home page itself does not change the address: draw the home page anew.
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".brand") && !currentId()) {
+    e.preventDefault();
+    route();
+  }
+});
 
 // No offline app any more (user decision 2026-12-04): remove a service worker and its
 // caches left by an earlier version, so pages always come from the server.

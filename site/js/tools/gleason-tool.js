@@ -2,12 +2,12 @@
 // final grade (biopsy or prostatectomy) and the summary of biopsy cores. Wording unchanged.
 import { fmtN, num } from "./calc.js";
 import { coresSummary, isupGroup } from "./gleason.js";
-import { ICON, block, btn, check, esc, field, fieldDiv, kv, mount, numIn, resultText, seg, verdict } from "./ui.js";
+import { ICON, block, btn, check, esc, field, fieldDiv, kv, mount, numIn, resultText, seg, split, verdict } from "./ui.js";
 
 const PAT = [["3", "3"], ["4", "4"], ["5", "5"]];
 const blank = (i) => ({ name: `Стовпчик ${i + 1}`, len: "", tum: "", p: "", s: "" });
 const patSel = (k, v, label) =>
-  `<select class="pg-field__input pat" data-k="${k}" aria-label="${label}"><option value="">—</option>` +
+  `<select class="inp pat" data-k="${k}" aria-label="${label}"><option value="">—</option>` +
   PAT.map(([a]) => `<option${a === v ? " selected" : ""}>${a}</option>`).join("") + "</select>";
 
 export default function gleasonTool(root) {
@@ -37,7 +37,7 @@ export default function gleasonTool(root) {
           " " + cores.filter((c) => (c.tum ?? 0) > 0 || (c.p && c.s)).map((c) => `${c.name}: ${c.p && c.s ? `${c.p}+${c.s}=${c.p + c.s} (ISUP ${isupGroup(c.p, c.s)})` : "пухлина"}${c.tum ? `, ${fmtN(c.tum, 1)} мм${c.len ? ` (${fmtN((c.tum / c.len) * 100, 0)} %)` : ""}` : ""}`).join("; ") + "."
         : "";
 
-      const main = block("Підсумкова оцінка",
+      const main = split(block("Підсумкова оцінка",
         `<div class="tform">` +
           fieldDiv(st.spec === "bx" ? "Переважний патерн" : "Первинний патерн", seg("g.p", st.p, PAT, "Первинний")) +
           fieldDiv(st.spec === "bx" ? "Найвищий з решти" : "Вторинний патерн", seg("g.s", st.s, PAT, "Вторинний")) +
@@ -45,29 +45,30 @@ export default function gleasonTool(root) {
           (p + s === 7 ? field("Частка патерну 4, %", numIn("g.p4", st.p4)) : "") +
           check("g.crib", st.crib, "Крибриформний патерн", "hrow tcheck") +
           check("g.idc", st.idc, "Інтрадуктальна карцинома (IDC-P)", "hrow tcheck") +
-        `</div>` +
+        `</div>`,
+        seg("g.spec", st.spec, [["bx", "Біопсія"], ["rp", "Простатектомія"]], "Матеріал")),
         (gg ? verdict(gg <= 1 ? "pos" : gg <= 3 ? "warn" : "bad", `Gleason ${p}+${s}=${p + s} · ISUP ${gg}`,
           tertiary ? `Третинний патерн ${tertiary} зазначається окремо, у суму не входить.` : st.spec === "bx" ? "Біопсія: переважний патерн + найвищий з решти (будь-якої кількості)." : "") : "") +
         (st.spec === "bx" && p && s && s < p ? `<p class="ro">У біопсії патерн вищого ступеня будь-якої кількості входить у суму як вторинний; нижчий за 5 % — не враховують, якщо переважає вищий.</p>` : "") +
-        resultText(text, "Оберіть патерни — тут з'явиться формулювання."),
-        seg("g.spec", st.spec, [["bx", "Біопсія"], ["rp", "Простатектомія"]], "Матеріал"));
+        resultText(text, "Оберіть патерни — тут з'явиться формулювання."));
 
       if (st.spec !== "bx") return main;
       const rows = st.rows.map((r, i) => {
         const c = cores[i];
         return (
-          `<tr><td><input class="pg-field__input" type="text" autocomplete="off" data-k="g.rows.${i}.name" value="${esc(r.name)}" aria-label="Назва стовпчика"></td>` +
+          `<tr><td><input class="inp" type="text" autocomplete="off" data-k="g.rows.${i}.name" value="${esc(r.name)}" aria-label="Назва стовпчика"></td>` +
           `<td class="num">${numIn(`g.rows.${i}.len`, r.len, { label: "Довжина стовпчика, мм", cls: "narrow" })}</td>` +
           `<td class="num">${numIn(`g.rows.${i}.tum`, r.tum, { label: "Довжина пухлини, мм", cls: "narrow" })}</td>` +
           `<td>${patSel(`g.rows.${i}.p`, r.p, "Первинний патерн")}</td>` +
           `<td>${patSel(`g.rows.${i}.s`, r.s, "Вторинний патерн")}</td>` +
           `<td>${c.p && c.s ? isupGroup(c.p, c.s) : "—"}</td>` +
-          `<td class="num">${btn("delRow", ICON.close, { i, cls: "pg-btn--ghost icon", title: "Прибрати стовпчик", disabled: st.rows.length < 2 })}</td></tr>`
+          `<td class="num">${btn("delRow", ICON.close, { i, cls: "ghost icon", title: "Прибрати стовпчик", disabled: st.rows.length < 2 })}</td></tr>`
         );
       }).join("");
-      return main + block("Стовпчики біопсії",
+      return main + split(block("Стовпчики біопсії",
         `<div class="tablebox"><table class="tbl cores"><thead><tr><th>Стовпчик</th><th class="num">Довжина, мм</th><th class="num">Пухлина, мм</th><th>Первинний</th><th>Вторинний</th><th>ISUP</th><th></th></tr></thead>` +
-        `<tbody>${rows}</tbody></table></div>` +
+        `<tbody>${rows}</tbody></table></div>`,
+        btn("addRow", `${ICON.plus} Стовпчик`)),
         (sum.positive > 0
           ? kv([
               ["Позитивних стовпчиків", `${sum.positive} з ${sum.total}`],
@@ -77,8 +78,7 @@ export default function gleasonTool(root) {
               ["Максимум у стовпчику", sum.maxPct != null ? `${fmtN(sum.maxPct, 0)} %` : "—"],
             ])
           : "") +
-        resultText(coresText, "Заповніть стовпчики з пухлиною — тут з'явиться зведення."),
-        btn("addRow", `${ICON.plus} Стовпчик`));
+        resultText(coresText, "Заповніть стовпчики з пухлиною — тут з'явиться зведення."), "wide");
     },
   });
 }

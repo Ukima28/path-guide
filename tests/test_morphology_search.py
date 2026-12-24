@@ -48,7 +48,7 @@ def open_search(page: Page, width: int = DESKTOP):
     page.set_viewport_size({"width": width, "height": 900})
     if not page.url.endswith("#morphology"):
         page.goto("/#morphology")
-        expect(page.locator(".gh").first).to_be_visible()
+        expect(page.locator(".card").first).to_be_visible()
     return page.locator(".classifier input[type=search]")
 
 
@@ -256,7 +256,7 @@ def test_long_lists_come_in_portions_of_30(page: Page):
     expected = by_words("carcinoma")
     expect(page.locator(".meta")).to_have_text(f"{len(expected)} found")
     expect(page.locator(".results .card")).to_have_count(30)
-    expect(page.locator(".moreb")).to_have_text(f"SHOW MORE ({len(expected) - 30} left)")
+    expect(page.locator(".moreb")).to_have_text("Show more")
     assert page.locator(".moreb").bounding_box()["height"] >= 44, "touch target below 44px"
     page.locator(".moreb").click()
     expect(page.locator(".results .card")).to_have_count(60)
@@ -274,7 +274,8 @@ def test_ctrl_k_focuses_and_esc_clears_back_to_groups(page: Page):
     page.keyboard.press("Escape")
     expect(box).to_have_value("")
     expect(box).to_be_focused()
-    expect(page.locator(".browse > .group > .gh")).to_have_count(49)
+    expect(page.locator(".browse.results")).to_have_count(0)
+    expect(page.locator(".browse h2.gh").first).to_have_text("Neoplasms, NOS")
 
 
 def test_ctrl_k_selects_existing_text(page: Page):
@@ -289,13 +290,14 @@ def test_clear_button(page: Page):
     box = search(page, "cancer")
     page.locator(".clr").click()
     expect(box).to_have_value("")
-    expect(page.locator(".browse > .group > .gh")).to_have_count(49)
+    expect(page.locator(".browse.results")).to_have_count(0)
+    expect(page.locator(".browse h2.gh").first).to_have_text("Neoplasms, NOS")
 
 
 def test_query_is_kept_when_switching_tabs(page: Page):
     search(page, "cancer")
-    page.locator(".tab", has_text="WHO GROUPS").click()
-    page.locator(".tab", has_text="MORPHOLOGY").click()
+    page.locator(".tab", has_text="WHO groups").click()
+    page.locator(".tab", has_text="Morphology").click()
     expect(page.locator(".classifier input")).to_have_value("cancer")
     expect(page.locator(".results .card").first).to_be_visible()
 
@@ -312,7 +314,37 @@ def test_search_bar_stays_visible_and_input_is_large_enough(page: Page, width: i
     assert page.evaluate("document.documentElement.scrollWidth") <= width
 
 
-def test_phone_hides_the_clear_button_but_keeps_an_accessible_label(page: Page):
-    open_search(page, PHONE)
+def test_box_has_a_label_and_the_clear_button_shows_only_with_text(page: Page):
+    box = open_search(page, PHONE)
+    expect(page.get_by_label("Search Morphology by code or term")).to_be_visible()
     expect(page.locator(".clr")).to_be_hidden()
-    expect(page.get_by_label("SEARCH MORPHOLOGY")).to_be_visible()
+    box.fill("cancer")
+    expect(page.locator(".clr")).to_be_visible()
+    assert page.locator(".clr").bounding_box()["height"] >= 44
+
+
+# --- groups while searching ---
+
+
+def test_results_stand_under_their_groups_and_the_groups_are_tinted(page: Page):
+    search(page, "mucinous adenocarcinoma")
+    result_codes(page)
+    found = by_words("mucinous", "adenocarcinoma")
+    names = [
+        g["name"] for g in DATA["groups"] if any(c["code"] in found for c in all_codes(g["items"]))
+    ]
+    assert len(names) > 1
+    expect(page.locator(".results h2.gh .gname")).to_have_text(names)
+    expect(page.locator('.side button[aria-pressed="true"] .gname')).to_have_text(names)
+
+
+@pytest.mark.parametrize("width", [PHONE, DESKTOP])
+def test_picking_a_group_clears_the_search(page: Page, width: int):
+    box = search(page, "malignancy", width)
+    groups = ".chips button" if width == PHONE else ".side button"
+    page.locator(groups, has_text=re.compile(r"(^|\d)Gliomas$")).click()
+    expect(box).to_have_value("")
+    expect(page.locator(".browse h2.gh")).to_have_text("938-948 Gliomas")
+    pressed = page.locator(f'{groups}[aria-pressed="true"]')
+    expect(pressed).to_have_count(1)
+    expect(pressed).to_contain_text("Gliomas")

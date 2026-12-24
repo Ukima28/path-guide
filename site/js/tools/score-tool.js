@@ -1,13 +1,15 @@
 // Shared engine for the tools described by data (MORPHEOS `Def`: blocks of fields, calc,
 // manual), ported from MORPHEOS apps/web/src/tools/ScoreTool.tsx (commit 5c275bb).
-// Field kinds: pick (segments when ≤ 4 short options, else a select), num, check, diam
+// Field kinds: pick (buttons when ≤ 4 options of up to 40 characters, else a select), num, check, diam
 // (field diameter with the "from the microscope profile" button), list (numbers kept as
 // "a;b;c"). Values stay in localStorage "tools.s.<tool id>", as in MORPHEOS.
 import { fmtN } from "./calc.js";
 import { activeScope, loadScopes, scopeField } from "./store.js";
-import { ICON, block, btn, check, esc, fieldDiv, kv, mount, numIn, resultText, seg, select, verdict } from "./ui.js";
+import { ICON, block, btn, check, esc, fieldDiv, kv, mount, numIn, resultText, seg, select, split, verdict } from "./ui.js";
 
-const isSeg = (f) => f.opts.length <= 4 && f.opts.every((o) => o[1].length <= 26);
+const isSeg = (f) => f.opts.length <= 4 && f.opts.every((o) => o[1].length <= 40);
+// Highest score of each part of the sum, for the bars in the result.
+const PARTS = { nottingham: [3, 3, 3], fnclcc: [3, 3, 2] };
 const hint = (f) => (f.hint ? `<small class="hint">${esc(f.hint)}</small>` : "");
 
 function fieldHtml(f, v) {
@@ -24,7 +26,7 @@ function fieldHtml(f, v) {
     const o = s.objectives.find((x) => x.mag === f.obj);
     const fld = o ? scopeField(s, o) : null;
     const b = fld
-      ? `<button class="pg-btn pg-btn--sm" type="button" data-a="diam" data-f="${esc(f.k)}" data-d="${fmtN(fld.d, 3)}" title="${esc(`${s.name}, об'єктив ${f.obj}×`)}">${f.obj}×: ${fmtN(fld.d, 3)}</button>`
+      ? `<button class="btn" type="button" data-a="diam" data-f="${esc(f.k)}" data-d="${fmtN(fld.d, 3)}" title="${esc(`${s.name}, об'єктив ${f.obj}×`)}">${f.obj}×: ${fmtN(fld.d, 3)}</button>`
       : "";
     return `<label class="f"><span>${esc(f.label)}</span><span class="hrow nowrap">${numIn(k, v, { ph: "мм" })}${b}</span>${hint(f)}</label>`;
   }
@@ -34,8 +36,8 @@ function fieldHtml(f, v) {
     `<div class="f twide"><span>${esc(f.label)}</span><div class="tfields">` +
     items.map((x, i) =>
       `<span class="hrow nowrap">${numIn(`L.${f.k}.${i}`, x, { ph: `${f.item} ${i + 1}`, label: `${f.item} ${i + 1}` })}` +
-      `<button class="pg-btn pg-btn--sm pg-btn--ghost icon" type="button" data-a="lrm" data-f="${esc(f.k)}" data-i="${i}" title="${esc(`Прибрати: ${f.item} ${i + 1}`)}" aria-label="${esc(`Прибрати: ${f.item} ${i + 1}`)}"${items.length < 2 ? " disabled" : ""}>${ICON.close}</button></span>`).join("") +
-    `<button class="pg-btn pg-btn--sm" type="button" data-a="ladd" data-f="${esc(f.k)}">${ICON.plus} ${esc(f.item)}</button>` +
+      `<button class="btn ghost icon" type="button" data-a="lrm" data-f="${esc(f.k)}" data-i="${i}" title="${esc(`Прибрати: ${f.item} ${i + 1}`)}" aria-label="${esc(`Прибрати: ${f.item} ${i + 1}`)}"${items.length < 2 ? " disabled" : ""}>${ICON.close}</button></span>`).join("") +
+    `<button class="btn" type="button" data-a="ladd" data-f="${esc(f.k)}">${ICON.plus} ${esc(f.item)}</button>` +
     `</div>${hint(f)}</div>`
   );
 }
@@ -66,14 +68,14 @@ export function scoreTool(id, def) {
         const blocks = def.blocks.map((b, i) =>
           block(esc(b.title),
             `<div class="tform">${b.fields.filter((f) => !f.when || f.when(v)).map((f) => fieldHtml(f, v[f.k] ?? "")).join("")}</div>`,
-            i === 0 && touched ? btn("clear", "Очистити", { cls: "pg-btn--ghost" }) : "")).join("");
+            i === 0 && touched ? btn("clear", "Очистити", { cls: "ghost" }) : "")).join("");
         const res = r
-          ? verdict(r.tone, esc(r.title), r.sub ?? "") +
+          ? verdict(r.tone, esc(r.title), r.sub ?? "", PARTS[id]) +
             (r.kv && r.kv.length ? kv(r.kv) : "") +
             (r.warn ?? []).map((w) => `<p class="why">${esc(w)}</p>`).join("") +
             (r.notes ?? []).map((w) => `<p class="ro">${esc(w)}</p>`).join("")
           : `<p class="muted">Заповніть поля — тут з'явиться результат.</p>`;
-        return blocks + block("Результат", res + resultText(r?.text ?? "", "Тут з'явиться формулювання для висновку."));
+        return split(blocks, res + resultText(r?.text ?? "", "Тут з'явиться формулювання для висновку."));
       },
     });
 }

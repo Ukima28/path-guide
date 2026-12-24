@@ -2,7 +2,7 @@
 // fields to count for a target area, and a count in fields converted to per mm².
 import { fieldArea, fieldsFor, fmtN, num, perMm2 } from "./calc.js";
 import { activeScope, loadScopes, scopeField } from "./store.js";
-import { block, field, kv, mount, numIn, resultText, select } from "./ui.js";
+import { block, field, kv, mount, numIn, resultText, select, split } from "./ui.js";
 
 /** Standard counting areas from the guidelines (mm²). */
 const TARGETS = [
@@ -42,7 +42,7 @@ export default function hpf(root) {
         `<td class="num strong">${area ? fieldsFor(t.area, area) : "—"}</td>` +
         `<td class="num muted">${area ? fmtN(t.area / area, 2) : "—"}</td></tr>`).join("");
       const own = area && target && target > 0;
-      return (
+      return split(
         block("Поле зору",
           `<div class="fgrid g3">` +
             field("Джерело", src, `Об'єктиви — з <a href="#tools/microscope">профілю мікроскопа</a>.`) +
@@ -60,7 +60,7 @@ export default function hpf(root) {
           `<div class="fgrid g3">` +
             field("Нараховано (мітозів, клітин)", numIn("h.n", st.n)) +
             field("У скількох полях зору", numIn("h.k", st.k)) +
-          `</div>` +
+          `</div>`),
           (dens != null
             ? kv([
                 ["На 1 мм²", fmtN(dens, 2)],
@@ -70,7 +70,7 @@ export default function hpf(root) {
                 ["Переглянута площа", `${fmtN(k * area, 2)} мм²`],
               ])
             : "") +
-          resultText(text, "Вкажіть кількість і число полів — тут з'явиться формулювання."))
+          resultText(text, "Вкажіть кількість і число полів — тут з'явиться формулювання."),
       );
     },
   });

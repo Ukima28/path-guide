@@ -1,7 +1,9 @@
-// Path Guide: classifier page shared by ICD-O-4 Morphology and Topography.
-// Browse: group headings (level 2, level 3 inside) -> code cards. A card shows the code and its
-// first term (the Preferred one; 85032/0 has none, so its first term); the other terms open in
-// an accordion, in file order. Text is shown exactly as in site/data/*.json.
+// Path Guide: classifier page shared by ICD-O-4 Morphology and Topography, and the search engine
+// that the home page uses too.
+// Browse: headings in a side list (a swipe strip on phones); a click shows the codes of that
+// group, a second click shows all groups again. Lower headings (level 3) stand above their codes.
+// A card shows the code and its first term (the Preferred one; 85032/0 has none, so its first
+// term); the other terms open in an accordion, in file order. Text exactly as in site/data/*.json.
 // Search: one box, results while typing; by code (format-tolerant prefix) or by words.
 "use strict";
 
@@ -10,7 +12,6 @@ const PAGE_SIZE = 30;
 const CLASSIFIERS = {
   morphology: {
     data: "data/morphology.json",
-    label: "SEARCH MORPHOLOGY",
     placeholder: "8140, 81403, 8140/3 or mucinous",
     // Looks like a code (spaces removed): 8140, 81403, 8140/3, 8140a, 8140a/3, 81400/3.
     // A digit-led word such as "5q", "11q23" or "1p/19q" falls back to the word search.
@@ -25,7 +26,6 @@ const CLASSIFIERS = {
   },
   topography: {
     data: "data/topography.json",
-    label: "SEARCH TOPOGRAPHY",
     placeholder: "C18, C18.0, C180 or caecum",
     // Looks like a code (spaces removed): c18, c18., c18.0, c180.
     isCode: (q) => /^c\d{1,2}(\.?\d?)?$/.test(q),
@@ -52,16 +52,73 @@ function norm(s) {
     .replace(/\u00A0/g, " ");
 }
 
-function createClassifier(config) {
-  let data = null; // loaded JSON
-  let codes = []; // every code entry in file order, with search keys
+// ---- shared by the classifier pages and the home page ----
+
+const CHEVRON =
+  '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">' +
+  '<path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+  'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MORE_HTML = `<button class="moreb" type="button">Show more</button>`;
+const nothingHtml = (q) => `<p class="none">Nothing found for “${esc(q.trim())}”.</p>`;
+const errorHtml = (err) => `<p class="none">Could not load the data (${esc(err.message)}).</p>`;
+
+// Page title and search box: one coloured row that stays visible while scrolling.
+function heroHtml(title, id, label, placeholder, clear = "Clear") {
+  return (
+    `<div class="hero"><div class="in"><h1>${esc(title)}</h1><div class="search">` +
+    `<label for="${id}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">` +
+    `<circle cx="10.5" cy="10.5" r="6.8" fill="none" stroke="currentColor" stroke-width="2.4"/>` +
+    `<path d="M15.8 15.8 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>` +
+    `<span class="vh">${esc(label)}</span></label>` +
+    `<input id="${id}" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" ` +
+    `enterkeyhint="search" placeholder="${esc(placeholder)}">` +
+    `<button class="clr" type="button" aria-label="${esc(clear)}" hidden><svg width="20" height="20" ` +
+    `viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 L15 15 M15 5 L5 15" stroke="currentColor" ` +
+    `stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div></div>`
+  );
+}
+
+// Search box behaviour: results while typing, Esc and the cross clear.
+function wireSearch(view, onQuery) {
+  const input = view.querySelector(".search input");
+  const clear = view.querySelector(".search .clr");
+  let timer;
+  const set = (q) => {
+    clearTimeout(timer);
+    if (input.value !== q) input.value = q;
+    clear.hidden = !q;
+    onQuery(q);
+  };
+  input.addEventListener("input", () => {
+    clear.hidden = !input.value;
+    clearTimeout(timer);
+    timer = setTimeout(() => set(input.value), 80);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      set("");
+    }
+  });
+  clear.addEventListener("click", () => {
+    set("");
+    input.focus();
+  });
+  return { input, set };
+}
+
+// A new list starts at its top, under the search box.
+function scrollUp(section) {
+  const top = section.getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
+
+// Data, search and cards of one classifier.
+function createEngine(config) {
+  const codes = []; // every code entry in file order, with search keys
+  const openCodes = new Set(); // cards opened by the user, kept while the page is open
+  const engine = { groups: [], load, search, cardHtml, resultHtml, onCardClick };
   let loading = null; // pending fetch
-  let query = ""; // kept while switching tabs
-  let limit = PAGE_SIZE;
-  const openGroups = new Set(); // group keys, kept while the page is open
-  const openCodes = new Set();
-  const groupsByKey = new Map();
-  let els = null; // elements of the rendered page
 
   function load() {
     loading ??= fetch(config.data)
@@ -70,8 +127,8 @@ function createClassifier(config) {
         return r.json();
       })
       .then((json) => {
-        data = json;
-        indexGroups(data.groups, "g");
+        engine.groups = json.groups;
+        json.groups.forEach((g, i) => indexCodes(g.items, i));
       })
       .catch((err) => {
         loading = null; // allow a retry on the next visit
@@ -80,34 +137,23 @@ function createClassifier(config) {
     return loading;
   }
 
-  // Walks headings and codes in file order: keys for groups, search keys for codes.
-  function indexGroups(groups, prefix) {
-    groups.forEach((g, i) => {
-      g.key = `${prefix}${i}`;
-      groupsByKey.set(g.key, g);
-      let sub = 0;
-      for (const it of g.items) {
-        if ("code" in it) {
-          it.forms = config.codeForms(it.code);
-          // A topography bullet is matched together with its list heading ("Skin of:" + "cheek"),
-          // so "skin cheek" finds it. Matching only: the bullet is shown as in the file.
-          it.norms = it.terms.map((t) =>
-            norm(t.parent === undefined ? t.text : `${it.terms[t.parent].text} ${t.text}`),
-          );
-          codes.push(it);
-        } else {
-          indexGroups([it], `${g.key}.${sub++}`);
-        }
+  // Walks headings and codes in file order; top = index of the level 2 heading.
+  function indexCodes(items, top) {
+    for (const it of items) {
+      if (!("code" in it)) {
+        indexCodes(it.items, top);
+        continue;
       }
-      g.count = countCodes(g.items);
-    });
+      it.top = top;
+      it.forms = config.codeForms(it.code);
+      // A topography bullet is matched together with its list heading ("Skin of:" + "cheek"),
+      // so "skin cheek" finds it. Matching only: the bullet is shown as in the file.
+      it.norms = it.terms.map((t) =>
+        norm(t.parent === undefined ? t.text : `${it.terms[t.parent].text} ${t.text}`),
+      );
+      codes.push(it);
+    }
   }
-
-  function countCodes(items) {
-    return items.reduce((n, it) => n + ("code" in it ? 1 : countCodes(it.items)), 0);
-  }
-
-  // ---- search ----
 
   // Returns [{entry, hit, words}]: hit = index of the matched term (-1 for a code match).
   // A code-like query searches codes; if no code matches, its text is searched as words.
@@ -130,18 +176,16 @@ function createClassifier(config) {
     return out;
   }
 
-  // ---- HTML builders (all text escaped) ----
-
+  // Card of a code (all text escaped).
   function cardHtml(entry, hit = -1, words = []) {
     const [first, ...others] = entry.terms;
     const open = hit > 0 || openCodes.has(entry.code);
     const head =
-      `${CURSOR}<span class="code">${esc(entry.code)}</span>` +
-      `<span class="term">${esc(first.text)}</span>`;
+      `<span class="ct"><span class="code">${esc(entry.code)}</span>` +
+      `<span class="term">${esc(first.text)}</span></span>`;
     if (!others.length) {
       return `<div class="card"><div class="row">${head}</div></div>`;
     }
-    const more = `<span class="more">+${others.length}</span>`;
     // Every other term that holds all the words gets a light background (words not coloured).
     const matches = (i) => words.length > 0 && words.every((w) => entry.norms[i].includes(w));
     // A topography "Related list" row (e.g. "Skin of:") holds its bullet items in a nested list.
@@ -160,159 +204,183 @@ function createClassifier(config) {
       .join("");
     return (
       `<div class="card"><button class="row" type="button" data-code="${esc(entry.code)}" ` +
-      `aria-expanded="${open}">${head}${more}</button>` +
+      `aria-expanded="${open}">${head}${CHEVRON}</button>` +
       `<ul class="terms"${open ? "" : " hidden"}>${terms}</ul></div>`
     );
   }
 
-  function groupHtml(g) {
-    const label =
-      (g.range ? `<span class="rng">${esc(g.range)}</span>` : "") +
-      `<span class="gname">${esc(g.name)}</span>`;
-    const cls = `gh l${g.level}`;
-    if (!g.count) {
-      // A heading without codes of its own (as in the file): shown, nothing to open.
-      return `<section class="group"><div class="${cls} empty">${CURSOR}${label}</div></section>`;
-    }
-    const open = openGroups.has(g.key);
-    return (
-      `<section class="group"><button class="${cls}" type="button" data-group="${g.key}" ` +
-      `aria-expanded="${open}">${CURSOR}${label}<span class="count">${g.count}</span></button>` +
-      `<div class="list"${open ? "" : " hidden"}>${open ? itemsHtml(g.items) : ""}</div></section>`
-    );
+  function resultHtml(r) {
+    return cardHtml(r.entry, r.hit, r.words);
   }
 
-  function itemsHtml(items) {
-    return items.map((it) => ("code" in it ? cardHtml(it) : groupHtml(it))).join("");
+  // Opens or closes the clicked card; false if the click was not on a card.
+  function onCardClick(e) {
+    const btn = e.target.closest("button[data-code]");
+    if (!btn) return false;
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    if (open) openCodes.add(btn.dataset.code);
+    else openCodes.delete(btn.dataset.code);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.nextElementSibling.hidden = !open;
+    return true;
   }
 
-  // ---- view ----
+  return engine;
+}
 
-  function render(view, ref) {
-    const id = `q-${ref.id}`;
-    view.innerHTML =
-      `<section class="classifier" aria-labelledby="cl-title">` +
-      `<h2 class="vh" id="cl-title">${esc(ref.title)}</h2>` +
-      `<div class="bar"><div class="pg-field field">` +
-      `<label class="pg-field__label" for="${id}">${esc(config.label)}</label>` +
-      `<input class="pg-field__input" id="${id}" type="search" autocomplete="off" ` +
-      `autocapitalize="off" spellcheck="false" enterkeyhint="search" ` +
-      `placeholder="${esc(config.placeholder)}"></div>` +
-      `<button class="pg-btn clr" type="button">CLEAR</button></div>` +
-      `<p class="meta" role="status">Loading…</p><div class="browse"></div></section>`;
-    els = {
-      input: view.querySelector("input"),
-      clear: view.querySelector(".clr"),
-      browse: view.querySelector(".browse"),
-      status: view.querySelector(".meta"),
-    };
-    els.input.value = query;
-    load().then(
-      () => show(),
-      (err) => {
-        els.status.textContent = "";
-        els.browse.innerHTML =
-          `<div class="pg-window page"><div class="pg-window__body">` +
-          `<p>Could not load the data (${esc(err.message)}).</p></div></div>`;
-      },
-    );
-    els.browse.addEventListener("click", onClick);
-    let timer;
-    els.input.addEventListener("input", () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => setQuery(els.input.value), 80);
-    });
-    els.input.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setQuery("");
+// ---- classifier page ----
+
+function createClassifier(config, engine) {
+  let query = ""; // query and picked group are kept while switching tabs
+  let picked = -1; // index of the picked level 2 group; -1 = all groups
+  let limit = PAGE_SIZE;
+  let els = null; // elements of the rendered page
+
+  const labelHtml = (g) =>
+    (g.range ? `<span class="rng">${esc(g.range)}</span>` : "") +
+    `<span class="gname">${esc(g.name)}</span>`;
+  // A space between range and name, so that they are read and copied as two words.
+  const headingHtml = (g) =>
+    `<h${g.level} class="gh">${labelHtml(g).replace("</span><span", "</span> <span")}</h${g.level}>`;
+
+  // Headings and codes of the given groups in file order, up to max codes.
+  function listHtml(groups, max) {
+    let left = max;
+    const walk = (g) => {
+      if (left <= 0) return "";
+      let out = headingHtml(g);
+      for (const it of g.items) {
+        if (left <= 0) break;
+        if ("code" in it) {
+          out += engine.cardHtml(it);
+          left -= 1;
+        } else {
+          out += walk(it);
+        }
       }
-    });
-    els.clear.addEventListener("click", () => {
-      setQuery("");
-      els.input.focus();
-    });
+      return out;
+    };
+    const html = groups.map(walk).join("");
+    return html + (left <= 0 ? MORE_HTML : "");
   }
 
-  function setQuery(q) {
-    query = q;
-    limit = PAGE_SIZE;
-    if (els.input.value !== q) els.input.value = q;
-    if (data) show();
+  // Search results under their level 2 headings.
+  function resultsHtml(results) {
+    let top = -1;
+    return results
+      .slice(0, limit)
+      .map((r) => {
+        const head = r.entry.top === top ? "" : headingHtml(engine.groups[r.entry.top]);
+        top = r.entry.top;
+        return head + engine.resultHtml(r);
+      })
+      .join("");
+  }
+
+  // Side list and phone strip: tinted = the picked group, or the groups with results.
+  function showGroups(on) {
+    els.side.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(on.has(i))));
+    const first = els.side.querySelector('[aria-pressed="true"]');
+    if (first) {
+      const top = first.offsetTop - els.side.offsetTop;
+      const { scrollTop, clientHeight } = els.side;
+      if (top < scrollTop || top + first.offsetHeight > scrollTop + clientHeight) els.side.scrollTop = top;
+    }
+    const order = engine.groups.map((_, i) => i).sort((a, b) => on.has(b) - on.has(a) || a - b);
+    els.chips.innerHTML = order
+      .map((i) => `<button type="button" data-group="${i}" aria-pressed="${on.has(i)}">${esc(engine.groups[i].name)}</button>`)
+      .join("");
+    els.chips.scrollLeft = 0;
   }
 
   function show() {
     // Only the short status line is announced by screen readers, not the whole list.
+    els.browse.classList.toggle("results", Boolean(query.trim()));
     if (!query.trim()) {
       els.status.textContent = "";
-      els.browse.innerHTML = data.groups.map(groupHtml).join("");
-      return;
-    }
-    const results = search(query);
-    const shown = results.slice(0, limit);
-    els.status.textContent = `${results.length} found`;
-    if (!results.length) {
+      // A picked group is shown whole, the list of all groups in portions.
       els.browse.innerHTML =
-        `<div class="pg-window page empty-result"><div class="pg-window__body">` +
-        `<p>Nothing found for “${esc(query.trim())}”.</p></div></div>`;
+        picked >= 0 ? listHtml([engine.groups[picked]], Infinity) : listHtml(engine.groups, limit);
+      showGroups(new Set(picked >= 0 ? [picked] : []));
       return;
     }
-    els.browse.innerHTML =
-      `<div class="list results">${shown
-        .map((r) => cardHtml(r.entry, r.hit, r.words))
-        .join("")}</div>` +
-      (results.length > limit
-        ? `<button class="pg-btn moreb" type="button">SHOW MORE ` +
-          `(${results.length - limit} left)</button>`
-        : "");
+    const results = engine.search(query);
+    els.status.textContent = `${results.length} found`;
+    els.browse.innerHTML = results.length
+      ? resultsHtml(results) + (results.length > limit ? MORE_HTML : "")
+      : nothingHtml(query);
+    showGroups(new Set(results.map((r) => r.entry.top)));
   }
 
-  function onClick(e) {
-    const gBtn = e.target.closest("button[data-group]");
-    if (gBtn) {
-      const g = groupsByKey.get(gBtn.dataset.group);
-      const list = gBtn.nextElementSibling;
-      const open = !openGroups.has(g.key);
-      if (open) {
-        openGroups.add(g.key);
-        list.innerHTML = itemsHtml(g.items);
-      } else {
-        openGroups.delete(g.key);
-        list.innerHTML = "";
-      }
-      list.hidden = !open;
-      gBtn.setAttribute("aria-expanded", String(open));
-      return;
-    }
-    const cBtn = e.target.closest("button[data-code]");
-    if (cBtn) {
-      const code = cBtn.dataset.code;
-      const open = cBtn.getAttribute("aria-expanded") !== "true";
-      if (open) openCodes.add(code);
-      else openCodes.delete(code);
-      cBtn.setAttribute("aria-expanded", String(open));
-      cBtn.nextElementSibling.hidden = !open;
-      return;
-    }
-    if (e.target.closest(".moreb")) {
-      limit += PAGE_SIZE;
-      const y = window.scrollY;
+  function onGroupClick(e) {
+    const btn = e.target.closest("button[data-group]");
+    if (!btn) return;
+    const i = Number(btn.dataset.group);
+    const chip = Boolean(btn.closest(".chips"));
+    picked = !query.trim() && picked === i ? -1 : i;
+    els.search.set(""); // redraws the list
+    if (chip) els.chips.querySelector(`[data-group="${i}"]`).focus({ preventScroll: true });
+  }
+
+  return (view, ref) => {
+    view.innerHTML =
+      `<section class="classifier">` +
+      heroHtml(ref.tab, `q-${ref.id}`, `Search ${ref.tab} by code or term`, config.placeholder) +
+      `<div class="in cols"><nav class="side" aria-label="Groups"></nav>` +
+      `<div class="col"><div class="chips" role="group" aria-label="Groups"></div>` +
+      `<p class="meta vh" role="status">Loading…</p><div class="browse"></div></div></div></section>`;
+    const section = view.firstElementChild;
+    let ready = false;
+    els = {
+      side: view.querySelector(".side"),
+      chips: view.querySelector(".chips"),
+      browse: view.querySelector(".browse"),
+      status: view.querySelector(".meta"),
+    };
+    els.search = wireSearch(view, (q) => {
+      query = q;
+      limit = PAGE_SIZE;
+      if (!ready) return;
+      scrollUp(section);
       show();
-      window.scrollTo(0, y);
-    }
-  }
-
-  return render;
+    });
+    els.search.input.value = query;
+    view.querySelector(".clr").hidden = !query;
+    engine.load().then(
+      () => {
+        ready = true;
+        els.side.innerHTML = engine.groups
+          .map((g, i) => `<button type="button" data-group="${i}" aria-pressed="false">${labelHtml(g)}</button>`)
+          .join("");
+        show();
+        fitSide();
+      },
+      (err) => {
+        els.status.textContent = "";
+        els.browse.innerHTML = errorHtml(err);
+      },
+    );
+    els.side.addEventListener("click", onGroupClick);
+    els.chips.addEventListener("click", onGroupClick);
+    els.browse.addEventListener("click", (e) => {
+      if (engine.onCardClick(e) || !e.target.closest(".moreb")) return;
+      limit += PAGE_SIZE;
+      show();
+      els.browse.querySelector(".moreb")?.focus({ preventScroll: true });
+    });
+  };
 }
 
+const ENGINES = {};
 for (const [id, config] of Object.entries(CLASSIFIERS)) {
-  VIEWS[id] = createClassifier(config);
+  ENGINES[id] = createEngine(config);
+  VIEWS[id] = createClassifier(config, ENGINES[id]);
 }
 
-// Ctrl+K (Cmd+K on Mac) focuses the search box of the open classifier.
+// Ctrl+K (Cmd+K on Mac) focuses the search box of the home page or the open classifier.
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-    const input = document.querySelector(".classifier input[type=search]");
+    const input = document.querySelector(".hero input[type=search]");
     if (input) {
       e.preventDefault();
       input.focus();

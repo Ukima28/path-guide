@@ -1,5 +1,5 @@
 """Step 6: topography page and search, the same page code as morphology. Browse: system groups ->
-three-character sites -> code cards; "Related list" rows keep their bullet items nested under them.
+three-character sites (headings) -> code cards; "Related list" rows keep their bullet items nested under them.
 Search by code (C18, C180, c18.0) and by words. Expected values come from site/data/topography.json.
 """
 
@@ -39,14 +39,16 @@ BY_CODE = {c["code"]: c for c in CODES}
 def open_topography(page: Page, width: int = DESKTOP):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/#topography")
-    expect(page.locator(".gh").first).to_be_visible()
+    expect(page.locator(".card").first).to_be_visible()
     return page.locator(".classifier input[type=search]")
 
 
 def group(page: Page, name: str):
-    return page.locator(".gh").filter(
-        has=page.locator(".gname", has_text=re.compile(f"^{re.escape(name)}$"))
-    )
+    """Button of a system group: in the side list, on phones in the swipe strip."""
+    exact = re.compile(f"^{re.escape(name)}$")
+    if page.viewport_size["width"] < 600:
+        return page.locator(".chips button", has_text=exact)
+    return page.locator(".side button").filter(has=page.locator(".gname", has_text=exact))
 
 
 def group_path(code: str, groups=None, trail=()):
@@ -83,8 +85,7 @@ def result_codes(page: Page):
 @pytest.mark.parametrize("width", [PHONE, TABLET, DESKTOP])
 def test_c44_3_opens_to_show_the_skin_of_list(page: Page, width: int):
     open_topography(page, width)
-    for name in group_path("C44.3"):
-        group(page, name).click()
+    group(page, group_path("C44.3")[0]).click()
     c = card(page, "C44.3")
     expect(c.locator(".term")).to_have_text("Skin of other and unspecified parts of face")
     expect(c.locator(".terms")).to_be_hidden()
@@ -99,26 +100,36 @@ def test_c44_3_opens_to_show_the_skin_of_list(page: Page, width: int):
 
 def test_every_code_and_first_term_is_shown_in_file_order(page: Page):
     open_topography(page)
-    while (closed := page.locator('button.gh[aria-expanded="false"]')).count():
-        closed.first.click()
-    shown = page.eval_on_selector_all(
-        ".card .row",
-        "rows => rows.map(r => [r.querySelector('.code').textContent,"
-        " r.querySelector('.term').textContent])",
-    )
+    shown, headings = [], []
+    for button in page.locator(".side button").all():
+        button.click()
+        shown += page.eval_on_selector_all(
+            ".card .row",
+            "rows => rows.map(r => [r.querySelector('.code').textContent,"
+            " r.querySelector('.term').textContent])",
+        )
+        headings += page.eval_on_selector_all(
+            ".browse .gname", "els => els.map(e => e.textContent)"
+        )
     assert len(shown) == 337
     assert shown == [[c["code"], c["terms"][0]["text"]] for c in CODES]
-    headings = page.eval_on_selector_all(".gh .gname", "els => els.map(e => e.textContent)")
     assert headings == [g["name"] for g in all_groups(DATA["groups"])]
     assert len(headings) == 79
     first = DATA["groups"][0]
     expect(group(page, first["name"]).locator(".rng")).to_have_text(first["range"])
 
 
+def test_sites_are_headings_inside_their_system(page: Page):
+    open_topography(page)
+    group(page, "DIGESTIVE ORGANS").click()
+    expect(page.locator(".browse h2.gh")).to_have_text("C15-C26 DIGESTIVE ORGANS")
+    sites = next(g for g in DATA["groups"] if g["name"] == "DIGESTIVE ORGANS")["items"]
+    expect(page.locator(".browse h3.gh")).to_have_text([f"{s['range']} {s['name']}" for s in sites])
+
+
 def test_c00_5_accordion_shows_exactly_the_files_terms(page: Page):
     open_topography(page)
-    for name in group_path("C00.5"):
-        group(page, name).click()
+    group(page, group_path("C00.5")[0]).click()
     c = card(page, "C00.5")
     c.locator(".row").click()
     expect(c.locator(".terms > li")).to_have_text(
@@ -182,6 +193,6 @@ def test_morphology_still_uses_its_own_data(page: Page):
     open_topography(page)
     search(page, "C18.0")
     page.goto("/#morphology")
-    expect(page.locator(".gh").first).to_be_visible()
+    expect(page.locator(".card").first).to_be_visible()
     search(page, "8140/3")
     assert "81403/0" in result_codes(page) or "81400/3" in result_codes(page)

@@ -1,4 +1,4 @@
-// Tools: small UI kit shared by the tool screens (plain JS, Pixel GBA classes).
+// Tools: small UI kit shared by the tool screens (plain JS, styles in css/tools.css).
 // Ported in behaviour from MORPHEOS apps/web/src/tools/{kit.tsx, store.ts} and its shared
 // components (toast, dialog, confirm button). Ukrainian wording as in MORPHEOS.
 //
@@ -115,25 +115,26 @@ export const ICON = { plus: PLUS, close: CROSS };
 
 /** Number field: text with a decimal keypad, accepts comma and dot (MORPHEOS NumIn). */
 export const numIn = (k, v, { ph = "", label = "", cls = "", tonum = false } = {}) =>
-  `<input class="pg-field__input${cls ? ` ${cls}` : ""}" type="text" inputmode="decimal" autocomplete="off" data-num${tonum ? " data-tonum" : ""} data-k="${k}"` +
+  `<input class="inp${cls ? ` ${cls}` : ""}" type="text" inputmode="decimal" autocomplete="off" data-num${tonum ? " data-tonum" : ""} data-k="${k}"` +
   ` value="${esc(v)}"${ph ? ` placeholder="${esc(ph)}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>`;
 
 /** Text field. */
 export const textIn = (k, v, label = "") =>
-  `<input class="pg-field__input" type="text" autocomplete="off" data-k="${k}" value="${esc(v)}"${label ? ` aria-label="${esc(label)}"` : ""}>`;
+  `<input class="inp" type="text" autocomplete="off" data-k="${k}" value="${esc(v)}"${label ? ` aria-label="${esc(label)}"` : ""}>`;
 
 /** Select: options = [[value, label], ...]; numeric values keep their type (data-n). */
 export const select = (k, v, options, { label = "", numeric = false, cls = "", groups = null } = {}) => {
   const opt = ([a, b]) => `<option value="${esc(a)}"${String(a) === String(v) ? " selected" : ""}>${esc(b)}</option>`;
   const body = groups ? groups.map((g) => (g.label ? `<optgroup label="${esc(g.label)}">${g.options.map(opt).join("")}</optgroup>` : g.options.map(opt).join(""))).join("") : options.map(opt).join("");
-  return `<select class="pg-field__input${cls ? ` ${cls}` : ""}" data-k="${k}"${numeric ? " data-n" : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${body}</select>`;
+  return `<select class="inp${cls ? ` ${cls}` : ""}" data-k="${k}"${numeric ? " data-n" : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${body}</select>`;
 };
 
 /** One of a few options as segments (MORPHEOS Seg). */
 let segN = 0;
 export const seg = (k, v, options, label) => {
   const name = `seg${++segN}`;
-  return `<div class="seg" role="radiogroup" aria-label="${esc(label)}">` +
+  const long = options.some((o) => o[1].length > 14);
+  return `<div class="seg${long ? " long" : ""}" role="radiogroup" aria-label="${esc(label)}">` +
     options.map(([a, b]) => `<label><input type="radio" name="${name}" data-k="${k}" value="${esc(a)}"${String(a) === String(v) ? " checked" : ""}><span>${esc(b)}</span></label>`).join("") +
     "</div>";
 };
@@ -149,16 +150,43 @@ export const fieldDiv = (label, control, hint = "", cls = "") =>
   `<div class="f${cls ? ` ${cls}` : ""}"><span>${label}</span>${control}${hint ? `<small class="hint">${hint}</small>` : ""}</div>`;
 
 export const btn = (a, label, { i = null, cls = "", title = "", disabled = false, pressed = null } = {}) =>
-  `<button class="pg-btn pg-btn--sm${cls ? ` ${cls}` : ""}" type="button" data-a="${a}"${i != null ? ` data-i="${i}"` : ""}` +
+  `<button class="btn${cls ? ` ${cls}` : ""}" type="button" data-a="${a}"${i != null ? ` data-i="${i}"` : ""}` +
   `${title ? ` title="${esc(title)}"${/\bicon\b/.test(cls) ? ` aria-label="${esc(title)}"` : ""}` : ""}${disabled ? " disabled" : ""}${pressed != null ? ` aria-pressed="${pressed}"` : ""}>${label}</button>`;
 
 /** A block of the tool screen: title row (with extra controls) and body. */
 export const block = (title, body, extra = "") =>
-  `<section class="pg-window block"><div class="bh"><h3>${title}</h3>${extra}</div>${body}</section>`;
+  `<section class="block"><div class="bh"><h2>${title}</h2>${extra}</div>${body}</section>`;
+
+/** Fields on the left, the dark result panel on the right (below the fields when narrow). */
+export const split = (fields, result, cls = "") =>
+  `<div class="split${cls ? ` ${cls}` : ""}"><div class="inputs">${fields}</div>` +
+  `<section class="panel" aria-label="Результат">${result}</section></div>`;
+
+/** Title of a verdict: the shorter the main part, the larger it is; a second part ("· ISUP 3",
+    "(сума 7)") stands beside it in the normal size. The text itself is not changed. */
+function titleHtml(title) {
+  const m = /^(\S{1,4}) (\(.+\))$/.exec(title) ?? /^([^<]*?) (<span.*|· .+)$/.exec(title);
+  const [main, rest] = m ? [m[1], m[2]] : [title, ""];
+  const nb = (s) => s.replaceAll(" %", "&nbsp;%"); // no line break before the sign
+  const n = main.length;
+  const size = n <= 4 ? "xl" : n <= 9 ? "l" : n <= 20 ? "m" : "s";
+  return `<span class="vt ${size}"><strong>${nb(main)}</strong>${rest ? ` <span class="v2">${nb(rest).replace("· ", '<span class="vh">· </span>')}</span>` : ""}</span>`;
+}
+
+/** Scores that make up a sum ("Тубули 3 + плеоморфізм 2 + мітози 2") as bars; max = the highest
+    score of each. Any other text is shown as is. */
+function subHtml(sub, max) {
+  const parts = sub.split(" + ").map((x) => /^(\S+) (\d)$/.exec(x));
+  if (!max || parts.length !== max.length || parts.some((p) => !p)) return `<span class="vs">${esc(sub)}</span>`;
+  return `<span class="vs parts">` + parts.map((p, i) =>
+    `${i ? '<span class="vh"> + </span>' : ""}<span class="part"><span class="dots" aria-hidden="true">` +
+    Array.from({ length: max[i] }, (_, j) => `<i${j < Number(p[2]) ? ' class="on"' : ""}></i>`).join("") +
+    `</span>${esc(p[0])}</span>`).join("") + "</span>";
+}
 
 /** Verdict: the main result with a tone (pos / neg / warn / info / bad); title is HTML, sub is text. */
-export const verdict = (tone, title, sub = "") =>
-  `<div class="verdict ${tone || "info"}"><span class="vt">${title}</span>${sub ? `<span class="vs">${esc(sub)}</span>` : ""}</div>`;
+export const verdict = (tone, title, sub = "", max = null) =>
+  `<div class="verdict ${tone || "info"}">${titleHtml(title)}${sub ? subHtml(sub, max) : ""}</div>`;
 
 /** Key-value list of results. */
 export const kv = (pairs) =>
@@ -167,7 +195,7 @@ export const kv = (pairs) =>
 /** Ready wording for the report with "Скопіювати" (MORPHEOS ResultText + CopyButton). */
 export const resultText = (text, empty) =>
   `<div class="out"><p class="${text ? "txt" : "muted"}">${esc(text || empty)}</p>` +
-  `<button class="pg-btn pg-btn--sm copy" type="button" data-copy="${esc(text)}"${text ? "" : " disabled"}>Скопіювати</button></div>`;
+  `<button class="btn copy" type="button" data-copy="${esc(text)}"${text ? "" : " disabled"}>Скопіювати</button></div>`;
 
 /* ---------- toast, dialog, confirm ---------- */
 
@@ -178,12 +206,13 @@ export function toast(msg, { err = false, ms = 3000, action = null } = {}) {
   toastEl?.remove();
   clearTimeout(toastTimer);
   const t = document.createElement("div");
-  t.className = `toast pg-window${err ? " err" : ""}`;
+  t.className = `toast${err ? " err" : ""}`;
+  t.lang = "uk";
   t.setAttribute("role", "status");
   t.innerHTML = `<span>${esc(msg)}</span>`;
   if (action) {
     const b = document.createElement("button");
-    b.className = "pg-btn pg-btn--sm";
+    b.className = "btn";
     b.type = "button";
     b.textContent = action.label;
     b.addEventListener("click", () => { action.run(); t.remove(); });
@@ -209,11 +238,12 @@ document.addEventListener("click", async (e) => {
 /** Modal dialog window: title, HTML body, "Закрити". */
 export function dialog(title, html) {
   const d = document.createElement("dialog");
-  d.className = "pg-window tdialog";
+  d.className = "tdialog";
+  d.lang = "uk";
   d.setAttribute("aria-label", title);
   d.innerHTML =
-    `<div class="dh"><h3>${esc(title)}</h3></div><div class="db">${html}</div>` +
-    `<div class="df"><button class="pg-btn pg-btn--sm" type="button" data-close>Закрити</button></div>`;
+    `<div class="dh"><h2>${esc(title)}</h2></div><div class="db">${html}</div>` +
+    `<div class="df"><button class="btn" type="button" data-close>Закрити</button></div>`;
   d.addEventListener("click", (e) => {
     if (e.target === d || e.target.closest("[data-close]")) d.close();
   });
