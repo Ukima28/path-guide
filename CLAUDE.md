@@ -10,7 +10,7 @@ Personal reference site for a pathologist: ICD-O-4 morphology and topography cla
 
 ## Project rules
 - WHO codes are shown exactly as in the book (ICD-O-4 in Digestive, ICD-O-3 elsewhere): never convert, normalise or link them; keep † and *.
-- TNM: show p categories only, by the rules in SPEC "TNM viewer" (separate p list wins; "corresponds" → rename c→p labels only; pM = pM1 from page 8, never pM0/pMX). Never type TNM text by hand; overrides only map blocks.
+- TNM: show p categories only, by the rules in SPEC "TNM viewer" (separate p list wins; "corresponds" → rename c→p labels only; pM = pM1 from page 8, never pM0/pMX). Never type TNM text by hand; overrides only map blocks. The only allowed text changes are the official UICC errata, through the build-checked table (SPEC "Data", user decision 2026-12-24).
 - Accuracy first: terms are copied exactly from the sources. Never edit, reword, translate or "fix" source text. Never hand-edit `site/data/`; change the build script.
 - Show only code and term (see SPEC.md "What a card shows"). No extra fields without the user's approval.
 - `sources/` and the other ignored source folders (see `.gitignore`) are copyrighted (IARC, WHO, UICC/Wiley) and never committed. User decision 2026-12-04: the repo is public on GitHub and the site is on GitHub Pages (plan: `docs/plans/step-17-github-pages.md`). Only `main` (fresh history) is pushed; local `master` never is.
@@ -19,7 +19,7 @@ Personal reference site for a pathologist: ICD-O-4 morphology and topography cla
 - GitHub repo (user decision): its README and description cite only the law, order of the
   Ministry of Health of Ukraine No. 473 of 07.04.2026; no mention of other sources there.
   No tracked file except `.gitignore` may name the private source folder (checked by `tests/test_repo.py`).
-- Data updates: replace `sources/ICD-O-4.xlsx`, run the build, show the user the change report, commit only after they agree.
+- Data updates: replace the file in `sources/`, run the build (it ends with the change report), show the user the change report, commit only after they agree.
 - No real patient data anywhere.
 
 ## Mentor mode

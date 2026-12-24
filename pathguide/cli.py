@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from pathguide import icdo, morphology, tnm, topography, who
+from pathguide import changes, icdo, morphology, tnm, topography, who
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
@@ -14,6 +14,7 @@ ICDO_FILE = "ICD-O-4.xlsx"
 WHO_FILE = "WHO group.docx"
 TNM_FILE = "tnm 9th.pdf"
 REVIEW = ROOT / "build" / "tnm_review.txt"
+CHANGES_TITLE = "Changes vs the data before this build:"
 
 
 def _dump(value, indent: str = "") -> str:
@@ -40,6 +41,17 @@ def write_json(path: Path, data) -> None:
     path.write_text(_dump(data) + "\n", encoding="utf-8")
 
 
+def save(out: Path, name: str, data) -> list[str]:
+    """Write one data file; return what changed against the file that was there before."""
+    path = out / name
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):  # no file yet, or not JSON: nothing to compare
+        old = None
+    write_json(path, data)
+    return changes.report(name, old, json.loads(path.read_text(encoding="utf-8")))
+
+
 ICDO_SHEETS = [  # (output file, reader)
     ("morphology.json", morphology.read_morphology),
     ("topography.json", topography.read_topography),
@@ -62,8 +74,9 @@ def build(sources: Path = SOURCES, out: Path = DATA) -> int:
     except icdo.SourceError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    report = []
     for name, data, warnings in built:
-        write_json(out / name, data)
+        report += save(out, name, data)
         c = icdo.counts(data)
         levels = ", ".join(
             f"{c[level]} {level}" for level in icdo.TERM_LEVELS + icdo.LIST_LEVELS if c[level]
@@ -75,7 +88,7 @@ def build(sources: Path = SOURCES, out: Path = DATA) -> int:
         print(f"note: {TNM_FILE} not found in {sources}: tnm.json not rebuilt")
     else:
         data, review = tnm_built
-        write_json(out / "tnm.json", data)
+        report += save(out, "tnm.json", data)
         REVIEW.parent.mkdir(exist_ok=True)
         REVIEW.write_text("\n".join(review) + "\n", encoding="utf-8")
         sites = [s for sy in data["systems"] for s in sy["sites"]]
@@ -86,18 +99,20 @@ def build(sources: Path = SOURCES, out: Path = DATA) -> int:
         )
     if who_built is None:
         print(f"note: {WHO_FILE} not found in {sources}: who.json not rebuilt")
-        return 0
-    data, report = who_built
-    write_json(out / "who.json", data)
-    lines = sum(s["lines"] for s in report["systems"])
-    codes = sum(s["codes"] for s in report["systems"])
-    print(
-        f"who.json: {len(report['systems'])} systems, "
-        f"{sum(s['sections'] for s in report['systems'])} sections, {lines} lines, "
-        f"{codes} codes, {report['skipped']} service lines skipped, 0 unplaced"
-    )
-    for s in report["systems"]:
-        print(f"  {s['name']}: {s['sections']} sections, {s['lines']} lines, {s['codes']} codes")
+    else:
+        data, stats = who_built
+        report += save(out, "who.json", data)
+        systems = stats["systems"]
+        print(
+            f"who.json: {len(systems)} systems, {sum(s['sections'] for s in systems)} sections, "
+            f"{sum(s['lines'] for s in systems)} lines, {sum(s['codes'] for s in systems)} codes, "
+            f"{stats['skipped']} service lines skipped, 0 unplaced"
+        )
+        for s in systems:
+            print(
+                f"  {s['name']}: {s['sections']} sections, {s['lines']} lines, {s['codes']} codes"
+            )
+    print("\n".join(["", CHANGES_TITLE, *report]))
     return 0
 
 

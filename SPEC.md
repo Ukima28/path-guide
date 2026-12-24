@@ -131,12 +131,22 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
     If the site's cM1 has sub-categories (cM1a, cM1b…), they are shown under pM1 as
     pM1a, pM1b… (page 8: "pM1 may be further specified in the same way as M1").
     No pM0, no pMX.
+  - Notes the book prints after the clinical M list are kept too (user decision,
+    2026-12-24): shown under pM as printed. Lung is the exception, because its notes
+    explain marks in two lists: a–d are shown under pT, e–f under pM. Affected sites:
+    Stomach, Lung, Carcinoma of Skin, Melanoma of Skin, Cervix Uteri, Prostate. The build
+    never drops a note silently: a note that is not shown (e.g. one that belongs to a cN
+    list replaced by a separate pN list) is named in the review list.
   - If the book says a category is not applicable (e.g. Brain: "Not applicable for
     brain and spinal cord tumours"), show that sentence as is.
   - Sites split into parts (e.g. Pharynx: Nasopharynx, Oropharynx HPV-associated,
     Oropharynx HPV-independent, Hypopharynx) show each part with its own categories;
     a block the book shares between parts ("Oropharynx – HPV Independent and
     Hypopharynx") is shown for each of those parts.
+- **Errata** (user decision, 2026-12-24): the text is corrected by the official UICC errata
+  for the 9th edition (latest used: 21 August 2026; copied to `sources/`). Only corrections
+  that touch text shown on the site are applied; the c → p renaming applies to them as to the
+  book. No mark on the page says that a text was corrected.
 - Extra columns the book prints in a category table (e.g. Brain: "Modified Chang
   stages") are kept as a column.
 - Testis: the **S – Serum Tumour Markers** block of its pTNM section is shown after pM,
@@ -204,6 +214,10 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   typed by hand. The build fails if a category line of a used block is left
   unplaced, and writes a review list (per site: what was taken, what was renamed).
   Output: `site/data/tnm.json`.
+- TNM errata: a small table in the repo lists each correction (site, place, "currently" text,
+  "correction" text, errata page). The build fails if the "currently" text is not found in the
+  book exactly once at that place, or if the "correction" text is not in the errata PDF: so
+  no wording can come from anywhere but the two UICC documents.
 - WHO source: `WHO group.docx` (copied to `sources/`). It has no Word styles: the
   hierarchy comes from the section headings, bold/italic and indentation (which differs
   per chapter). The build writes `site/data/who.json` and must place **every**
@@ -220,9 +234,12 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   629 Related, 18 Related list, 145 Bullet, 79 headings.
 - Translations: not in v1. The term record leaves room for an optional `uk` field;
   the UI shows only English now.
-- Updates: the user asks Claude to update; Claude replaces `sources/ICD-O-4.xlsx`,
-  runs the build, and shows the change report (codes and terms added / removed /
-  changed) before committing.
+- Updates: the user asks Claude to update; Claude replaces the source file in `sources/`,
+  runs the build, and shows the change report before committing.
+- Change report: every build ends with the differences between the new data and the
+  `site/data/*.json` that was there before, for all four files: lines added (`+`), removed
+  (`-`), changed (`~`, old → new) and moved, under their code (ICD-O), section (WHO) or
+  site and block (TNM). "no changes" is printed only when the data is identical.
 - Sensitive data: none (no patient data anywhere).
 - Copyright: IARC, WHO and UICC/Wiley content. `sources/` is never committed. The repo holds the generated
   JSON. User decision (2026-12-04, replaces "private repo, site never public"): public
