@@ -13,9 +13,10 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 
 ## Main scenario
 1. The user opens the site (GitHub Pages or locally).
-2. Picks a reference book with the header tabs (Morphology, Topography, WHO groups,
-   TNM 9), or a calculator in Tools.
-3. Types a code or a word in the search box, or browses the groups.
+2. Types a code or a word in the search box of the home page (searches both ICD-O-4
+   classifiers), or picks a reference book (Morphology, Topography, WHO groups, TNM 9) or
+   a calculator in Tools, from the home tiles or the header tabs.
+3. Inside a classifier: types a code or a word in its search box, or browses the groups.
 4. Sees cards: **code + Preferred term**. Each card expands (accordion) to show all
    other terms of that code.
 5. Done: the user has the exact code and term as written in the IARC file.
@@ -48,6 +49,10 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   terms get a light background (every term of the card that holds all the words). The
   typed words themselves are not coloured, in terms or codes (user decision).
 - Long result lists are shown in portions ("show more").
+- **Home page search** (user decision, 2026-12-24): one box over both classifiers, by the
+  same rules and with the same cards. While there is text in the box, the results replace
+  the tiles, under two headings, Morphology and Topography; a heading without results is
+  not shown. An empty box (Esc) brings the tiles back. WHO, TNM and Tools are not searched.
 
 ## Browse by groups
 - Morphology: the file's headings (level 2, e.g. `814-838 Adenomas and
@@ -74,8 +79,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   as in the book. Lines without a code (group names, uncoded entities) are kept too.
 - Expand / collapse per node, plus "expand all" / "collapse all" per section.
 - No indentation at any level (user decision, 2026-12-01): headings, subgroups, entities
-  and subtypes start at one left edge, codes in one column. Headings are told apart by the
-  ▶/▼ cursor (they open and close); the tree structure stays in `who.json`.
+  and subtypes start at one left edge, codes in one column. Headings are told apart by a
+  lilac bar and an arrow (they open and close); the tree structure stays in `who.json`.
 - Sections of an opened system start closed (title only); opening one shows its tree fully
   expanded. A system with one section opens it at once (user decision, 2026-12-01).
 - All text in the WHO tree is one colour (`ink`): no grey or lighter shades for
@@ -102,8 +107,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - Browse only, like WHO: system (e.g. Head and Neck Tumours) → site (e.g. Oral Cavity
   and Mucosal Lip) → site page. The systems in the sidebar work as an accordion (user decision,
   2026-12-02): a click opens a system's site list and closes the one open before, a second
-  click closes it; the page shown changes only when a site is picked. The open system is
-  orange. The sidebar scrolls on its own, without a scrollbar: the wheel over it moves the
+  click closes it; the page shown changes only when a site is picked. The open system
+  has the TNM colour, the open site is dark. The sidebar scrolls on its own, without a scrollbar: the wheel over it moves the
   list, not the page; scrolling the page never pushes it up. Sites as in the book's contents, from "Head and Neck
   Tumours" to "Brain and Spinal Cord". Not included: Hodgkin and non-Hodgkin
   lymphomas (no TNM categories), Essential TNM, Paediatric tumours.
@@ -155,13 +160,13 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   as printed (user decision, 2026-12-02).
 - Breast: the **Post-treatment yp Classification** text of its pathological section is
   shown as printed at the end of the pN block (user decision, 2026-12-02).
-- The approved look of a site page is in the preview artifact (TNM 9 tab).
+- The approved look of a site page is the "TNM 9" screen of the design artifact (see "Design").
 - Not shown: stage tables, prognostic factor grids, rules for classification,
   clinical (c) categories as such, figures, the "changes" bars.
 - One text colour, as in the WHO viewer.
 
 ## Tools (user decision, 2026-12-02)
-- Header tab **TOOLS** (fifth tab, also in the home menu): the calculators of the user's
+- Header tab **TOOLS** (fifth tab, also a home tile): the calculators of the user's
   own project MORPHEOS ("Інструменти", `~/projects/MORPHEOS/apps/web/src/tools/`,
   commit 5c275bb), ported to this site. All 34 tools, in MORPHEOS order:
   - Базові утиліти: Профіль мікроскопа; Поля зору ↔ мм²; Лічильник клітин і Ki-67.
@@ -202,7 +207,7 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   tools described by data (fields, calculation, manual) rendered by one shared engine,
   like MORPHEOS's `ScoreTool`; the few custom tools (microscope, fields ↔ mm², counter,
   PD-L1, HER2, Gleason...) get their own small renderers.
-- Look: Pixel GBA (cards, fields, buttons, the manual as a dialog window), works at
+- Look: see "Design" (cards, fields, buttons, the manual as a dialog window), works at
   390 / 820 / 1440px like the rest of the site.
 
 ## Data
@@ -249,43 +254,55 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   Ministry of Health of Ukraine No. 473 of 07.04.2026. See `docs/plans/step-17-github-pages.md`.
 
 ## Design
-- The user's design system **Pixel GBA**
-  (https://claude.ai/artifact/FgEjUPhZKhaeBed14XaP4M): tokens (`project/tokens.json`)
-  and the plain-CSS component classes (`project/components/bundle.css`, `pg-*`),
-  read with the Artifact tool and copied into `site/vendor/pixel-gba/`.
-  No React. Day (light) theme only.
-  **Font: Free Pixel** (user decision, replaces the design system's Pixelify Sans,
-  which was hard to read): monospaced pixel face, slashed zero, Cyrillic incl.
-  Ukrainian. File `Free_Pixel.ttf` (cr8software, 2012), copied to
-  `site/fonts/`; licence in the file: "DEMO - not for commercial use" (fine for this
-  personal, private, non-commercial tool; must be rechecked if that ever changes).
-  One weight: no bold; emphasis by size and colour.
-  **No text shadows anywhere** (user decision, overrides the design system's
-  text-shadow rule). Frames, hard box shadows and colours stay as in Pixel GBA. The accordion is built in the same style (Window/Slot look,
-  ▶ cursor turning ▼ when open).
-- The user's earlier HTML prototype is the reference for behaviour (search feel, Ctrl+K, highlight,
-  "show more"), not for the look.
-- Home page: a 16-bit game start screen (user decision), original art, no characters or
-  assets from existing games/cartoons: dusk sky with dithered bands, twinkling stars,
-  drifting clouds, hills with the small lab, cells floating up like bubbles; a big pixel
-  "PATH GUIDE" logo; a game-style menu of the reference books (▶ cursor, ↑/↓ + Enter, tap).
-  The header with tabs is hidden on the home page and shown on every reference page.
-  Still when the system asks for reduced motion.
+- **Own design** (user decision, 2026-12-24; replaces the Pixel GBA design system, the Free
+  Pixel font and the 16-bit start screen). Aim: a modern, high-quality product look, without
+  the usual dull medical colours.
+- **Approved look**: design artifact https://claude.ai/artifact/4bPngqRf1kcvmy9aMFCCQG
+  (screens: home, Morphology, Topography, WHO groups, TNM 9, one calculator; home, Morphology
+  and the calculator on a phone; sample data). Build the real pages to match it. Where the
+  artifact and this file differ on content or behaviour, this file wins. Until step 21 is
+  done, the site still has the old look.
+- **One colour per reference book**: a full-width band at the top of its pages (header,
+  title, search box), its home tile, and the light tint for selected and matched items.
+
+  | Book | Colour | Tint |
+  |---|---|---|
+  | Morphology | `#FF9DB8` | `#FFE3EB` |
+  | Topography | `#FFB440` | `#FFE9C7` |
+  | WHO groups | `#B9A6FF` | `#E9E3FF` |
+  | TNM 9 | `#D2EC57` | `#EFF8C8` |
+  | Tools | `#8CCEFF` | `#DDF0FF` |
+
+  Common: page `#FFFFFF`, text and dark controls `#1A1220` (`ink`), service text `#655B6B`,
+  lines `#E6E0E8`. Reference text is always `ink`, on white or on a tint.
+- **Fonts**: Onest (400, 500, 600) for all text, JetBrains Mono (500, 700) for codes and
+  category labels (digits of equal width, zero told apart from O). Both are kept in
+  `site/fonts/`, not loaded from another site; their licences are checked and stored next to them.
+- **Shapes**: flat colour, large radii, pill buttons and tabs, thin lines between rows. No
+  gradients, no shadows. An accordion has an arrow that turns when it is open.
+- **Home page**: header with tabs, the search box ("Code or term") and five tiles, one per
+  book. A tile has only the name and the drawing: no counts of codes, systems, sites or
+  calculators (user decision, 2026-12-24). Drawings are original flat SVG: glands
+  (Morphology), stomach with C16 codes (Topography), a tree (WHO), depth of invasion pT1–pT4
+  (TNM), a microscope field with a scale (Tools). They are decoration, not reference data.
+- **Calculator screen**: fields on the left, the result on the right in a dark panel (below
+  the fields on a phone): the main result large, then the wording and "Скопіювати".
+- Plain CSS in the repo, no React, no CSS framework. Day (light) theme only.
+- The user's earlier HTML prototype is the reference for behaviour (search feel, Ctrl+K,
+  highlight, "show more"), not for the look.
 - UI language: English (Tools: Ukrainian, see "Tools").
-- Approved look: preview artifact https://claude.ai/artifact/75KCgLnnqYNtLrHKqCnQ67
-  (sample data). Build the real pages to match it.
 - **Desktop, tablet and phone** (one responsive layout, no separate app):
-  - desktop ≥1024px: content up to 1120px wide; header = title left, tabs right;
+  - desktop ≥1024px: content up to 1440px wide including side margins; header = title left, tabs right;
     WHO system list as a sticky sidebar;
   - tablet 600–1023px: same structure, narrower sidebar (≈220px), tabs may wrap
     under the title;
-  - phone <600px: compact header, the tabs as equal segments in a grid (two per row,
-    the last one full width if the count is odd);
+  - phone <600px: compact header, the tabs wrap under the title, all five visible;
     code above the term in cards; WHO systems as a horizontal swipe strip above the
     section; "expand / collapse all" buttons full width.
   - All sizes: search bar stays visible while scrolling (sticky); touch targets
     ≥44px; no sideways page scroll at 360px; hover effects only on devices with a
-    mouse; input text ≥16px (no auto-zoom on iPhone).
+    mouse; input text ≥16px (no auto-zoom on iPhone);
+    text contrast at least 4.5:1; no motion when the system asks for reduced motion.
 
 ## Out of scope (v1)
 - Annexes / comparison with ICD-O-3.2; change statuses.
