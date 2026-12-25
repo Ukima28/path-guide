@@ -11,6 +11,7 @@ Rules (SPEC "TNM viewer", "Data"):
   No pM0 / pMX.
 - Print layout is undone (tnm_pdf); words broken at a line end are joined; nothing is reworded.
 - Every line of a Pathological section must be placed, or the build fails.
+- The official UICC errata are applied to the finished site pages (tnm_errata).
 """
 
 import re
@@ -19,8 +20,10 @@ from pathlib import Path
 
 import pdfplumber
 
+from pathguide import tnm_errata
 from pathguide import tnm_overrides as ov
 from pathguide.icdo import SourceError
+from pathguide.tnm_figure import read_figure
 from pathguide.tnm_pdf import PAGE_OFFSET, Line, join_words, page_lines, read_pages
 
 # Category labels as printed: cTX, cTis, cTa, pT1a, cT1a1, pN1mi, pN1a(sn), M1c1, M1a: ...
@@ -76,6 +79,8 @@ class Row:
     x: list[str] = field(default_factory=list)  # second column (anatomical sites)
     last: Line | None = None  # last printed line of the definition
     xcol: list[str] = field(default_factory=list)  # extra table column (FIGO stage...)
+    top: float = 0.0  # of the label line (anatomical sites)
+    joined: int = 0  # rows joined by the bracket that `x` names, this one included
 
 
 # --- text joining -----------------------------------------------------------------------------
@@ -201,6 +206,7 @@ class SiteParser:
         self.yp = False  # Breast "Post-treatment yp Classification" text
         self.active: tuple[str, dict] | None = None  # (kind, table) of the printed table
         self.unplaced: list[str] = []
+        self.hidden: list[tuple[str, str]] = []  # (part, review line) of texts not shown
         self.margins = {}
         self.right = {}
         for ln in lines:
@@ -265,6 +271,12 @@ class SiteParser:
             elif ln.bold and ln.text in ("Notes", "Note"):
                 self.flush()
                 self.start_notes(ln)
+            elif ln.bold and ln.text == ov.H_HEADINGS.get(self.name):
+                self.flush()
+                self.cur_row = None
+                self.state, self.kind = "path", "H"
+                for p in self.ctx:
+                    self.heads[(p, True, "H")] = ln.text
             else:
                 self.text_line(ln)
             i += 1
@@ -426,6 +438,15 @@ class SiteParser:
         t["rows"].append([ln.words[0].text] + [_text(c) for c in cells])
         self.cur_row = None
 
+    def h_row(self, ln: Line):
+        """Retinoblastoma H block: HX, H0, H1."""
+        self.flush()
+        words = ln.words[1:]
+        row = Row(ln.words[0].text, [_text(words)], 0.0, ln.x0, words[0].x0, last=ln)
+        for b in self.ctx_blocks(True, "H", ln.page):
+            b.items.append(row)
+        self.cur_row = row
+
     def next_label_p(self) -> bool:
         for ln in self.lines[self.pos + 1 :]:
             if self.is_heading(ln):
@@ -476,6 +497,9 @@ class SiteParser:
         if self.kind == "S" and re.fullmatch(r"S[X0-9]", first):
             self.s_row(ln)
             return
+        if self.kind == "H" and re.fullmatch(r"H[X0-9]", first):
+            self.h_row(ln)
+            return
         if self.figure and not label:
             return
         self.figure = False
@@ -519,7 +543,7 @@ class SiteParser:
                 level = ln.x0 - lx  # tables: indent from the label column of that page
             text_words = [w for w in words if not w.sup]  # a footnote mark may come first
             def_x0 = text_words[0].x0 if text_words else None
-            row = Row(first, [rest] if rest else [], level, ln.x0, def_x0)
+            row = Row(first, [rest] if rest else [], level, ln.x0, def_x0, last=ln)
             if xcol:
                 row.xcol.append(_text(xcol))
             for b in self.ctx_blocks(self.state == "path", kind, ln.page):
@@ -536,13 +560,25 @@ class SiteParser:
                 if xcol and not words:
                     row.xcol.append(_text(xcol))
                     return
-            if ln.x0 >= limit or ln.text == "or":
+            # a wrapped line printed too far left, under the label (Colon pM1c: "... other organ"
+            # + "involvement"): it goes on in lower case right below the row
+            prev = row.last
+            shifted = (
+                self.state != "anat"
+                and prev is not None
+                and prev.page == ln.page
+                and ln.top - prev.top < 14
+                and ln.text[0].islower()
+            )
+            if ln.x0 >= limit or ln.text == "or" or shifted:
                 if self.state == "anat":
                     self.anat_words(ln, row)
+                elif self.kind == "H":
+                    # the findings of H1 are printed one under another, without marks
+                    row.lines.append((OWN_LINE if self.short(row.last) else "") + ln.text)
                 elif row.def_x0 and ln.x0 > row.def_x0 + 6:
                     # a list item printed further in; a wrapped item continues on the next
                     # line at the same indent after a full line
-                    prev = row.last
                     deep_prev = prev is not None and prev.x0 > row.def_x0 + 6
                     new_item = not deep_prev or self.short(prev)
                     row.lines.append((OWN_LINE if new_item else "") + ln.text)
@@ -584,10 +620,22 @@ class SiteParser:
     def anat_row(self, ln: Line):
         level = ln.x0 - self.margin(ln)
         row = Row(ln.words[0].text, [], level, ln.x0, ln.words[1].x0 if len(ln.words) > 1 else None)
+        row.top = ln.top
         self.cur_row = row
         self.anat.items.append(row)
         sub = Line(ln.page, ln.top, ln.words[1].x0, ln.size, ln.bold, ln.font, ln.words[1:])
         self.anat_words(sub, row)
+
+    def join_rows(self, brackets: list[tuple[float, float]]):
+        """Give the text right of a bracket the number of rows the bracket joins (Larynx)."""
+        rows = [x for x in self.anat.items if isinstance(x, Row)] if self.anat else []
+        for top, bottom in brackets:
+            inside = [r for r in rows if top - 2 <= r.top < bottom - 2]
+            if not inside or [bool(r.x) for r in inside] != [True] + [False] * (len(inside) - 1):
+                raise SourceError(f"{self.name}: bracket without its text or rows")
+            inside[0].joined = len(inside)
+        if any(r.x and not r.joined for r in rows):
+            raise SourceError(f"{self.name}: second column without a bracket")
 
     # notes
     def note_line(self, ln: Line):
@@ -647,6 +695,18 @@ class SiteParser:
                     raise SourceError(f"{self.name}/{p}: reference without a map: {text}")
                 self.intros.setdefault((p, kind), []).append(text)
                 self.corr[(p, kind)] = "ref"
+            return
+        if self.kind == "H":
+            for b in self.ctx_blocks(True, "H", lines[0].page):
+                b.items.append({"p": text})
+            return
+        if self.state == "clin" and self.kind:
+            if text.startswith(ov.CLINICAL_TEXTS.get(self.name, ("\0",))):
+                for b in self.ctx_blocks(False, self.kind, lines[0].page):
+                    b.items.append({"p": text})
+                return
+            where = f"c{self.kind} list, p. {lines[0].page}"
+            self.hidden += [(p, f"text not shown ({where}): {text}") for p in self.ctx]
             return
         if self.state == "path":
             kind = self.fresh or mentioned(text)
@@ -729,6 +789,7 @@ def finish_items(items: list, j: Joiner, rename: bool, log: list[str]) -> list:
             row = {"c": it.c, "d": d, "l": it.level}
             if it.x:
                 row["x"] = j.join(it.x)
+                row["n"] = it.joined
             if it.xcol:
                 row["x"] = j.join(it.xcol)
             if rename:
@@ -878,6 +939,23 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
                 # by label: some sites print them without an indent (Ovary, Urinary Bladder)
                 subs = [x for x in clin_m.items if isinstance(x, Row) and M1_SUB.match(x.c)]
             items = [dict(x) for x in sp.pm["items"] if "notes" not in x]
+            cols = None
+            m1 = (
+                next((x for x in clin_m.items if isinstance(x, Row) and x.c in ("cM1", "M1")), None)
+                if clin_m
+                else None
+            )
+            m1_text = j.definition(m1.lines) if m1 else ""
+            if sp.name in ov.M1_TEXTS:
+                if m1_text in ("", "Distant metastasis"):
+                    raise SourceError(f"{sp.name}/{name}: no text of its own under cM1")
+                items[0]["d"] += "\n" + m1_text
+                cols = table_cols(clin_m.table)
+                if cols:
+                    items[0]["x"] = j.join(m1.xcol)
+                log.append(f"cM1 text shown under pM1: {m1_text}")
+            elif m1_text and m1_text != "Distant metastasis":
+                log.append(f"cM1 text not shown (p. {min(clin_m.pages)}): {m1_text}")
             for s in subs:
                 new = rename_label(s.c)
                 items.append({"c": new, "d": j.definition(s.lines), "l": max(s.level, 1)})
@@ -886,26 +964,54 @@ def build_site(sp: SiteParser, built: dict, review: list[str]) -> dict:
             used.add((False, "M"))
             if m_notes["M"]:
                 items.append({"notes": m_notes["M"]})
-            blocks.append({"h": sp.pm["h"], "items": items})
+            blocks.append({"h": sp.pm["h"], **({"cols": cols} if cols else {}), "items": items})
             review.append(
                 f"  {name}: {sp.pm['h']}: page 8"
                 + (f" + {len(subs)} sub-categories of cM1" if subs else "")
             )
-        s_block = sp.blocks.get((part, True, "S"))
-        if s_block:  # Testis: S – Serum Tumour Markers (user decision)
-            used.add((True, "S"))
-            h = sp.heads[(part, True, "S")]
-            blocks.append({"h": h, "items": finish_items(s_block.items, j, False, log)})
-            review.append(f"  {name}: {h}: as printed")
+        # user decisions: Testis S – Serum Tumour Markers, Retinoblastoma H classification
+        for kind in "SH":
+            extra = sp.blocks.get((part, True, kind))
+            if extra:
+                used.add((True, kind))
+                h = sp.heads[(part, True, kind)]
+                blocks.append({"h": h, "items": finish_items(extra.items, j, False, log)})
+                review.append(f"  {name}: {h}: as printed")
         intro = sp.intros.get((part, ""), [])
         entry = {"name": part, "intro": intro, "blocks": blocks}
         if not intro:
             del entry["intro"]
         site["parts"].append(entry)
         built[(sp.name, part)] = blocks
-        for x in log + hidden_notes(sp, part, used):
+        texts = [text for p, text in sp.hidden if p == part]
+        for x in log + texts + hidden_notes(sp, part, used):
             review.append(f"    {x}")
     return site
+
+
+def add_figure(site: dict, name: str, figure: dict, review: list[str]) -> None:
+    """Put the figure after the text that names it: "... in this section (Figure 1)."."""
+    found = [
+        (b["items"], i)
+        for p in site["parts"]
+        for b in p["blocks"]
+        for i, it in enumerate(b["items"])
+        if f"({name})" in it.get("p", "")
+    ]
+    if len(found) != 1:
+        raise SourceError(f"{site['name']}: {name} is named in {len(found)} texts, not in one")
+    items, i = found[0]
+    items.insert(i + 1, {"grid": figure})
+    review.append(f"    {name}: shown as a table")
+
+
+def read_brackets(page) -> list[tuple[float, float]]:
+    """(top, bottom) of the brackets drawn left of the second column of anatomical sites."""
+    return sorted(
+        (c["top"], c["bottom"])
+        for c in page.curves
+        if not c["fill"] and c["x0"] > ov.SECOND_COLUMN_X and c["x1"] - c["x0"] < 20
+    )
 
 
 def read_pm(pdf, j: Joiner) -> dict:
@@ -925,14 +1031,23 @@ def read_pm(pdf, j: Joiner) -> dict:
     }
 
 
-def read_tnm(pdf_path: Path) -> tuple[dict, list[str]]:
-    """Return (tnm.json data, review list lines)."""
+def read_tnm(pdf_path: Path, errata_path: Path | None = None) -> tuple[dict, list[str]]:
+    """Return (tnm.json data, review list lines). Without the errata PDF: the book as printed."""
+    errata = tnm_errata.Errata(errata_path) if errata_path else None
     with pdfplumber.open(pdf_path) as pdf:
         contents = read_contents(pdf)
     all_lines = read_pages(pdf_path, 1, 252)
     j = Joiner(vocabulary(all_lines))
     with pdfplumber.open(pdf_path) as pdf:
         pm = read_pm(pdf, j)
+        figures = {
+            site: (name, read_figure(pdf.pages[p + PAGE_OFFSET - 1], p, name))
+            for site, (p, name) in ov.FIGURES.items()
+        }
+        brackets = {
+            site: read_brackets(pdf.pages[p + PAGE_OFFSET - 1])
+            for site, p in ov.BRACKET_PAGES.items()
+        }
     by_page: dict[int, list[Line]] = {}
     for ln in all_lines:
         by_page.setdefault(ln.page, []).append(ln)
@@ -952,11 +1067,18 @@ def read_tnm(pdf_path: Path) -> tuple[dict, list[str]]:
             lines = [ln for p in range(site["page"], last + 1) for ln in by_page.get(p, [])]
             sp = SiteParser(site["name"], lines, j, pm)
             sp.run()
+            sp.join_rows(brackets.get(site["name"], []))
             unplaced += [f"{site['name']}: {t}" for t in sp.unplaced]
             out_sites.append(build_site(sp, built, review))
+            if site["name"] in figures:
+                add_figure(out_sites[-1], *figures[site["name"]], review)
+            if errata:  # in place: a list that another site points to is corrected there too
+                errata.apply(out_sites[-1])
         systems.append({"name": system["name"], "sites": out_sites})
     if unplaced:
         raise SourceError("unplaced lines in Pathological sections:\n  " + "\n  ".join(unplaced))
+    if errata:
+        review += errata.finish(systems)
     review.append("== line-end hyphens")
     review += [f"  {x}" for x in sorted(set(j.log))]
     return {"systems": systems}, review

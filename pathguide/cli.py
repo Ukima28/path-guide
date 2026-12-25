@@ -13,6 +13,7 @@ DATA = ROOT / "site" / "data"
 ICDO_FILE = "ICD-O-4.xlsx"
 WHO_FILE = "WHO group.docx"
 TNM_FILE = "tnm 9th.pdf"
+ERRATA_FILE = "uicc-tnm-9-ed-errata-21-august-2026.pdf"
 REVIEW = ROOT / "build" / "tnm_review.txt"
 CHANGES_TITLE = "Changes vs the data before this build:"
 
@@ -70,7 +71,10 @@ def build(sources: Path = SOURCES, out: Path = DATA) -> int:
         docx = sources / WHO_FILE
         who_built = who.read_who(docx) if docx.exists() else None
         pdf = sources / TNM_FILE
-        tnm_built = tnm.read_tnm(pdf) if pdf.exists() else None
+        errata = sources / ERRATA_FILE
+        if pdf.exists() and not errata.exists():
+            raise icdo.SourceError(f"{errata} not found (the UICC errata belong to {TNM_FILE})")
+        tnm_built = tnm.read_tnm(pdf, errata) if pdf.exists() else None
     except icdo.SourceError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

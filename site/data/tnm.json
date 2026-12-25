@@ -40,7 +40,7 @@
           {"c": "pT1", "d": "Tumour 2 cm or less in greatest dimension and 5 mm or less depth of invasion <sup>1,2</sup>", "l": 0},
           {"c": "pT2", "d": "Tumour 2 cm or less in greatest dimension and more than 5 mm depth of invasion\nor\nTumour more than 2 cm but not more than 4 cm in greatest dimension and depth of invasion not more than 10 mm", "l": 0},
           {"c": "pT3", "d": "Tumour more than 2 cm but not more than 4 cm in greatest dimension and depth of invasion more than 10 mm\nor\nTumour more than 4 cm in greatest dimension and not more than 10 mm depth of invasion", "l": 0},
-          {"c": "pT4a", "d": "Tumour more than 4 cm in greatest dimension and more than 10 mm depth of invasion\nor\nTumour invades through the cortical bone (with involvement of spongiosa/spongy bone) of the mandible or maxilla or involves the maxillary sinus, or invades the skin of the face <sup>2</sup>", "l": 0},
+          {"c": "pT4a", "d": "Tumour more than 4 cm in greatest dimension and more than 10 mm depth of invasion\nor\nTumour invades through the cortical bone of the mandible or maxilla or involves the maxillary sinus, or invades the skin of the face <sup>2</sup>", "l": 0},
           {"c": "pT4b", "d": "Tumour invades masticator space, pterygoid plates or skull base, or encases internal carotid artery", "l": 0},
           {"notes": ["<sup>1</sup> Superficial erosion alone of bone/tooth socket by gingival primary is not sufficient to classify a tumour as pT4a.", "<sup>2</sup> Superficial invasion of adjacent skin (i.e., dry vermillion and vermillion border of the lip) from mucosal lip is not sufficient to be classified as a T4a tumour."]}
          ]
@@ -275,10 +275,10 @@
        "h": "Anatomical Sites and Subsites",
        "items": [
         {"c": "1.", "d": "Supraglottis (C32.1)", "l": 0},
-        {"c": "a)", "d": "Suprahyoid epiglottis [including tip, lingual (anterior) (C10.1) and laryngeal surfaces]", "l": 1, "x": "Epilarynx (including marginal zone)"},
+        {"c": "a)", "d": "Suprahyoid epiglottis [including tip, lingual (anterior) (C10.1) and laryngeal surfaces]", "l": 1, "x": "Epilarynx (including marginal zone)", "n": 3},
         {"c": "b)", "d": "Aryepiglottic fold, laryngeal aspect", "l": 1},
         {"c": "c)", "d": "Arytenoid", "l": 1},
-        {"c": "d)", "d": "Infrahyoid epiglottis", "l": 1, "x": "Supraglottis excluding epilarynx"},
+        {"c": "d)", "d": "Infrahyoid epiglottis", "l": 1, "x": "Supraglottis excluding epilarynx", "n": 2},
         {"c": "e)", "d": "Ventricular bands (false cords)", "l": 1},
         {"c": "2.", "d": "Glottis (C32.0)", "l": 0},
         {"c": "a)", "d": "Vocal cords", "l": 1},
@@ -584,10 +584,10 @@
           {"c": "pTis", "d": "Carcinoma in situ", "l": 0},
           {"c": "pT1", "d": "Tumour 2 cm or less in greatest dimension without extraparenchymal extension*", "l": 0},
           {"c": "pT2", "d": "Tumour more than 2 cm but not more than 4 cm in greatest dimension without extraparenchymal extension*", "l": 0},
-          {"c": "pT3", "d": "Tumour more than 4 cm, or gross extraparenchymal or adjacent site mucosal/soft tissue extension beyond site without structural involvement", "l": 0},
+          {"c": "pT3", "d": "Tumour more than 4 cm, or gross extraparenchymal extension in major salivary glands*.", "l": 0},
           {"c": "pT4a", "d": "Tumour invades immediately adjacent structures, including skin, bone**, cartilage, solid organ parenchyma, oesophagus, trachea, and/or named nerve", "l": 0},
           {"c": "pT4b", "d": "Tumour invades beyond adjacent structures, e.g. encasement of carotid artery, and/or base of skull invasion (except nasopharynx), and/or spinal column invasion, and/or intracranial invasion, and/or orbital apex, and/or prevertebral space, and/or mediastinal structures, and/or masticator space, etc.", "l": 0},
-          {"notes": ["* Extraparenchymal extension is clinical or macroscopic evidence of invasion of soft tissues or nerve, except those listed under T4a and T4b. Microscopic evidence alone does not constitute extraparenchymal extension for classification purposes.", "** Destruction of intrinsic sinus bones is not considered bone invasion for skull base tumors. Erosion of cortical bone is not considered bone invasion; a minor salivary gland tumor arising within the bone is not considered bone invasion."]}
+          {"notes": ["* Extraparenchymal extension is clinical or macroscopic evidence of invasion of soft tissues or nerve, except those listed under T4a and T4b. Microscopic evidence alone does not constitute extraparenchymal extension for classification purposes. Extraparenchymal extension only applies to major salivary glands, as minor salivary glands do not arise in parenchymous organs or organs with parenchymous tissue.", "** Destruction of intrinsic sinus bones is not considered bone invasion for skull base tumors. Erosion of cortical bone is not considered bone invasion; a minor salivary gland tumor arising within the bone is not considered bone invasion."]}
          ]
         },
         {
@@ -632,7 +632,7 @@
           {"c": "pT3", "d": "Tumour more than 4 cm in greatest dimension, limited to the thyroid or with gross extrathyroidal extension invading only strap muscles (sternohyoid, sternothyroid, thyrohyoid or omohyoid muscles) or parathyroid gland", "l": 0},
           {"c": "pT3a", "d": "Tumour more than 4 cm in greatest dimension, limited to the thyroid", "l": 1},
           {"c": "pT3b", "d": "Tumour of any size with gross extrathyroidal extension invading strap muscles (sternohyoid, sternothyroid, thyrohyoid or omohyoid muscles) or parathyroid gland", "l": 1},
-          {"c": "pT4a", "d": "Tumour extends beyond the thyroid capsule and invades any of the following: subcutaneous soft tissues, larynx, trachea, oesophagus, recurrent laryngeal nerve or the sternocleidomastoid muscle.", "l": 0},
+          {"c": "pT4a", "d": "Tumour extends beyond the thyroid and invades any of the following: subcutaneous soft tissues, larynx, trachea, oesophagus, recurrent laryngeal nerve or the sternocleidomastoid muscle.", "l": 0},
           {"c": "pT4b", "d": "Tumour invades the prevertebral fascia, mediastinal vessels or encases the carotid artery.", "l": 0},
           {"notes": ["* Including papillary, follicular, poorly differentiated, Hürthle cell and anaplastic carcinomas."]}
          ]
@@ -995,7 +995,7 @@
           {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
           {"c": "pM1a", "d": "Metastasis confined to one organ (liver, lung, ovary, non-regional lymph node(s)) without peritoneal metastases", "l": 1},
           {"c": "pM1b", "d": "Metastasis in more than one organ", "l": 1},
-          {"c": "pM1c", "d": "Metastasis to the peritoneum with or without other organ", "l": 1},
+          {"c": "pM1c", "d": "Metastasis to the peritoneum with or without other organ involvement", "l": 1},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -1148,7 +1148,7 @@
           {"c": "pT1b", "d": "Tumour invades muscular layer", "l": 1},
           {"c": "pT2", "d": "Tumour invades perimuscular connective tissue; no extension beyond serosa or into liver", "l": 0},
           {"c": "pT2a", "d": "Tumour invades perimuscular connective tissue on the peritoneal side with no extension to the serosa", "l": 1},
-          {"c": "pT2b", "d": "Tumour invades perimuscular connective tissue on the hepatic side", "l": 1},
+          {"c": "pT2b", "d": "Tumour invades perimuscular connective tissue on the hepatic side with no extension into the liver", "l": 1},
           {"c": "pT3", "d": "Tumour perforates the serosa (visceral peritoneum) and/or directly invades the liver and/or one other adjacent organ or structure, such as stomach, duodenum, colon, pancreas, omentum or extrahepatic bile ducts", "l": 0},
           {"c": "pT4", "d": "Tumour invades main portal vein or hepatic artery or invades two or more extrahepatic organs or structures", "l": 0}
          ]
@@ -1519,10 +1519,10 @@
          "items": [
           {"c": "pTX", "d": "Primary tumour cannot be assessed", "l": 0},
           {"c": "pT0", "d": "No evidence of primary tumour", "l": 0},
-          {"c": "pT1", "d": "Tumour invades lamina propria or submucosa or is no greater than 2 cm in size", "l": 0},
-          {"c": "pT1a", "d": "Tumour less than 1 cm in size", "l": 1},
-          {"c": "pT1b", "d": "Tumour 1 or 2 cm in size", "l": 1},
-          {"c": "pT2", "d": "Tumour invades muscularis propria or is greater than 2 cm in size", "l": 0},
+          {"c": "pT1", "d": "Tumour invades lamina propria or submucosa or is less than or equal to 2 cm in greatest dimension", "l": 0},
+          {"c": "pT1a", "d": "Tumour less than or equal to 1 cm in greatest dimension", "l": 1},
+          {"c": "pT1b", "d": "Tumour more than 1 cm but less than or equal to 2 cm in greatest dimension", "l": 1},
+          {"c": "pT2", "d": "Tumour invades muscularis propria or is greater than 2 cm in greatest dimension", "l": 0},
           {"c": "pT3", "d": "Tumour invades subserosa, or non-peritonealised pericolic or peri-rectal tissues", "l": 0},
           {"c": "pT4", "d": "Tumour perforates the visceral peritoneum or invades other organs", "l": 0},
           {"notes": ["For any T, add (m) for multiple tumours."]}
@@ -1557,8 +1557,8 @@
           {"c": "pTX", "d": "Primary tumour cannot be assessed", "l": 0},
           {"c": "pT0", "d": "No evidence of primary tumour", "l": 0},
           {"c": "pT1", "d": "Tumour limited to pancreas, <sup>b</sup> 2 cm or less in greatest dimension", "l": 0},
-          {"c": "pT2", "d": "Tumour limited to pancreas <sup>b</sup> more than 2 cm but less than 4 cm in greatest dimension", "l": 0},
-          {"c": "pT3", "d": "Tumour limited to pancreas, <sup>b</sup> more than 4 cm in greatest dimension or tumour invading duodenum or bile duct.", "l": 0},
+          {"c": "pT2", "d": "Tumour limited to pancreas <sup>b</sup> more than 2 cm but less than or equal to 4 cm in greatest dimension", "l": 0},
+          {"c": "pT3", "d": "Tumour limited to pancreas, <sup>b</sup> more than 4 cm in greatest dimension or invading duodenum, ampulla of Vater or bile duct", "l": 0},
           {"c": "pT4", "d": "Tumour invades adjacent organs (stomach, spleen, colon, adrenal gland) or the wall of large vessels (coeliac axis or the superior mesenteric artery)", "l": 0},
           {"notes": ["<sup>a</sup> For any T, add (m) for multiple tumours.", "<sup>b</sup> Invasion of adjacent peripancreatic adipose tissue is accepted but invasion of adjacent organs is excluded."]}
          ]
@@ -1623,7 +1623,7 @@
           {"c": "pT2b", "d": "Tumour more than 4 cm but not more than 5 cm in greatest dimension", "l": 0},
           {"c": "pT3", "d": "Tumour more than 5 cm but not more than 7 cm in greatest dimension\nor\nTumour not more than 7 cm that directly invades any of the following:\nParietal pleura, chest wall (including superior sulcus tumours), pericardium,\nPhrenic nerve, azygos vein <sup>d</sup>, thoracic nerve roots (i.e., T1, T2), stellate ganglion\nor\nSeparate tumour nodule(s) in the same lobe as the primary", "l": 0},
           {"c": "pT4", "d": "Tumour more than 7 cm\nor\nTumour of any size that invades any of the following:\nMediastinum, thymus, trachea, carina,\nRecurrent laryngeal nerve, vagus nerve,\nOesophagus, diaphragm,\nHeart, aorta, superior or inferior vena cava, intrapericardial pulmonary arteries or veins, supra-aortic arteries, brachiocephalic veins, subclavian vessels,\nVertebral body, lamina, spinal canal, cervical nerve roots, brachial plexus or separate tumour nodule(s) in a different ipsilateral lobe to that of the primary", "l": 0},
-          {"notes": ["<sup>a</sup> Tis includes adenocarcinoma in situ – Tis(AIS) – and squamous carcinoma in situ – Tis (SCIS).", "<sup>b</sup> The uncommon superficial spreading tumour of any size with its invasive component limited to the bronchial wall, which may extend proximal to the main bronchus, is also classified as T1a.", "<sup>c</sup> Solitary adenocarcinoma (not more than 3 cm in greatest dimension), with a predominantly lepidic pattern and not more than 5 mm invasion in greatest dimension in any one focus.", "Invasive mucinous adenocarcinomas should be staged as other invasive adenocarcinomas, i.e., only the invasive size being used as the T descriptor (regardless of the extent of the lepidic component).", "<sup>d</sup> Although these structures lie within the mediastinum invasion of these structure is not considered sufficient mediastinal penetration to be classified as a T4 category."]}
+          {"notes": ["General", "For non-mucinous lung adenocarcinomas, tumour size for the clinical T category is based on the size of the solid component seen on CT at lung windows (continuous thin section thickness, ≤1.5 mm) for part-solid nodules. At pathological assessment, if a nonmucinous adenocarcinoma has both lepidic and invasive components, the size of the invasive part is used for determining the pathological T category. For other tumour types, including invasive mucinous adenocarcinomas, the total tumour size is used both radiologically and pathologically in determination of the size descriptor of the T category.", "Specific", "<sup>a</sup> Tis includes adenocarcinoma in situ – Tis(AIS) – and squamous carcinoma in situ – Tis (SCIS). Adenocarcinoma in situ by CT imaging should show a pure ground glass nodule ≤3.0 cm for cTis (AIS). For pTis (AIS), the tumor should be of pure lepidic growth without any invasion with a total size ≤3.0 cm, thus having an invasive size of 0 cm.", "<sup>b</sup> The uncommon superficial spreading tumour of any size with its invasive component limited to the bronchial wall, which may extend proximal to the main bronchus, is also classified as T1a.", "<sup>c</sup> Solitary adenocarcinoma (not more than 3 cm in greatest dimension), with a predominantly lepidic pattern and not more than 0.5 cm invasion in greatest dimension.", "<sup>d</sup> Although these structures lie within the mediastinum invasion of these structure is not considered sufficient mediastinal penetration to be classified as a T4 category."]}
          ]
         },
         {
@@ -1906,7 +1906,7 @@
           {"c": "pNX", "d": "Regional lymph nodes cannot be assessed*", "l": 0},
           {"c": "pN0", "d": "No regional lymph node metastasis", "l": 0},
           {"c": "pN1", "d": "Regional lymph node metastasis", "l": 0},
-          {"notes": ["* NX: Regional lymph node involvement is rare for GISTs, so that cases in which the nodal status is not assessed clinically or pathologically could be considered N0 instead of NX or pNX."]}
+          {"notes": ["* NX: Regional lymph node involvement is rare for GISTs, so that cases in which the nodal status is not assessed clinically or pathologically could be considered cN0 instead of NX or pNX."]}
          ]
         },
         {
@@ -1944,7 +1944,7 @@
           {"c": "pT3", "d": "Tumour >4 cm in greatest dimension or minor bone erosion or perineural invasion or deep invasion*", "l": 0},
           {"c": "pT4a", "d": "Tumour with gross cortical bone/marrow invasion", "l": 0},
           {"c": "pT4b", "d": "Tumour with axial skeleton invasion including foraminal involvement and/or vertebral foramen involvement to the epidural space", "l": 0},
-          {"notes": ["* Deep invasion is defined as invasion beyond the subcutaneous fat or >6 mm (as measured from the granular layer of adjacent normal epidermis to the base of the tumour).", "Perineural invasion is defined as tumour cells within the nerve sheath of a nerve lying deeper than the dermis or measuring 0.1 mm or larger in caliber or involvement of five or more nerves per section, <sup>1</sup> without foramen or skull base invasion or transgression.", "In the case of multiple simultaneous tumours, the tumour with the highest T category is classified and the number of separate tumours is indicated in parentheses, e.g., T2(5)."]}
+          {"notes": ["* Deep invasion is defined as invasion beyond the subcutaneous fat or >6 mm (as measured from the granular layer of adjacent normal epidermis to the base of the tumour).", "Perineural invasion is defined as tumour cells within the nerve sheath of a nerve lying deeper than the dermis or measuring 0.1 mm or larger in calibre or involvement of five or more nerves per section, <sup>1</sup> without foramen or skull base invasion or transgression.", "In the case of multiple simultaneous tumours, the tumour with the highest T category is classified and the number of separate tumours is indicated in parentheses, e.g., T2(5)."]}
          ]
         },
         {
@@ -2016,7 +2016,7 @@
           {"c": "pN2c", "d": "Metastasis in bilateral or contralateral lymph nodes, not more than 6 cm in greatest dimension, without extranodal extension", "l": 1},
           {"c": "pN3a", "d": "Metastasis in a lymph node more than 6 cm in greatest dimension without extranodal extension", "l": 0},
           {"c": "pN3b", "d": "Metastasis in a lymph node more than 3 cm in greatest dimension with extranodal extension or multiple ipsilateral, or any contralateral or bilateral node(s) with extranodal extension", "l": 0},
-          {"notes": ["* Reference", "Massey PR, Wang David M, Murad F, et al. Extensive perineural invasion vs nerve caliber to assess cutaneous squamous cell carcinoma prognosis. JAMA Dermatol 2023; 159(12): 1332–1338."]}
+          {"notes": ["Pathological extranodal extension (pENE) should only be diagnosed when tumour that is present within the confines of a lymph node definitively transgresses through the entire thickness of the lymph node capsule into the surrounding connective tissue, with or without stromal reaction.", "A soft tissue deposit should be considered as at least one lymph node with extranodal extension if it occurs at a site where a regional lymph node would be expected", "* Reference", "Massey PR, Wang David M, Murad F, et al. Extensive perineural invasion vs nerve caliber to assess cutaneous squamous cell carcinoma prognosis. JAMA Dermatol 2023; 159(12): 1332–1338."]}
          ]
         },
         {
@@ -2265,7 +2265,7 @@
           {"c": "pN2b", "d": "Metastasis in clinically detected internal mammary lymph node(s), in the absence of axillary lymph node metastasis", "l": 1},
           {"c": "pN3", "d": "", "l": 0},
           {"c": "pN3a", "d": "Metastasis in 10 or more ipsilateral axillary lymph nodes (at least one larger than 2 mm) or metastasis in infraclavicular lymph nodes/level III lymph nodes", "l": 1},
-          {"c": "pN3b", "d": "Metastasis in clinically detected* internal ipsilateral mammary lymph node(s) in the presence of positive axillary lymph node(s) or metastasis in more than three axillary lymph nodes and in internal mammary lymph nodes with microscopic or macroscopic metastasis detected by sentinel lymph node biopsy but not clinically detected", "l": 1},
+          {"c": "pN3b", "d": "Metastasis in clinically detected* ipsilateral internal mammary lymph node(s) in the presence of positive axillary lymph node(s) or metastasis in more than three axillary lymph nodes and in internal mammary lymph nodes with microscopic or macroscopic metastasis detected by sentinel lymph node biopsy but not clinically detected", "l": 1},
           {"c": "pN3c", "d": "Metastasis in ipsilateral supraclavicular lymph node(s)", "l": 1},
           {"p": "▪ Post-treatment y-pathological (yp) classification should be based on the y-clinical stage information supplemented and/or modified by operative findings and pathological evaluation of the resection specimen."},
           {"p": "▪ ypT and ypN categories correspond to the pT and pN categories, respectively. The ypT category must be based on the largest continuous focus of residual invasive cancer (if present and not including treatment-related fibrosis). Multiple foci of residual cancer should be classified accordingly with the ‘m’ suffix. The inclusion of additional information in the pathology report to estimate the extent of residual disease by the ‘residual cancer burden method’ is recommended. <sup>1</sup>"},
@@ -2333,14 +2333,20 @@
           {"c": "pN1", "d": "Tumour involvement of non-fixed, non-ulcerated regional lymph nodes", "l": 0, "x": "III"},
           {"c": "pN1mi", "d": "Tumour involvement (>0.2 mm but ≤2.0 mm in diameter) of regional lymph nodes", "l": 0, "x": "IIIA"},
           {"c": "pN1a", "d": "Tumour involvement (>2.0 mm to but ≤5 mm) of regional lymph nodes", "l": 0, "x": "IIIA"},
-          {"c": "pN1b", "d": "Tumour involvement (>5 mm) of regional lymph nodes N1c; tumour involvement of regional lymph nodes with extranodal extension (ENE)", "l": 0, "x": "IIIB"},
+          {"c": "pN1b", "d": "Tumour involvement (>5 mm) of regional lymph nodes", "l": 0, "x": "IIIB"},
+          {"c": "pN1c", "d": "Tumour involvement of regional lymph nodes with extranodal extension", "l": 0, "x": "IIIC"},
           {"c": "pN2", "d": "Tumour involvement of fixed or ulcerated regional lymph nodes", "l": 0, "x": "IVA"}
          ]
         },
         {
          "h": "pM – Distant Metastasis*",
+         "cols": [
+          "",
+          "FIGO stage",
+          ""
+         ],
          "items": [
-          {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1", "d": "Distant metastasis microscopically confirmed\nDistant metastasis (including pelvic lymph node metastasis)", "l": 0, "x": "IVB"},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -2455,7 +2461,7 @@
         {
          "h": "pM – Distant Metastasis*",
          "items": [
-          {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1", "d": "Distant metastasis microscopically confirmed\nDistant metastasis (includes inguinal lymph nodes and intraperitoneal disease). It excludes metastasis to vagina, pelvic serosa but does include uterine serosa, and adnexa <sup>1</sup>", "l": 0},
           {"notes": ["* pM0 and pMX are not valid categories."]},
           {"notes": ["<sup>1</sup> FIGO excludes uterine serosa and adnexal involvement from M1. UICC and AJCC align and include uterine serosa and adnexal involvement in M1."]}
          ]
@@ -2501,7 +2507,7 @@
         {
          "h": "pM – Distant Metastasis*",
          "items": [
-          {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1", "d": "Distant metastasis microscopically confirmed\nDistant metastasis (excluding metastasis to vagina, pelvic serosa or adnexa, including metastasis to inguinal lymph nodes, intra-abdominal lymph nodes other than para-aortic or pelvic nodes)", "l": 0},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -2561,7 +2567,7 @@
         {
          "h": "pM – Distant Metastasis*",
          "items": [
-          {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1", "d": "Distant metastasis microscopically confirmed\nDistant metastasis (excluding adnexa, pelvic and abdominal tissues)", "l": 0},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -2605,7 +2611,7 @@
         {
          "h": "pM – Distant Metastasis*",
          "items": [
-          {"c": "pM1", "d": "Distant metastasis microscopically confirmed", "l": 0},
+          {"c": "pM1", "d": "Distant metastasis microscopically confirmed\nDistant metastasis (excluding adnexa, pelvic and abdominal tissues)", "l": 0},
           {"notes": ["* pM0 and pMX are not valid categories."]}
          ]
         }
@@ -3019,6 +3025,7 @@
         {
          "h": "pT – Primary Tumour",
          "items": [
+          {"p": "The suffix (m) should be added to the appropriate T category to indicate multiple tumours. The suffix (is) may be added to any T to indicate the presence of associated carcinoma in situ."},
           {"c": "pTX", "d": "Primary tumour cannot be assessed", "l": 0},
           {"c": "pT0", "d": "No evidence of primary tumour", "l": 0},
           {"c": "pTa", "d": "Non‐invasive papillary carcinoma", "l": 0},
@@ -3330,6 +3337,141 @@
           {"c": "pT4b", "d": "more than 5 mm in diameter", "l": 1},
           {"notes": ["* Iris melanomas originate from, and are predominantly located in, this region of the uvea. If less than half of the tumour volume is located within the iris, the tumour may have originated in the ciliary body and consideration should be given to classifying it accordingly."]},
           {"sub": "Ciliary Body and Choroid"},
+          {"p": "Primary ciliary body and choroidal melanomas are classified according to the four tumour size categories listed in this section <sup>a,b</sup> (Figure 1)."},
+          {
+           "grid": {
+            "caption": "Figure 1 Classification for ciliary body and choroid uveal melanoma based on thickness and diameter.",
+            "y": "Thickness (mm)",
+            "x": "Largest basal diameter (mm)",
+            "cols": [
+             "≤ 3.0",
+             "3.1–6.0",
+             "6.1–9.0",
+             "9.1–12.0",
+             "12.1–15.0",
+             "15.1–18.0",
+             ">18"
+            ],
+            "rows": [
+             [
+              ">15",
+              "",
+              "",
+              "",
+              "",
+              "4",
+              "4",
+              "4"
+             ],
+             [
+              "12.1–15.0",
+              "",
+              "",
+              "",
+              "3",
+              "3",
+              "4",
+              "4"
+             ],
+             [
+              "9.1–12.0",
+              "",
+              "3",
+              "3",
+              "3",
+              "3",
+              "3",
+              "4"
+             ],
+             [
+              "6.1–9.0",
+              "2",
+              "2",
+              "2",
+              "2",
+              "3",
+              "3",
+              "4"
+             ],
+             [
+              "3.1–6.0",
+              "1",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "4"
+             ],
+             [
+              "≤ 3.0",
+              "1",
+              "1",
+              "1",
+              "1",
+              "2",
+              "2",
+              "4"
+             ]
+            ],
+            "shade": [
+             [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+             ],
+             [
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4
+             ],
+             [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4
+             ],
+             [
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4
+             ],
+             [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              4
+             ],
+             [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              4
+             ]
+            ]
+           }
+          },
           {"c": "pT1", "d": "Tumour size category 1", "l": 0},
           {"c": "pT1a", "d": "without ciliary body involvement and extraocular extension", "l": 1},
           {"c": "pT1b", "d": "with ciliary body involvement", "l": 1},
@@ -3416,6 +3558,16 @@
           {"c": "pM1", "d": "Distant metastasis", "l": 0},
           {"c": "pM1a", "d": "Single or multiple metastasis to sites other than CNS", "l": 0},
           {"c": "pM1b", "d": "Metastasis to CNS parenchyma or cerebrospinal fluid", "l": 0}
+         ]
+        },
+        {
+         "h": "Heritable Trait Classification (H)",
+         "items": [
+          {"p": "The H classification identifies patients with germline cancer predisposition and consequently risk of subsequent new primaries and second malignancies such as cutaneous melanoma and osteosarcoma"},
+          {"c": "HX", "d": "Unknown or insufficient evidence of a constitutional RB1 Gene mutation", "l": 0},
+          {"c": "H0", "d": "Normal RBI alleles tested with high sensitivity assay", "l": 0},
+          {"c": "H1", "d": "Constitutional RB1 gene mutation, or,\nBilateral retinoblastoma\nTrilateral retinoblastoma (retinoblastoma and an intracranial primitive neuroectodermal tumour)\nFamily history of retinoblastoma", "l": 0},
+          {"notes": ["The stage is not altered."]}
          ]
         }
        ]

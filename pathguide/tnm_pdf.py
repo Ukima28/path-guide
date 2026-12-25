@@ -66,12 +66,13 @@ def join_words(words: list[Word]) -> str:
     return out
 
 
-def page_lines(page, book_page: int) -> list[Line]:
+def page_lines(page, book_page: int, right: float = SIDE_TAB_X) -> list[Line]:
+    """Lines of one page; text from `right` on is dropped (the errata PDF has no side tab)."""
     chars = [
         c
         for c in page.chars
         if c["top"] >= HEAD_BOTTOM
-        and c["x0"] < SIDE_TAB_X
+        and c["x0"] < right
         and not any(f in c["fontname"] for f in FIGURE_FONTS)
     ]
     # Rows of normal-size characters by their baseline; small raised marks join the row they

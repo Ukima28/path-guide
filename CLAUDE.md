@@ -2,7 +2,7 @@
 Personal reference site for a pathologist: ICD-O-4 morphology and topography classifiers, WHO groups viewer, TNM 9 pathological categories viewer, Tools (pathologist's calculators from MORPHEOS, in Ukrainian). Details: @SPEC.md, plan: @PLAN.md
 
 ## Commands
-- Build data: `uv run pathguide build` (reads `sources/ICD-O-4.xlsx`, `sources/WHO group.docx`, `sources/tnm 9th.pdf`; writes `site/data/*.json`)
+- Build data: `uv run pathguide build` (reads `sources/ICD-O-4.xlsx`, `sources/WHO group.docx`, `sources/tnm 9th.pdf`, `sources/uicc-tnm-9-ed-errata-21-august-2026.pdf`; writes `site/data/*.json`)
 - Site: `uv run python -m http.server 8000 -d site` → http://localhost:8000
 - Publish: commit on `main`, then `git push` (the Pages workflow deploys `site/` to https://ukima28.github.io/path-guide/). Run the tests first
 - Tests: `uv run pytest` (first time: `uv run playwright install chromium`)

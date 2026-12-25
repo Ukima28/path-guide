@@ -209,8 +209,9 @@ def test_first_build_has_nothing_to_compare_with():
 
 # ---- the whole build, on copies of the sources ----
 
+cli_files = (cli.ICDO_FILE, cli.WHO_FILE, cli.TNM_FILE, cli.ERRATA_FILE)
 needs_sources = pytest.mark.skipif(
-    not all((SOURCES / f).exists() for f in (cli.ICDO_FILE, cli.WHO_FILE, cli.TNM_FILE)),
+    not all((SOURCES / f).exists() for f in cli_files),
     reason="sources/ not present",
 )
 

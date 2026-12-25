@@ -10,10 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from pathguide import tnm
+from pathguide import cli, tnm
 
 ROOT = Path(__file__).resolve().parent.parent
-PDF = ROOT / "sources" / "tnm 9th.pdf"
+PDF = ROOT / "sources" / cli.TNM_FILE
+ERRATA = ROOT / "sources" / cli.ERRATA_FILE
 JSON_FILE = ROOT / "site" / "data" / "tnm.json"
 OFFSET = 22  # PDF page = book page + 22
 
@@ -88,6 +89,9 @@ def texts(block):
             yield it["p"]
         elif "table" in it:
             yield from (c for row in it["table"]["rows"] for c in row)
+        elif "grid" in it:
+            g = it["grid"]
+            yield from (g["caption"], g["x"], g["y"], *g["cols"], *(r[0] for r in g["rows"]))
         else:
             yield it["sub"]
 
@@ -141,10 +145,10 @@ def test_no_pm0_or_pmx_anywhere(data):
 
 
 @needs_source
-def test_every_text_is_in_the_book(sites, book):
+def test_every_text_is_in_the_book(printed_sites, book):
     """Every definition, note and text of every site is found in that site's pages."""
     missing = []
-    for name, site in sites.items():
+    for name, site in printed_sites.items():
         blocks = list(site["blocks"])
         for p in site["parts"]:
             blocks += p["blocks"]
@@ -156,14 +160,18 @@ def test_every_text_is_in_the_book(sites, book):
                 src = book["page 8"] + book[name]
             if name.startswith("Unknown"):  # its pN lists are the ones it points to
                 src += book["Pharynx"]
-            for t in texts(b):
+            lines = list(texts(b))
+            if b.get("h", "").startswith("pM"):  # pM1: a line of page 8, a line of the site
+                lines = [x for t in lines for x in t.split("\n")]
+            for t in lines:
                 missing += [f"{name}: {x}" for x in pieces(t) if x not in src]
     assert missing == []
 
 
 @pytest.fixture(scope="module")
 def build():
-    """One build of the book: (data, review list, [(site parser, built site), ...])."""
+    """One build of the book as printed, without the errata (their own tests: test_tnm_errata):
+    (data, review list, [(site parser, built site), ...])."""
     parsed, build_site = [], tnm.build_site
 
     def keep(sp, built, review):
@@ -176,9 +184,15 @@ def build():
     return built, review, parsed
 
 
+@pytest.fixture(scope="module")
+def printed_sites(build):
+    """The sites as the book prints them: what the comparisons with the book need."""
+    return {s["name"]: s for system in build[0]["systems"] for s in system["sites"]}
+
+
 @needs_source
-def test_build_places_every_line_and_matches_the_json(data, build):
-    built, review, _ = build
+def test_build_places_every_line_and_matches_the_json(data):
+    built, review = tnm.read_tnm(PDF, ERRATA)
     assert built == data
     assert any("renamed from cT" in r for r in review)
 
@@ -239,7 +253,8 @@ def test_notes_printed_after_the_m_list_are_shown_under_pm(sites, name, starts):
 def test_lung_notes_a_to_d_are_shown_under_pt(sites):
     notes = notes_of(part(sites["Lung"])["pT – Primary Tumour*"])
     assert [n[:13] for n in notes] == [
-        "<sup>a</sup> ", "<sup>b</sup> ", "<sup>c</sup> ", "Invasive muci", "<sup>d</sup> ",
+        "General", "For non-mucin", "Specific",  # added by the errata
+        "<sup>a</sup> ", "<sup>b</sup> ", "<sup>c</sup> ", "<sup>d</sup> ",
     ]  # fmt: skip
 
 
@@ -365,10 +380,10 @@ def test_oral_cavity_categories(sites):
 
 
 @needs_source
-def test_oral_cavity_row_by_row(sites, book):
+def test_oral_cavity_row_by_row(printed_sites, book):
     """Each category's definition is in the book, in the same order (labels: anywhere)."""
     src = book["Oral Cavity and Mucosal Lip"]
-    for b in part(sites["Oral Cavity and Mucosal Lip"]).values():
+    for b in part(printed_sites["Oral Cavity and Mucosal Lip"]).values():
         if b["h"].startswith("pM"):
             continue
         pos = 0
@@ -425,9 +440,9 @@ def test_oropharynx_hpv_independent_and_hypopharynx_share_pn(sites):
 
 
 @needs_source
-def test_pharynx_row_by_row(sites, book):
+def test_pharynx_row_by_row(printed_sites, book):
     src = book["Pharynx"]
-    for p in sites["Pharynx"]["parts"]:
+    for p in printed_sites["Pharynx"]["parts"]:
         for b in p["blocks"]:
             if b["h"].startswith("pM"):
                 continue
@@ -470,10 +485,10 @@ def test_unknown_primary_references(sites):
 
 @needs_source
 @pytest.mark.parametrize("name", ["Stomach", "Breast Tumours"])
-def test_row_by_row(sites, book, name):
+def test_row_by_row(printed_sites, book, name):
     """Each category's definition is in the book, in the same order (labels: anywhere)."""
     src = book[name]
-    for p in sites[name]["parts"]:
+    for p in printed_sites[name]["parts"]:
         for b in p["blocks"]:
             if b["items"][0].get("d") == "Distant metastasis microscopically confirmed":
                 continue  # page 8
@@ -544,8 +559,8 @@ def test_own_pm_lists_and_sublists(sites):
 
 
 @needs_source
-def test_brain_row_by_row(sites, book):
-    site = sites["Brain and Spinal Cord"]
+def test_brain_row_by_row(printed_sites, book):
+    site = printed_sites["Brain and Spinal Cord"]
     pt, pn, pm = part(site).values()
     assert pt["items"] == [{"p": "Not applicable for brain and spinal cord tumours."}]
     assert pn["items"] == pt["items"]
@@ -585,3 +600,159 @@ def test_uterine_sarcomas_parts_share_n(sites):
     a, b = (part(site, p["name"]) for p in site["parts"])
     assert a["pN – Regional Lymph Nodes"] == b["pN – Regional Lymph Nodes"]
     assert labels(a["pT – Primary Tumour"]) != labels(b["pT – Primary Tumour"])
+
+
+# --- texts found missing in the check against the book (step 22) -----------------------------
+
+
+@needs_source
+def test_no_text_of_a_shown_list_is_lost(build):
+    """Every text the parser met in a clinical list and does not show, by site and page. A new
+    line here is a text the site has lost: look at it in the book first."""
+    site, hidden = "", []
+    for line in build[1]:
+        if line.startswith("== "):
+            site = line[3:]
+        elif m := re.match(r" +text not shown \((c[TNM]) list, p\. (\d+)\): (.{0,24})", line):
+            hidden.append((site[:15], m[1], int(m[2]), m[3]))
+    assert hidden == [
+        ("Oral Cavity and", "cT", 19, "Schematic figure depicti"),
+        ("Unknown Primary", "cN", 45, "The definitions of the N"),
+        ("Unknown Primary", "cN", 45, "See HPV-Associated Oroph"),
+        ("Unknown Primary", "cN", 45, "The definitions of the N"),
+        ("Unknown Primary", "cN", 46, "See Nasopharynx cN class"),
+        ("Pleural Mesothe", "cT", 115, "See Figure 2."),
+        ("Bone", "cT", 123, "See Figure 2."),
+        ("Melanoma of Ski", "cT", 144, "The extent of the tumour"),
+        ("Testis", "cT", 190, "Except for pTis and pT4,"),
+        ("Brain and Spina", "cT", 225, "Not applicable for brain"),
+        ("Brain and Spina", "cN", 225, "Not applicable for brain"),
+    ]
+
+
+def row(site, block, label, name=""):
+    return next(it for it in part(site, name)[block]["items"] if it.get("c") == label)
+
+
+def test_wrapped_lines_printed_too_far_left_stay_in_their_definition(sites):
+    assert row(sites["Colon and Rectum"], "pM – Distant Metastasis*", "pM1c")["d"] == (
+        "Metastasis to the peritoneum with or without other organ involvement"
+    )
+    assert row(sites["Gallbladder"], "pT – Primary Tumour", "pT2b")["d"] == (
+        "Tumour invades perimuscular connective tissue on the hepatic side with no extension"
+        " into the liver"
+    )
+
+
+@pytest.mark.parametrize(
+    "name, part_name, text",
+    [
+        ("Vulva", "", "(including pelvic lymph node metastasis)"),
+        ("Cervix Uteri", "", "(includes inguinal lymph nodes and intraperitoneal disease). It"),
+        ("Uterus – Endometrium", "", "(excluding metastasis to vagina, pelvic serosa or adnexa,"),
+        ("Uterine Sarcomas", "Adenosarcoma", "(excluding adnexa, pelvic and abdominal tissues)"),
+    ],
+)
+def test_pm1_says_what_the_site_counts_as_distant_metastasis(sites, name, part_name, text):
+    block = part(sites[name], part_name)["pM – Distant Metastasis*"]
+    pm1 = block["items"][0]
+    first, second = pm1["d"].split("\n")
+    assert first == "Distant metastasis microscopically confirmed"
+    assert second.startswith("Distant metastasis " + text)
+    if name == "Vulva":
+        assert (block["cols"][1], pm1["x"]) == ("FIGO stage", "IVB")
+    else:
+        assert "cols" not in block and "x" not in pm1
+
+
+def test_bladder_suffixes_stand_above_the_t_list(sites):
+    first = part(sites["Urinary Bladder"])["pT – Primary Tumour"]["items"][0]
+    assert first["p"].startswith("The suffix (m) should be added") and "suffix (is)" in first["p"]
+
+
+def test_larynx_brackets_join_their_rows(sites):
+    rows = [(it["c"], it.get("n"), it.get("x")) for it in sites["Larynx"]["blocks"][0]["items"]]
+    assert rows[1:6] == [
+        ("a)", 3, "Epilarynx (including marginal zone)"),
+        ("b)", None, None),
+        ("c)", None, None),
+        ("d)", 2, "Supraglottis excluding epilarynx"),
+        ("e)", None, None),
+    ]
+
+
+def test_retinoblastoma_h_classification(sites):
+    blocks = sites["Retinoblastoma"]["parts"][0]["blocks"]
+    assert [b["h"][:2] for b in blocks][-2:] == ["pM", "He"]
+    items = blocks[-1]["items"]
+    assert [it.get("c") for it in items] == [None, "HX", "H0", "H1", None]
+    assert items[3]["d"].split("\n") == [
+        "Constitutional RB1 gene mutation, or,",
+        "Bilateral retinoblastoma",
+        (
+            "Trilateral retinoblastoma (retinoblastoma and an intracranial primitive"
+            " neuroectodermal tumour)"
+        ),
+        "Family history of retinoblastoma",
+    ]
+    assert items[4] == {"notes": ["The stage is not altered."]}
+
+
+def test_uvea_figure_follows_the_sentence_that_names_it(sites):
+    items = part(sites["Melanoma of Uvea"])["pT – Primary Tumour"]["items"]
+    i = next(k for k, it in enumerate(items) if it.get("sub") == "Ciliary Body and Choroid")
+    assert items[i + 1]["p"].endswith("(Figure 1).")
+    assert items[i + 3]["c"] == "pT1"
+    grid = items[i + 2]["grid"]
+    # typed from the printed figure (p. 214), "." = shaded without a number
+    assert ["".join(c or "." for c in r[1:]) for r in grid["rows"]] == [
+        "....444",
+        "...3344",
+        ".333334",
+        "2222334",
+        "1112234",
+        "1111224",
+    ]
+    assert ["".join(map(str, r)) for r in grid["shade"]] == [
+        "4444444",
+        "3333344",
+        "3333334",
+        "2222334",
+        "1112234",
+        "1111224",
+    ]
+    assert [r[0] for r in grid["rows"]] == [
+        ">15",
+        "12.1–15.0",
+        "9.1–12.0",
+        "6.1–9.0",
+        "3.1–6.0",
+        "≤ 3.0",
+    ]
+
+
+@needs_source
+def test_a_figure_with_an_unclear_shade_stops_the_build():
+    import pdfplumber
+
+    from pathguide.icdo import SourceError
+    from pathguide.tnm_figure import read_figure
+
+    class Recoloured:
+        """The page with the shade of one category changed."""
+
+        def __init__(self, page, colour):
+            self.page = page
+            fills = [c for c in page.curves if c["fill"]]
+            self.curves = [{**fills[0], "non_stroking_color": colour}, *fills[1:]]
+
+        def __getattr__(self, name):
+            return getattr(self.page, name)
+
+    with pdfplumber.open(PDF) as pdf:
+        page = pdf.pages[214 + OFFSET - 1]
+        other = next(c for c in page.curves if c["fill"])["non_stroking_color"]
+        assert read_figure(Recoloured(page, other), 214, "Figure 1")["cols"][0] == "≤ 3.0"
+        same = [c for c in page.curves if c["fill"]][1]["non_stroking_color"]
+        with pytest.raises(SourceError, match="one shade, two numbers"):
+            read_figure(Recoloured(page, same), 214, "Figure 1")

@@ -16,7 +16,7 @@ class Line(NamedTuple):
     attrs: tuple = ()  # (name, value as text) of everything else, e.g. nesting depth
 
 
-ATTR_NAMES = {"l": "level", "x": "column"}
+ATTR_NAMES = {"l": "level", "x": "column", "n": "joined rows"}
 
 
 def _attrs(node: dict, *known: str) -> tuple:

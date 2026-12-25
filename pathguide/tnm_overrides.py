@@ -92,5 +92,24 @@ M_NOTES_OF_T = {"Lung": ("a", "b", "c", "d")}
 # category (N: from "N – Regional Lymph Nodes" on, all parts share the lists).
 SHARED_FROM = {"Uterine Sarcomas": "N"}
 
+# User decision, step 22: texts of a clinical list shown at their place in the p list
+# (site -> starts of the texts); any other text of a clinical list is named in the review list.
+CLINICAL_TEXTS = {
+    "Urinary Bladder": ("The suffix (m) should be added",),
+    "Melanoma of Uvea": ("Primary ciliary body and choroidal melanomas are classified",),
+}
+
+# Step 22: sites whose cM1 says what counts as distant metastasis: shown under pM1.
+M1_TEXTS = ("Vulva", "Cervix Uteri", "Uterus – Endometrium", "Uterine Sarcomas")
+
+# Step 22: a figure shown as a table after the text that names it: site -> (book page, name).
+FIGURES = {"Melanoma of Uvea": (214, "Figure 1")}
+
+# Step 22: book pages where brackets join rows of the anatomical sites list (Larynx).
+BRACKET_PAGES = {"Larynx": 34}
+
+# Step 22: a block under a heading in the body font, before the T list; shown after pM.
+H_HEADINGS = {"Retinoblastoma": "Heritable Trait Classification (H)"}
+
 # Extra blocks shown after pM, as printed (user decision, step 10): site -> heading.
 EXTRA_BLOCKS = {"Testis": "S – Serum Tumour Markers"}
