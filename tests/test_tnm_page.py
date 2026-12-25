@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, TABLET
+from tests.conftest import DESKTOP, PHONE, TABLET, open_groups
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "site/data/tnm.json").read_text("utf-8")
@@ -21,6 +21,7 @@ def open_tnm(page: Page, width: int = DESKTOP, hash_: str = "#tnm"):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(f"/{hash_}")
     expect(page.locator(".tnm-site .blk").first).to_be_visible()
+    open_groups(page)
 
 
 def sites(page: Page):
@@ -35,6 +36,11 @@ def block(page: Page, heading: str, part: str | None = None):
     )
 
 
+def below_band(page: Page) -> float:
+    """Bottom of the title band that stays visible: where a block starts after a jump."""
+    return page.locator(".hero").evaluate("e => e.getBoundingClientRect().bottom")
+
+
 def labels(blk):
     return blk.locator(".cat .lab").all_text_contents()
 
@@ -44,7 +50,7 @@ def test_oral_cavity_page(page: Page, width: int):
     open_tnm(page, width)
     expect(page.locator(".slot[aria-current]")).to_have_text("Head and Neck Tumours")
     expect(sites(page)).to_have_text([s["name"] for s in HN["sites"]])
-    expect(page.locator("h1")).to_have_text("Oral Cavity and Mucosal Lip")
+    expect(page.locator(".ptitle")).to_have_text("Oral Cavity and Mucosal Lip")
     expect(page.locator(".blk-h")).to_have_text(
         [
             "Anatomical Sites and Subsites",
@@ -75,7 +81,7 @@ def test_oral_cavity_page(page: Page, width: int):
 def test_pharynx_parts(page: Page, width: int):
     open_tnm(page, width)
     sites(page).filter(has_text=re.compile("^Pharynx$")).click()
-    expect(page.locator("h1")).to_have_text("Pharynx")
+    expect(page.locator(".ptitle")).to_have_text("Pharynx")
     expect(page.locator(".tpart-h")).to_have_text([p["name"] for p in HN["sites"][1]["parts"]])
     naso = block(page, "pM – Distant Metastasis*", "Nasopharynx (C11)")
     assert labels(naso) == ["pM1", "pM1a", "pM1b"]
@@ -85,7 +91,7 @@ def test_pharynx_parts(page: Page, width: int):
 
 def test_link_opens_site_and_footnote_marks_are_superscript(page: Page):
     open_tnm(page, hash_="#tnm/head-and-neck-tumours/larynx")
-    expect(page.locator("h1")).to_have_text("Larynx")
+    expect(page.locator(".ptitle")).to_have_text("Larynx")
     expect(page.locator(".tsites:visible .tsite[aria-current]")).to_have_text("Larynx")
     expect(page.locator(".tsub")).to_have_text(["Supraglottis", "Glottis", "Subglottis"])
     open_tnm(page, hash_="#tnm")
@@ -103,7 +109,7 @@ def test_labels_never_overlap_definitions_on_any_site(page: Page):
     bad = []
     for system, site in hrefs:
         page.goto(f"/#tnm/{slug(system)}/{slug(site)}")
-        expect(page.locator("h1")).to_have_text(site)
+        expect(page.locator(".ptitle")).to_have_text(site)
         bad += page.evaluate(
             """() => [...document.querySelectorAll('.cat .lab')].filter(l =>
                  l.getBoundingClientRect().right > l.nextElementSibling.getBoundingClientRect().left + 0.5
@@ -148,13 +154,13 @@ def test_systems_open_and_close_like_an_accordion(page: Page, width: int):
     expect(skin).to_have_attribute("aria-expanded", "true")
     expect(head).to_have_attribute("aria-expanded", "false")  # the other one closes
     expect(sites(page)).to_have_text([s["name"] for s in DATA["systems"][4]["sites"]])
-    expect(page.locator("h1")).to_have_text("Oral Cavity and Mucosal Lip")  # unchanged
+    expect(page.locator(".ptitle")).to_have_text("Oral Cavity and Mucosal Lip")  # unchanged
     skin.click()
     expect(skin).to_have_attribute("aria-expanded", "false")
     expect(page.locator(".tsites:visible")).to_have_count(0)
     skin.click()
     sites(page).filter(has_text=re.compile("^Melanoma of Skin$")).click()
-    expect(page.locator("h1")).to_have_text("Melanoma of Skin")
+    expect(page.locator(".ptitle")).to_have_text("Melanoma of Skin")
     expect(skin).to_have_attribute("aria-expanded", "true")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
 
@@ -163,6 +169,7 @@ def test_sidebar_scrolls_on_its_own(page: Page):
     page.set_viewport_size({"width": DESKTOP, "height": 500})
     page.goto("/#tnm/digestive-system-tumours/oesophagus")
     nav = page.locator(".tnm .slots")
+    open_groups(page)
     expect(nav.locator("button.slot").first).to_be_visible()
     box = nav.evaluate("e => [e.scrollHeight, e.clientHeight, getComputedStyle(e).overflowY]")
     assert box[0] > box[1] and box[1] <= 500 and box[2] == "auto"
@@ -178,6 +185,7 @@ def test_opening_a_system_keeps_the_sidebar_in_place(page: Page):
     page.set_viewport_size({"width": DESKTOP, "height": 700})
     page.goto("/#tnm/head-and-neck-tumours/larynx")
     nav = page.locator(".tnm .slots")
+    open_groups(page)
     expect(nav.locator("button.slot").first).to_be_visible()
     nav.evaluate("e => { e.scrollTop = e.scrollHeight }")
     skin = nav.locator("button.slot", has_text="Skin Tumours")
@@ -192,6 +200,7 @@ def test_open_system_has_the_book_colour_and_the_sidebar_stays_put(page: Page):
     page.set_viewport_size({"width": DESKTOP, "height": 650})
     page.goto("/#tnm/digestive-system-tumours/stomach")
     nav = page.locator(".tnm .slots")
+    open_groups(page)
     expect(nav.locator("button.slot").first).to_be_visible()
     bg = "e => getComputedStyle(e).backgroundColor"
     digestive = nav.locator("button.slot", has_text="Digestive System Tumours")
@@ -234,15 +243,58 @@ def test_title_buttons_jump_to_the_categories_or_parts(page: Page, width: int):
     expect(buttons).to_have_text(["pT", "pN", "pM"])
     buttons.nth(1).click()
     expect(block(page, "pN – Regional Lymph Nodes").locator(".blk-h")).to_be_focused()
-    assert abs(block(page, "pN – Regional Lymph Nodes").bounding_box()["y"]) < 20
+    assert abs(block(page, "pN – Regional Lymph Nodes").bounding_box()["y"] - below_band(page)) < 20
     expect(page).to_have_url(re.compile("#tnm/digestive-system-tumours/stomach$"))
     # a site with parts: a button per part
     page.goto("/#tnm/head-and-neck-tumours/pharynx")
-    names = [p["name"] for p in HN["sites"][1]["parts"]]
+    # (the code in brackets is left out of the button; the part's heading has it)
+    names = [re.sub(r" \([^()]*\)$", "", p["name"]) for p in HN["sites"][1]["parts"]]
     expect(buttons).to_have_text(names)
     buttons.nth(2).click()
     expect(page.locator(".tpart-h").nth(2)).to_be_focused()
-    assert abs(page.locator(".tpart").nth(2).bounding_box()["y"]) < 20
+    assert abs(page.locator(".tpart").nth(2).bounding_box()["y"] - below_band(page)) < 20
+
+
+@pytest.mark.parametrize("width", [PHONE, DESKTOP])
+def test_anatomical_sites_are_closed_until_opened(page: Page, width: int):
+    open_tnm(page, width)
+    sub = page.locator(".blk.ss")
+    button = sub.get_by_role("button", name="Anatomical Sites and Subsites")
+    expect(button).to_have_attribute("aria-expanded", "false")
+    expect(sub.locator(".blk-b")).to_be_hidden()
+    button.click()
+    expect(button).to_have_attribute("aria-expanded", "true")
+    expect(sub.locator(".blk-b")).to_be_visible()
+    button.click()
+    expect(sub.locator(".blk-b")).to_be_hidden()
+
+
+@pytest.mark.parametrize("size", [(1478, 703), (1024, 768), (TABLET, 1180)])
+def test_title_row_is_the_same_on_every_site(page: Page, size: tuple[int, int]):
+    """All 58 sites: one height of the title row, buttons on one line, anatomical blocks closed."""
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.goto("/#tnm")
+    expect(page.locator(".blk").first).to_be_visible()
+    hrefs = page.evaluate(
+        "fetch('data/tnm.json').then(r => r.json()).then(d => d.systems.flatMap(s =>"
+        " s.sites.map(t => [s.name, t.name])))"
+    )
+    assert len(hrefs) == 58
+    slug = lambda s: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", s.lower()))
+    bad = []
+    for system, site in hrefs:
+        page.goto(f"/#tnm/{slug(system)}/{slug(site)}")
+        expect(page.locator(".ptitle")).to_have_text(site)
+        height, rows, opened = page.evaluate(
+            """() => [document.querySelector('.hero').offsetHeight,
+                 ...[...document.querySelectorAll('.jump')].map(j =>
+                   new Set([...j.children].map(b => b.getBoundingClientRect().y)).size)
+                   .reduce((a, b) => [Math.max(a[0], b)], [0]),
+                 document.querySelectorAll('.ss .blk-b:not([hidden])').length]"""
+        )
+        if (height, rows, opened) != (96, 1, 0):
+            bad.append((site, height, rows, opened))
+    assert bad == []
 
 
 @pytest.mark.parametrize("height", [700, 900])
@@ -251,6 +303,7 @@ def test_last_system_is_reachable_at_the_top_of_the_page(page: Page, height: int
     page.set_viewport_size({"width": DESKTOP, "height": height})
     page.goto("/#tnm/digestive-system-tumours/stomach")
     nav = page.locator(".tnm .slots")
+    open_groups(page)
     expect(nav.locator("button.slot").first).to_be_visible()
     nav.evaluate("e => { e.scrollTop = e.scrollHeight }")
     last = nav.locator("button.slot", has_text="Brain and Spinal Cord").bounding_box()
@@ -275,7 +328,44 @@ def test_no_sideways_scroll_on_any_site(page: Page, width: int):
     for system in DATA["systems"]:
         for site in system["sites"]:
             page.goto(f"/#tnm/{slug(system['name'])}/{slug(site['name'])}")
-            expect(page.locator("h1")).to_have_text(site["name"])
+            expect(page.locator(".ptitle")).to_have_text(site["name"])
             if page.evaluate("document.documentElement.scrollWidth") > width:
                 wide.append(site["name"])
     assert wide == []
+
+
+@pytest.mark.parametrize("width", [360, TABLET, DESKTOP])
+def test_larynx_bracket_spans_its_rows(page: Page, width: int):
+    open_tnm(page, width, "#tnm/head-and-neck-tumours/larynx")
+    page.locator(".ss-b").click()
+    groups = page.locator(".joined")
+    expect(groups).to_have_count(2)
+    expect(groups.nth(0).locator(".cat")).to_have_count(3)
+    expect(groups.nth(1).locator(".cat")).to_have_count(2)
+    expect(page.locator(".blk.ss .cat")).to_have_count(11)  # no row is drawn twice
+    rows, text = groups.nth(0).locator("> div").bounding_box(), groups.nth(0).locator("p")
+    box = text.bounding_box()
+    assert box["height"] > rows["height"] - 24 and box["x"] >= rows["x"] + rows["width"]
+
+
+@pytest.mark.parametrize("width", [360, TABLET, DESKTOP])
+def test_uvea_figure_table(page: Page, width: int):
+    open_tnm(page, width, "#tnm/ophthalmic-tumours/melanoma-of-uvea")
+    cells = page.locator(".grid td[class]")
+    expect(cells).to_have_count(42)
+    got = cells.evaluate_all(
+        "es => es.map(e => [e.textContent, getComputedStyle(e).backgroundColor])"
+    )
+    shades = {n: {c for t, c in got if t == n} for n in "1234"}
+    assert all(len(s) == 1 for s in shades.values()) and len(set.union(*shades.values())) == 4
+    empty = [c for t, c in got if not t]  # by rows: 4 of category 4, then 3 + 1 of category 3
+    assert empty == [*shades["4"]] * 4 + [*shades["3"]] * 4
+    assert page.locator(".grid").evaluate("e => e.scrollWidth <= e.parentElement.clientWidth")
+
+
+def test_heritable_trait_block_has_a_short_button(page: Page):
+    open_tnm(page, DESKTOP, "#tnm/ophthalmic-tumours/retinoblastoma")
+    button = page.locator("[data-jump]").last
+    expect(button).to_have_text("H")
+    button.click()
+    expect(page.locator(".blk-h").last).to_be_focused()

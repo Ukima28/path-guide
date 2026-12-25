@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Browser, Page, expect
 
 from tests.conftest import DESKTOP, PHONE, TABLET, WIDTHS
 
@@ -321,6 +321,38 @@ def test_result_is_a_dark_panel_beside_or_below_the_fields(page: Page, width: in
     # Scores of the three parts as bars: 3 + 2 + 2 of 9.
     expect(page.locator(".panel .dots i")).to_have_count(9)
     expect(page.locator(".panel .dots i.on")).to_have_count(7)
+
+
+@pytest.mark.parametrize("height", [703, 647])
+@pytest.mark.parametrize("tool", CARDS)
+def test_a_tool_is_one_window_on_a_desktop(browser: Browser, base_url: str, tool: str, height: int):
+    """Empty and filled in, everything is visible in the user's window (1478 x 703 at 125 %; 647
+    with a bar of the browser under the address line)."""
+    page = browser.new_page(
+        viewport={"width": 1478, "height": height}, device_scale_factor=1.25, base_url=base_url
+    )
+    page.goto(f"/#tools/{tool}")
+    expect(page.locator(".tbody .block").first).to_be_visible()
+    page.evaluate("document.fonts.ready")
+    hidden = """() => { const t = document.querySelector('.tbody');
+        return [document.documentElement.scrollHeight - innerHeight,
+                t.scrollHeight - t.clientHeight, t.scrollWidth - t.clientWidth,
+                ...[...t.querySelectorAll('.tablebox')].map(e => e.scrollWidth - e.clientWidth)]; }"""
+    assert max(page.evaluate(hidden)) <= 0
+    run_steps(page, SCENARIOS[tool] if tool in SCENARIOS else OWN_EXAMPLES[tool][0])
+    assert max(page.evaluate(hidden)) <= 0
+    page.close()
+
+
+def test_a_low_window_scrolls_only_the_area_under_the_title(page: Page):
+    page.set_viewport_size({"width": 1100, "height": 480})
+    page.goto("/#tools/gleason")
+    expect(page.locator(".tbody .block").first).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollHeight - innerHeight") <= 0
+    last = page.get_by_role("button", name="Прибрати стовпчик").last
+    last.scroll_into_view_if_needed()
+    expect(last).to_be_in_viewport(ratio=1)
+    expect(page.locator(".hero h1")).to_be_in_viewport(ratio=1)
 
 
 @pytest.mark.parametrize("tool", CARDS)

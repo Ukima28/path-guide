@@ -155,10 +155,10 @@ function renderHome(view) {
 
 function renderTool(view, cat, tool) {
   view.innerHTML =
-    `<section class="tools tool" lang="uk">` +
-    `<div class="hero plain"><div class="in"><div class="ttl">` +
-    `<a class="back" href="#tools"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 L7.5 10 L12.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</a>` +
-    `<h1>${esc(tool.name)}</h1><p class="about">${esc(cat.name)} · ${esc(tool.desc)}</p></div>` +
+    `<section class="tools tool" data-tool="${tool.id}" lang="uk">` +
+    `<div class="hero plain"><div class="in">` +
+    `<a class="back" href="#tools" aria-label="Назад" title="Назад"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 L7.5 10 L12.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` +
+    `<div class="ttl"><h1>${esc(tool.name)}</h1><p class="about" title="${esc(tool.desc)}">${esc(cat.name)} · ${esc(tool.desc)}</p></div>` +
     `<div class="tbtns">${starBtn(tool, loadFav().includes(tool.id))}` +
     `<button class="help" type="button" aria-label="Методологія й сфера застосування" title="Методологія й сфера застосування">?</button></div></div></div>` +
     `<div class="in"><div class="tbody"></div>` +

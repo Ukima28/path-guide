@@ -1,6 +1,6 @@
-// Path Guide: classifier page shared by ICD-O-4 Morphology and Topography, and the search engine
-// that the home page uses too.
-// Browse: headings in a side list (a swipe strip on phones); a click shows the codes of that
+// Path Guide: classifier page shared by ICD-O-4 Morphology and Topography, and its search engine.
+// Browse: headings in a side list, folded to a narrow button at the left edge until it is opened
+// (a swipe strip on phones); a click on a heading shows the codes of that
 // group, a second click shows all groups again. Lower headings (level 3) stand above their codes.
 // A card shows the code and its first term (the Preferred one; 85032/0 has none, so its first
 // term); the other terms open in an accordion, in file order. Text exactly as in site/data/*.json.
@@ -52,7 +52,7 @@ function norm(s) {
     .replace(/\u00A0/g, " ");
 }
 
-// ---- shared by the classifier pages and the home page ----
+// ---- shared by the pages with a search box ----
 
 const CHEVRON =
   '<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">' +
@@ -105,6 +105,27 @@ function wireSearch(view, onQuery) {
     input.focus();
   });
   return { input, set };
+}
+
+// List of groups or systems at the left edge: a narrow button until it is opened (CSS shows the
+// list by the button's state; on phones there is no button).
+let groupsOpen = false; // on every page alike: folded at first, then as the user left it
+function panelHtml(button, label, cls = "") {
+  return (
+    `<div class="gpanel"><button class="gtoggle" type="button" aria-controls="groups">` +
+    `<span>${button}</span>${CHEVRON}</button>` +
+    `<nav class="side ${cls}" id="groups" aria-label="${label}"></nav></div>`
+  );
+}
+function wirePanel(view, onOpen = () => {}) {
+  const toggle = view.querySelector(".gtoggle");
+  toggle.setAttribute("aria-expanded", String(groupsOpen));
+  toggle.addEventListener("click", () => {
+    groupsOpen = !groupsOpen;
+    toggle.setAttribute("aria-expanded", String(groupsOpen));
+    fitSide();
+    if (groupsOpen) onOpen();
+  });
 }
 
 // A new list starts at its top, under the search box.
@@ -326,7 +347,7 @@ function createClassifier(config, engine) {
     view.innerHTML =
       `<section class="classifier">` +
       heroHtml(ref.tab, `q-${ref.id}`, `Search ${ref.tab} by code or term`, config.placeholder) +
-      `<div class="in cols"><nav class="side" aria-label="Groups"></nav>` +
+      `<div class="in cols">${panelHtml("Groups", "Groups")}` +
       `<div class="col"><div class="chips" role="group" aria-label="Groups"></div>` +
       `<p class="meta vh" role="status">Loading…</p><div class="browse"></div></div></div></section>`;
     const section = view.firstElementChild;
@@ -360,6 +381,7 @@ function createClassifier(config, engine) {
         els.browse.innerHTML = errorHtml(err);
       },
     );
+    wirePanel(view);
     els.side.addEventListener("click", onGroupClick);
     els.chips.addEventListener("click", onGroupClick);
     els.browse.addEventListener("click", (e) => {
@@ -371,13 +393,11 @@ function createClassifier(config, engine) {
   };
 }
 
-const ENGINES = {};
 for (const [id, config] of Object.entries(CLASSIFIERS)) {
-  ENGINES[id] = createEngine(config);
-  VIEWS[id] = createClassifier(config, ENGINES[id]);
+  VIEWS[id] = createClassifier(config, createEngine(config));
 }
 
-// Ctrl+K (Cmd+K on Mac) focuses the search box of the home page or the open classifier.
+// Ctrl+K (Cmd+K on Mac) focuses the search box of the open page.
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     const input = document.querySelector(".hero input[type=search]");

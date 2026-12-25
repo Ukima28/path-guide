@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, TABLET
+from tests.conftest import DESKTOP, PHONE, TABLET, open_groups
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "site/data/topography.json").read_text("utf-8")
@@ -40,6 +40,7 @@ def open_topography(page: Page, width: int = DESKTOP):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/#topography")
     expect(page.locator(".card").first).to_be_visible()
+    open_groups(page)
     return page.locator(".classifier input[type=search]")
 
 

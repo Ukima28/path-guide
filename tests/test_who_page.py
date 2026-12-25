@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, TABLET
+from tests.conftest import DESKTOP, PHONE, TABLET, open_groups
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "site/data/who.json").read_text("utf-8")
@@ -27,12 +27,13 @@ def open_who(page: Page, width: int = DESKTOP, hash_: str = "#who"):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(f"/{hash_}")
     expect(page.locator(".slot")).to_have_count(13)
+    open_groups(page)
 
 
 def system(page: Page, name: str):
     page.locator(".slot", has_text=re.compile(f"^{re.escape(name)}$")).click()
     expect(page.locator(".slot[aria-current]")).to_have_text(name)
-    expect(page.locator("h1")).to_have_text(name)
+    expect(page.locator(".ptitle")).to_have_text(name)
 
 
 def section(page: Page, part: str):
@@ -191,7 +192,7 @@ def test_tablet_and_desktop_have_a_sticky_sidebar(page: Page, width: int):
     sec = page.locator(".wsec").first.bounding_box()
     assert slots["x"] + slots["width"] <= sec["x"], "sidebar left of the sections"
     assert slots["width"] <= (220 if width == TABLET else 280) + 1
-    assert page.locator(".slots").evaluate("e => getComputedStyle(e).position") == "sticky"
+    assert page.locator(".gpanel").evaluate("e => getComputedStyle(e).position") == "sticky"
     assert page.evaluate("document.documentElement.scrollWidth") <= width
 
 

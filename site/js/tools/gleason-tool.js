@@ -78,7 +78,7 @@ export default function gleasonTool(root) {
               ["Максимум у стовпчику", sum.maxPct != null ? `${fmtN(sum.maxPct, 0)} %` : "—"],
             ])
           : "") +
-        resultText(coresText, "Заповніть стовпчики з пухлиною — тут з'явиться зведення."), "wide");
+        resultText(coresText, "Заповніть стовпчики з пухлиною — тут з'явиться зведення."));
     },
   });
 }

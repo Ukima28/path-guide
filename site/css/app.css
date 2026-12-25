@@ -61,6 +61,7 @@
   --chip: #f6f3f7;
   --book: #ffffff;
   --tint: #ffffff;
+  --band: 96px; /* height of the title band that stays visible while scrolling */
   --sans: "Onest", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -70,6 +71,9 @@
 [data-book="tnm"] { --book: #d2ec57; --tint: #eff8c8; }
 [data-book="tools"] { --book: #8cceff; --tint: #ddf0ff; }
 
+/* The scrollbar has its place on every page: the header does not move between pages that scroll
+   and pages that do not. */
+html { overflow-y: scroll; }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 
@@ -100,7 +104,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px 32px;
-  padding-block: 20px;
+  padding-block: 10px;
 }
 .brand {
   display: flex;
@@ -128,33 +132,35 @@ body {
 }
 .tab[aria-current] { background: var(--text); color: #ffffff; }
 
-/* Page title and search box; stays visible while scrolling. */
-.hero { position: sticky; top: -12px; z-index: 5; background: var(--book); }
-.hero .in { display: flex; align-items: center; gap: 48px; padding-block: 22px; }
+/* Page title row: one height on every page, with a search box (sticky) or without it. */
+.hero { position: sticky; top: 0; z-index: 5; background: var(--book); }
+.hero .in { display: flex; align-items: center; gap: 12px 40px; min-height: 96px; padding-block: 10px; }
 .hero h1 {
   flex: none;
   margin: 0;
-  font-size: clamp(38px, 4.4vw, 60px);
-  line-height: 1.02;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.05;
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
 }
-/* Title without a search box (WHO, TNM, a calculator): not sticky. */
+@media (min-width: 1024px) and (max-height: 700px) {
+  :root { --band: 76px; }
+  .hero .in { min-height: 76px; padding-block: 6px; } /* a low window: on every page alike */
+}
+/* Title without a search box (a calculator): not sticky. */
 .hero.plain { position: static; }
-.hero.plain .in { flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; padding-block: 22px 36px; }
-.hero.plain h1 { flex: 0 1 auto; line-height: 1.05; overflow-wrap: break-word; text-wrap: balance; }
+.hero.plain .in { justify-content: space-between; }
+.hero.plain h1 { flex: 0 1 auto; overflow-wrap: break-word; text-wrap: balance; }
 .search {
   flex: 1;
   display: flex;
   align-items: center;
-  height: 68px;
-  padding: 0 12px 0 24px;
-  border-radius: 34px;
+  height: 56px;
+  padding: 0 8px 0 22px;
+  border-radius: 28px;
   background: #ffffff;
 }
-.home .search { height: 72px; border: 2.5px solid var(--text); border-radius: 36px; }
 .search:focus-within { outline: 3px solid var(--text); outline-offset: 2px; }
-.home .search:focus-within { outline-offset: 0; }
 .search label { flex: none; display: flex; align-items: center; height: 100%; padding-right: 14px; cursor: text; }
 .search input {
   flex: 1;
@@ -165,7 +171,7 @@ body {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 20px;
+  font-size: 18px;
   text-overflow: ellipsis;
 }
 .search input::placeholder { color: var(--muted); opacity: 1; }
@@ -185,52 +191,49 @@ body {
   cursor: pointer;
 }
 
-/* Home: five tiles, one per reference book. */
-.home > .in { padding-bottom: 48px; }
-.home .hero .in { padding-block: 28px; }
-.tiles { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 8px; }
+/* Home: five tiles that together fill the window under the header; the drawings take the rest of
+   a tile. --rows: 3 rows of 2 columns on narrow screens, 2 rows on wide ones. */
+body[data-book="home"] { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body[data-book="home"] main, .home { flex: 1; display: flex; flex-direction: column; }
+.tiles {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(3, minmax(120px, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  padding-block: 4px 16px;
+}
 .tile {
-  flex: 1 1 300px;
   display: flex;
   flex-direction: column;
-  border-radius: 28px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--book);
   color: var(--text);
   text-decoration: none;
 }
-.tile[data-book="morphology"] { flex: 7 1 440px; }
-.tile[data-book="topography"] { flex: 5 1 320px; }
-.tile h2 { margin: 0; padding: 26px 28px 18px; font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-.tile .art { height: 330px; margin-top: auto; padding: 0 20px 20px; }
+.tile[data-book="morphology"] { grid-column: span 2; }
+.tile h2 { margin: 0; padding: 14px 18px 8px; font-size: 21px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.tile .art { flex: 1 1 0; min-height: 0; padding: 0 12px 12px; }
 .tile .art svg { display: block; width: 100%; height: 100%; }
-.tile[data-book="morphology"] .art { padding: 0; }
-.tile[data-book="tnm"] .art { height: auto; padding: 0; }
-.tile[data-book="tnm"] .art svg { height: auto; }
-.tile[data-book="tools"] .art { height: 256px; }
+.tile[data-book="morphology"] .art, .tile[data-book="tnm"] .art { padding: 0; }
+.tile[data-book="tnm"] .art svg { overflow: visible; }
 .tile:focus-visible { outline-offset: 3px; }
-
-/* Home results: one block per classifier, the name on the colour of the book. */
-.home .results { padding-top: 8px; }
-.home .results + .results { padding-top: 48px; }
-.book-h {
-  display: inline-block;
-  margin: 0 0 8px;
-  padding: 8px 20px;
-  border-radius: 22px;
-  background: var(--book);
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+@media (min-width: 720px) {
+  .tiles { grid-template: minmax(150px, 1.15fr) minmax(130px, 1fr) / repeat(12, minmax(0, 1fr)); gap: 16px; padding-block: 6px 24px; }
+  .tile[data-book="morphology"] { grid-column: span 5; }
+  .tile[data-book="topography"] { grid-column: span 4; }
+  .tile[data-book="who"] { grid-column: span 3; }
+  .tile[data-book="tnm"], .tile[data-book="tools"] { grid-column: span 6; }
+  .tile h2 { padding: 18px 24px 10px; font-size: 28px; }
 }
 
 /* Side list (groups, systems) on the left, the content on the right. The list scrolls on its own
    and without a scrollbar; its height leaves the page's bottom margin free, so that the list is
    not pushed up at the end of the page (--free: see fitSide in app.js). */
-.cols { display: flex; align-items: flex-start; gap: 56px; padding-block: 32px 56px; }
+.cols { display: flex; align-items: flex-start; gap: 48px; padding-block: 28px 56px; }
 .side {
-  --side-top: 132px;
+  --side-top: 120px;
   position: sticky;
   top: var(--side-top);
   flex: 0 0 320px;
@@ -268,6 +271,35 @@ body {
 /* A group without a code range (Neoplasms, NOS) keeps its name in the names column. */
 .side .gname:first-child { padding-left: 82px; }
 .col { flex: 1; }
+/* Groups or systems: a narrow button at the left edge; opened, the list stands under it. */
+.gpanel { position: sticky; top: 120px; flex: none; }
+.gpanel:has(> .gtoggle[aria-expanded="true"]) { flex-basis: var(--side-w, 320px); }
+@media (min-width: 600px) {
+  .gtoggle[aria-expanded="false"] + .side { display: none; }
+}
+.gpanel .side { --side-top: 172px; position: static; }
+.gtoggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--tint);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gtoggle .chev { transform: rotate(90deg); }
+.gtoggle[aria-expanded="true"] { margin-bottom: 8px; }
+.gtoggle[aria-expanded="false"] { flex-direction: column-reverse; width: 44px; padding: 14px 0; }
+.gtoggle[aria-expanded="false"] span { writing-mode: vertical-rl; }
+.gtoggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
 .chips { display: none; }
 
 /* Headings above the codes. */
@@ -325,7 +357,25 @@ h3.gh { padding: 26px 0 10px; border-bottom: 1px solid var(--text); font-size: 1
 
 /* WHO groups: sections, then a tree. No indentation at any level (user decision): texts of all
    headings and all codes start at one left edge; headings are told apart by the bar and arrow. */
-.who .side, .tnm .side { --side-top: 24px; flex-basis: 280px; }
+.who { --side-w: 280px; }
+.tnm { --side-w: 300px; }
+.ptitle { margin: 0 0 18px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: break-word; }
+/* Search results of WHO and TNM: system, section or site, then its found lines; each is a link. */
+.found > h2.gh:first-child { padding-top: 0; }
+.fu { margin: 0; padding: 14px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 600; }
+.found a { display: block; color: var(--text); text-decoration: none; }
+.fu a { padding: 8px 0; }
+.found a > div, .found .ft { border-bottom: 1px solid var(--line); }
+.found .ft { display: block; padding: 12px 0; overflow-wrap: break-word; }
+.found .ent { padding-inline: 0; }
+.fh { margin: 10px 0 0; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.found sup, .page sup { line-height: 0; }
+.backf { flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--tint); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+/* The line opened from the results. */
+.hit { outline: 0; }
+.ent.hit, .cat.hit, .note.hit, .tsub.hit, .ttab-wrap.hit, .fig.hit { background: var(--tint); }
+.ent.hit { border-radius: 14px; }
+.wh.hit, .intro.hit { outline: 2.5px solid var(--text); outline-offset: -2.5px; }
 .slots .slot { font-size: 16px; line-height: 1.3; }
 .who .slot { padding: 11px 16px; }
 .who .slot[aria-current] { background: var(--tint); font-weight: 600; }
@@ -371,35 +421,43 @@ button.wh { cursor: pointer; }
 
 /* TNM 9: systems as an accordion with their sites; the page of a site has a section per category:
    large letters on the left, categories and notes on the right. */
-.tnm .side { flex-basis: 300px; }
 .tnm .slot { align-items: center; justify-content: space-between; font-weight: 500; }
 .tnm .slot[aria-expanded="true"] { background: var(--book); }
 .tsites { display: flex; flex-direction: column; margin: 0; padding: 4px 0 12px; list-style: none; }
 .tsites .tsite { align-items: center; padding: 8px 14px; border-radius: 14px; color: var(--text); font-size: 15px; line-height: 1.35; }
 .tsites .tsite[aria-current] { background: var(--text); color: #ffffff; }
 .phone-sites { display: none; }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Buttons to the categories (page title) or to the parts of a site (above the text): one line. */
+.jump { flex: none; display: flex; gap: 8px; }
+.jump:empty { display: none; }
 .jump button {
-  min-width: 64px;
-  min-height: 52px;
-  padding: 8px 14px;
+  flex: none;
+  min-width: 60px;
+  height: 44px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 26px;
+  border-radius: 22px;
   background: var(--text);
   color: #ffffff;
   font: inherit;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.25;
+  white-space: nowrap;
   cursor: pointer;
 }
-.jump .part { min-height: 44px; padding: 8px 18px; border-radius: 22px; font-size: 15px; font-weight: 500; text-align: left; }
+.jump.parts-nav { gap: 6px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: thin; }
+.jump.parts-nav button { background: var(--tint); color: var(--text); font-size: 15px; font-weight: 500; }
+.jump.parts-nav :focus-visible { outline-offset: -3px; }
 .tnm-site { overflow-wrap: break-word; }
-.tnm-site sup { line-height: 0; }
 .blk { display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 28px 0 44px; border-top: 2.5px solid var(--text); }
-.blk, .tpart { scroll-margin-top: 12px; }
+/* Anatomical Sites and Subsites: a line that opens. */
+.blk.ss { display: block; padding: 0; }
+.ss-b { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; padding: 12px 4px 12px 0; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.blk.ss .blk-b { padding-bottom: 32px; }
+.blk, .tpart, .tpart-h, .blk-h { scroll-margin-top: calc(var(--band) + 12px); }
+.finding .hero .jump { display: none; }
 .blk-h { flex: 1 1 190px; margin: 0; font-weight: 600; outline: 0; }
-.blk-h .bl { display: block; font-size: 84px; line-height: 0.9; letter-spacing: -0.06em; }
+.blk-h .bl { display: block; font-size: 72px; line-height: 0.9; letter-spacing: -0.06em; }
 .blk-h .bd { display: block; margin-top: 12px; font-size: 18px; line-height: 1.3; font-weight: 500; }
 .blk-h .bn { display: block; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .blk-b { flex: 999 1 440px; }
@@ -418,7 +476,6 @@ button.wh { cursor: pointer; }
 .cat .lab { font: 700 19px/1.3 var(--mono); white-space: nowrap; }
 .cat .def { white-space: pre-line; overflow-wrap: anywhere; }
 .cat.l1 { padding-left: calc(var(--lvl, 1) * 28px); }
-.cat.x { grid-template-columns: var(--labw) minmax(0, 1fr) minmax(0, 15em); }
 /* Tables with an extra column (FIGO stage, Modified Chang stage): label | stage | definition;
    the level is shown inside the label column, so that the other columns stay straight. */
 .cat.x3 { grid-template-columns: var(--labw) 5.5em minmax(0, 1fr); }
@@ -426,7 +483,11 @@ button.wh { cursor: pointer; }
 .cat.x3.l1 .lab { padding-left: calc(var(--lvl, 1) * 22.8px); }
 .cat.hd { align-items: end; padding-top: 0; font-size: 14px; line-height: 1.35; font-weight: 600; }
 .blk.ss .cat { grid-template-columns: 40px minmax(0, 1fr); }
-.blk.ss .cat.x { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 15em); }
+/* Larynx: rows joined by a bracket, its text at the right. */
+.joined { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15em); gap: 14px; border-bottom: 1px solid var(--line); }
+.joined .cat:last-child { border-bottom: 0; }
+.joined-t { display: flex; align-items: center; margin: 10px 0; padding-left: 26px; position: relative; }
+.joined-t::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; border: 2px solid var(--text); border-left: 0; }
 .intro { margin: 0 0 12px; padding: 16px 20px; border-radius: 16px; background: var(--tint); font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
 .cat + .intro, .notes + .intro { margin-top: 16px; }
 .tpart > .intro { margin-bottom: 20px; }
@@ -441,12 +502,24 @@ button.wh { cursor: pointer; }
 .ttab th, .ttab td { padding: 11px 24px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .ttab th { font-size: 14px; font-weight: 600; }
 .ttab td:first-child { font: 700 19px/1.3 var(--mono); white-space: nowrap; }
+/* Uvea, Figure 1: tumour size categories; the shade alone tells the category of empty cells. */
+.fig { max-width: 720px; margin: 8px 0 20px; }
+.fig-ax { margin: 8px 0; font-size: 14px; font-weight: 600; }
+.fig figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.grid { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.grid th { padding: 6px 2px; font: 500 13px/1.25 var(--mono); }
+.grid td { height: 40px; padding: 0; text-align: center; font: 700 18px/1 var(--mono); }
+.grid td[class] { border: 1px solid var(--text); }
+.grid .s2 { background: #EFF8C8; }
+.grid .s3 { background: #D2EC57; }
+.grid .s4 { background: #9DBB1E; }
 
 @media (hover: hover) {
   .tab:not([aria-current]):hover { background: rgb(26 18 32 / 0.08); }
   .side [data-group]:not([aria-pressed="true"]):hover, .search .clr:hover { background: var(--chip); }
   .who .slot:not([aria-current]):hover, .tnm .slot:not([aria-expanded="true"]):hover, .tsite:not([aria-current]):hover { background: var(--chip); }
-  .wsb:hover span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .wsb:hover span, .fu a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .found a > .ent:hover, .found a > .cat:hover, .found .ft:hover { background: var(--chip); }
   .card button.row:hover .term { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -456,9 +529,9 @@ button.wh { cursor: pointer; }
 /* Tablet: narrower side list, code range above the name. */
 @media (max-width: 1023px) {
   .cols { gap: 32px; }
-  .side, .who .side, .tnm .side { flex-basis: 220px; }
+  .who, .tnm, .classifier { --side-w: 220px; }
   .side [data-group] { flex-direction: column; gap: 2px; }
-  .blk.ss .cat.x { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); }
+  .joined { grid-template-columns: minmax(0, 1fr) minmax(0, 11em); }
   .side .rng, .side .gname { flex: none; }
   .side .gname:first-child { padding-left: 0; }
 }
@@ -473,13 +546,20 @@ button.wh { cursor: pointer; }
 
 /* Title above the search box; when stuck, the title is scrolled away and the box stays. */
 @media (max-width: 719px) {
-  .hero { top: -64px; }
-  .hero .in, .home .hero .in { flex-direction: column; align-items: stretch; gap: 16px; padding-block: 18px; }
-  .hero h1 { font-size: 38px; }
-  .search, .home .search { flex: none; height: 60px; border-radius: 30px; padding: 0 8px 0 20px; }
-  .search input { font-size: 18px; }
-  .side { --side-top: 116px; }
-  .hero.plain .in { flex-direction: row; padding-block: 14px 26px; }
+  :root { --band: 71px; }
+  .hero { top: -46px; }
+  .hero .in { flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; padding-block: 8px 14px; }
+  .search { flex: none; height: 56px; }
+  .side { --side-top: 104px; }
+  .gpanel { top: 104px; }
+  .gpanel .side { --side-top: 156px; }
+  /* TNM: the buttons to pT, pN, pM beside the title. */
+  .tnm .hero { top: -61px; }
+  .tnm .hero .in { display: grid; grid-template: 44px 56px / minmax(0, 1fr) auto; align-items: center; }
+  .tnm .search { grid-area: 2 / 1 / 3 / 3; }
+  .tnm .hero .jump { gap: 6px; }
+  .tnm .hero .jump button { min-width: 48px; padding: 0 10px; }
+  .hero.plain .in { flex-flow: row wrap; align-items: center; min-height: 72px; }
 }
 
 /* Phone: groups as a swipe strip above the codes. */
@@ -488,7 +568,8 @@ button.wh { cursor: pointer; }
   .tabs { margin: 0 -8px; gap: 0; }
   .tab { padding: 0 12px; font-size: 15px; }
   .cols { padding-block: 16px 40px; }
-  .side:not(.slots) { display: none; }
+  .classifier .gpanel, .gtoggle { display: none; }
+  .gpanel { position: static; }
   .chips {
     display: flex;
     gap: 8px;
@@ -557,20 +638,18 @@ button.wh { cursor: pointer; }
   /* Category above its definition; the number of a subsite ("1.", "a)") stays beside its text. */
   .blk { padding: 22px 0 32px; gap: 16px; }
   .blk-h { flex-basis: 100%; }
-  .blk-h .bl { font-size: 64px; }
+  .blk-h .bl { font-size: 60px; }
   .blk-h .bd { margin-top: 8px; }
   .tpart-h { font-size: 21px; padding: 14px 16px; }
-  .cat, .cat.x, .cat.x3 { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cat, .cat.x3 { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .cat.l1, .cat.x3.l1 { padding-left: calc(var(--lvl, 1) * 18px); }
   .cat.x3.l1 .lab { padding-left: 0; }
-  .blk.ss .cat, .blk.ss .cat.x { grid-template-columns: 32px minmax(0, 1fr); gap: 2px 8px; }
-  .blk.ss .cat .xcol { grid-column: 2; }
+  .blk.ss .cat { grid-template-columns: 32px minmax(0, 1fr); gap: 2px 8px; }
+  .joined { grid-template-columns: minmax(0, 1fr) 118px; gap: 8px; }
+  .joined-t { padding-left: 18px; font-size: 15px; }
+  .grid th { font-size: 11px; }
   /* The column header row is hidden; the stage says which column it is ("FIGO stage IA"). */
   .cat.hd { display: none; }
   .cat.x3 .xcol:not(:empty)::before { content: attr(data-h) " "; }
-  .tiles { gap: 14px; }
-  .tile, .tile[data-book] { flex: 1 1 100%; }
-  .tile h2 { padding: 22px 22px 14px; font-size: 28px; }
-  .tile .art { height: 240px; }
   .moreb { width: 100%; }
 }

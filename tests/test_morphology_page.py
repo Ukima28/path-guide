@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, TABLET, WIDTHS
+from tests.conftest import DESKTOP, PHONE, TABLET, WIDTHS, open_groups
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "site/data/morphology.json").read_text("utf-8")
@@ -41,6 +41,7 @@ def open_morphology(page: Page, width: int) -> None:
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/#morphology")
     expect(page.locator(".card").first).to_be_visible()
+    open_groups(page)
 
 
 def group(page: Page, name: str):
@@ -94,6 +95,27 @@ def test_neoplasms_nos_80000_3_opens_to_its_five_other_terms(page: Page, width: 
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     c.locator(".row").click()
     expect(c.locator(".terms")).to_be_hidden()
+
+
+@pytest.mark.parametrize("book", ["morphology", "topography"])
+@pytest.mark.parametrize("width", [TABLET, DESKTOP])
+def test_groups_are_folded_to_the_left_edge_until_opened(page: Page, width: int, book: str):
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(f"/#{book}")
+    expect(page.locator(".card").first).to_be_visible()
+    toggle = page.get_by_role("button", name="Groups")
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+    expect(page.locator(".side")).to_be_hidden()
+    folded, wide = toggle.bounding_box(), page.locator(".col").bounding_box()["width"]
+    assert folded["width"] == 44 and folded["x"] == page.locator(".brand").bounding_box()["x"]
+    toggle.click()
+    expect(page.locator(".side button").first).to_be_visible()
+    assert page.locator(".col").bounding_box()["width"] < wide
+    # as the user left it, on the other tab too
+    page.locator(".tab", has_text="Topography" if book == "morphology" else "Morphology").click()
+    expect(page.locator(".side button").first).to_be_visible()
+    page.get_by_role("button", name="Groups").click()
+    expect(page.locator(".side")).to_be_hidden()
 
 
 def test_side_list_has_the_files_level_2_headings_with_range_and_name(page: Page):

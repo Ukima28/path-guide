@@ -13,9 +13,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 
 ## Main scenario
 1. The user opens the site (GitHub Pages or locally).
-2. Types a code or a word in the search box of the home page (searches both ICD-O-4
-   classifiers), or picks a reference book (Morphology, Topography, WHO groups, TNM 9) or
-   a calculator in Tools, from the home tiles or the header tabs.
+2. Picks a reference book (Morphology, Topography, WHO groups, TNM 9) or Tools, from the
+   home tiles or the header tabs.
 3. Inside a classifier: types a code or a word in its search box, or browses the groups.
 4. Sees cards: **code + Preferred term**. Each card expands (accordion) to show all
    other terms of that code.
@@ -49,10 +48,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   terms get a light background (every term of the card that holds all the words). The
   typed words themselves are not coloured, in terms or codes (user decision).
 - Long result lists are shown in portions ("show more").
-- **Home page search** (user decision, 2026-12-24): one box over both classifiers, by the
-  same rules and with the same cards. While there is text in the box, the results replace
-  the tiles, under two headings, Morphology and Topography; a heading without results is
-  not shown. An empty box (Esc) brings the tiles back. WHO, TNM and Tools are not searched.
+- The home page has no search (user decision, 2026-12-25; replaces the home page search of
+  2026-12-24).
 
 ## Browse by groups
 - Morphology: the file's headings (level 2, e.g. `814-838 Adenomas and
@@ -60,13 +57,33 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - Topography: system groups (`C00-C14 LIP, ORAL CAVITY AND PHARYNX`) → three-character
   sites (`C00 LIP`) → codes.
 - Group headings show code range + name only.
+- The list of groups is folded to a narrow "Groups" button at the left edge and opens on a
+  click; folded by default, in both classifiers and (user decision, the same day) for the systems
+  of WHO groups and TNM 9 ("Systems" button); it stays as the user left it until the site
+  is reloaded (user decision, 2026-12-25). On phones the groups are the swipe strip.
 - Headings keep the file's levels; a heading with no codes of its own (e.g. level-3
   "Non-Hodgkin lymphomas", followed directly by "Mature B-cell lymphomas") is shown as
   in the file (user decision).
 
+## Search in WHO groups and TNM 9 (user decision, 2026-12-25)
+- The same search box as in the classifiers, in the title band; it stays visible while
+  scrolling. Results while typing, Ctrl+K, Esc, "show more" in portions; the same tolerance to
+  case, accents, apostrophes and dashes.
+- It searches all systems at once; results stand in place of the page, under their system and
+  section (WHO) or system and site (TNM). Text and codes are shown exactly as in the book.
+- Every typed word must occur in the line itself or in what it stands under (headings, section,
+  site, system), and at least one in the line itself: `oesophagus adenocarcinoma`, `breast pN3b`.
+  Sections and sites whose name matches come first.
+- WHO codes are matched as printed, from their first character, with or without the slash
+  (`8140`, `8140/3`, `81403`). They are not converted: `8140/3` does not find `81400/3`.
+- TNM: names of sites and their parts, category labels, definitions, notes and texts, codes of
+  the subsites (`C16.0`, `C160`). A site whose text has no ICD-O code on the page is not found by code.
+- A click on a result opens its place: the section or site is opened at the line, which gets the
+  light background. The "← Results" button in the search box returns to the results.
+
 ## WHO groups viewer
 - An interactive viewer of all approved WHO Blue Book entities (nosologies),
-  one system at a time. Not a search tool: browse only.
+  one system at a time, with a search over all systems (see "Search in WHO groups and TNM 9").
 - Home of the viewer: list of systems (Digestive, Eye and orbit, Skin, Haematolymphoid,
   Head and neck, Endocrine and neuroendocrine, Urinary and male genital, Paediatric,
   CNS, Thoracic, Female genital, Soft tissue and bone, Breast: as they come in the
@@ -104,7 +121,7 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
     the entity above it.
 
 ## TNM viewer
-- Browse only, like WHO: system (e.g. Head and Neck Tumours) → site (e.g. Oral Cavity
+- Browse, like WHO, with a search over all sites (see "Search in WHO groups and TNM 9"): system (e.g. Head and Neck Tumours) → site (e.g. Oral Cavity
   and Mucosal Lip) → site page. The systems in the sidebar work as an accordion (user decision,
   2026-12-02): a click opens a system's site list and closes the one open before, a second
   click closes it; the page shown changes only when a site is picked. The open system
@@ -114,7 +131,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   lymphomas (no TNM categories), Essential TNM, Paediatric tumours.
 - A site page shows, in this order and as written in the book:
   1. **Anatomical Sites and Subsites** (with their ICD-O-4 codes as printed and the
-     notes under this heading); omitted if the site has none.
+     notes under this heading); omitted if the site has none. Closed by default: only the
+     heading is shown, a click opens it (user decision, 2026-12-25).
   2. **pT – Primary Tumour**, **pN – Regional Lymph Nodes**, **pM – Distant
      Metastasis**: category label + definition, sub-categories nested (pN2 → pN2a…),
      multi-line definitions and "or" kept.
@@ -137,6 +155,10 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
     pM1a, pM1b… (page 8: "pM1 may be further specified in the same way as M1"), also
     where the book prints them without an indent (Ovary, Urinary Bladder, Adrenal Medulla).
     No pM0, no pMX.
+    If the site's cM1 says what counts as distant metastasis ("Distant metastasis (including
+    pelvic lymph node metastasis)": Vulva, Cervix Uteri, Endometrium, Uterine Sarcomas), that
+    text is shown as printed on a second line of pM1, with its FIGO stage where the book prints
+    one (user decision, 2026-12-25).
   - Notes the book prints after the clinical M list are kept too (user decision,
     2026-12-24): shown under pM as printed. Lung is the exception, because its notes
     explain marks in two lists: a–d are shown under pT, e–f under pM. Affected sites:
@@ -152,17 +174,32 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
     Hypopharynx") is shown for each of those parts.
 - **Errata** (user decision, 2026-12-24): the text is corrected by the official UICC errata
   for the 9th edition (latest used: 21 August 2026; copied to `sources/`). Only corrections
-  that touch text shown on the site are applied; the c → p renaming applies to them as to the
-  book. No mark on the page says that a text was corrected.
+  that touch text shown on the site are applied. Category labels are renamed c → p as in the
+  book, but a c label written inside a corrected sentence stays (GIST "could be considered cN0
+  instead of NX or pNX"; Lung "cTis (AIS)" next to "pTis (AIS)"): renaming it would change the
+  meaning. Words crossed out in the errata (Thyroid pT4a "capsule") are removed. No mark on the
+  page says that a text was corrected.
 - Extra columns the book prints in a category table (e.g. Brain: "Modified Chang
   stages") are kept as a column.
+- User decision, 2026-12-25 (after the check of all records against the book):
+  - Melanoma of Uvea: the sentence before the ciliary body and choroid list, and **Figure 1**
+    (tumour size categories 1–4 by thickness and diameter) as a table. Numbers and shading are
+    read from the figure in the PDF; a cell the book leaves without a number is only shaded.
+  - Urinary Bladder: the text about the suffixes (m) and (is) stands at the top of pT.
+  - Larynx: the brackets of the subsites list are shown over all the rows they join.
+  - Retinoblastoma: **Heritable Trait Classification (H)** with its text and note, after pM.
+  - A text of a clinical list that is not shown is named in the review list, like the notes.
 - Testis: the **S – Serum Tumour Markers** block of its pTNM section is shown after pM,
   as printed (user decision, 2026-12-02).
 - Breast: the **Post-treatment yp Classification** text of its pathological section is
   shown as printed at the end of the pN block (user decision, 2026-12-02).
 - The approved look of a site page is the "TNM 9" screen of the design artifact (see "Design").
 - Not shown: stage tables, prognostic factor grids, rules for classification,
-  clinical (c) categories as such, figures, the "changes" bars.
+  clinical (c) categories as such, figures (except Figure 1 of Melanoma of Uvea), the "changes" bars.
+- The buttons to pT, pN, pM stand in the title band, which stays visible while scrolling; the
+  name of the site is the heading above its text (user decision, 2026-12-25). On a site with parts, the buttons to the
+  parts are one line above the text (without the code in brackets, which the part's heading
+  has). They never wrap to a second line; a line that is too long scrolls sideways.
 - One text colour, as in the WHO viewer.
 
 ## Tools (user decision, 2026-12-02)
@@ -224,7 +261,10 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - TNM errata: a small table in the repo lists each correction (site, place, "currently" text,
   "correction" text, errata page). The build fails if the "currently" text is not found in the
   book exactly once at that place, or if the "correction" text is not in the errata PDF: so
-  no wording can come from anywhere but the two UICC documents.
+  no wording can come from anywhere but the two UICC documents. Every item of the errata PDF
+  must be in the table, as applied or not shown (with the reason); the review list names them all.
+  One exception: for Salivary Glands pT3 the errata quotes a "currently" text that the book PDF
+  does not have; the build checks the book's own wording and the quoted one, each in its document.
 - WHO source: `WHO group.docx` (copied to `sources/`). It has no Word styles: the
   hierarchy comes from the section headings, bold/italic and indentation (which differs
   per chapter). The build writes `site/data/who.json` and must place **every**
@@ -279,12 +319,17 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
   `site/fonts/`, not loaded from another site; their licences are checked and stored next to them.
 - **Shapes**: flat colour, large radii, pill buttons and tabs, thin lines between rows. No
   gradients, no shadows. An accordion has an arrow that turns when it is open.
-- **Home page**: header with tabs, the search box ("Code or term") and five tiles, one per
-  book. A tile has only the name and the drawing: no counts of codes, systems, sites or
+- **One header**: the header and the title band have the same height and place on every page
+  from 720px up, Tools included, so nothing jumps between pages (user decision, 2026-12-25).
+- **Home page**: header with tabs and five tiles, one per book, that together fill the window:
+  all five are visible without scrolling (user decision, 2026-12-25). A tile has only the name and the drawing: no counts of codes, systems, sites or
   calculators (user decision, 2026-12-24). Drawings are original flat SVG: glands
   (Morphology), stomach with C16 codes (Topography), a tree (WHO), depth of invasion pT1–pT4
   (TNM), a microscope field with a scale (Tools). They are decoration, not reference data.
-- **Calculator screen**: fields on the left, the result on the right in a dark panel (below
+- **Calculator screen**: one window without page scroll on a desktop (user decision,
+  2026-12-25): every tool fits 1478 × 647-703 (the user's window) with its fields filled in; in a
+  lower or narrower window only the area under the title scrolls. Controls there are 28-44px
+  high with a mouse, 44px on a touch screen. Fields on the left, the result on the right in a dark panel (below
   the fields on a phone): the main result large, then the wording and "Скопіювати".
 - Plain CSS in the repo, no React, no CSS framework. Day (light) theme only.
 - The user's earlier HTML prototype is the reference for behaviour (search feel, Ctrl+K,
@@ -292,14 +337,14 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - UI language: English (Tools: Ukrainian, see "Tools").
 - **Desktop, tablet and phone** (one responsive layout, no separate app):
   - desktop ≥1024px: content up to 1440px wide including side margins; header = title left, tabs right;
-    WHO system list as a sticky sidebar;
+    WHO and TNM system lists as a sticky sidebar, folded by default;
   - tablet 600–1023px: same structure, narrower sidebar (≈220px), tabs may wrap
     under the title;
   - phone <600px: compact header, the tabs wrap under the title, all five visible;
     code above the term in cards; WHO systems as a horizontal swipe strip above the
     section; "expand / collapse all" buttons full width.
   - All sizes: search bar stays visible while scrolling (sticky); touch targets
-    ≥44px; no sideways page scroll at 360px; hover effects only on devices with a
+    ≥44px (calculators with a mouse: see "Calculator screen"); no sideways page scroll at 360px; hover effects only on devices with a
     mouse; input text ≥16px (no auto-zoom on iPhone);
     text contrast at least 4.5:1; no motion when the system asks for reduced motion.
 
@@ -309,8 +354,8 @@ categories viewer. A fifth tab, **TOOLS**, holds the pathologist's calculators (
 - Copy buttons (except the Tools result wording), dark theme switch, notes/excludes/see
   also, behaviour badges, obs marks.
 - TNM: stage tables and calculator, prognostic grids, TNM 8, lymphoma staging,
-  Essential TNM, paediatric staging, search inside TNM.
-- MCP server. Search inside the WHO viewer; links between WHO and ICD-O;
+  Essential TNM, paediatric staging.
+- MCP server. Links between WHO and ICD-O;
   comparison between WHO book editions.
 
 ## Stack and architecture

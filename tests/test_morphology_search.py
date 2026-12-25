@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.conftest import DESKTOP, PHONE, WIDTHS
+from tests.conftest import DESKTOP, PHONE, WIDTHS, open_groups
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "site/data/morphology.json").read_text("utf-8")
@@ -342,6 +342,7 @@ def test_results_stand_under_their_groups_and_the_groups_are_tinted(page: Page):
 def test_picking_a_group_clears_the_search(page: Page, width: int):
     box = search(page, "malignancy", width)
     groups = ".chips button" if width == PHONE else ".side button"
+    open_groups(page)
     page.locator(groups, has_text=re.compile(r"(^|\d)Gliomas$")).click()
     expect(box).to_have_value("")
     expect(page.locator(".browse h2.gh")).to_have_text("938-948 Gliomas")

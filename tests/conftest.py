@@ -28,3 +28,10 @@ def base_url():
     yield f"http://127.0.0.1:{server.server_port}/"
     server.shutdown()
     server.server_close()
+
+
+def open_groups(page) -> None:
+    """Unfold the side list of a classifier (folded to the left edge by default)."""
+    toggle = page.locator(".gtoggle")
+    if toggle.is_visible() and toggle.get_attribute("aria-expanded") == "false":
+        toggle.click()

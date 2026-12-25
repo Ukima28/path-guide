@@ -1,5 +1,5 @@
-"""Page shell (steps 21a-21c): header tabs, home page with five tiles and the search over both ICD-O-4
-classifiers, fonts, one colour per reference book, responsive layout."""
+"""Page shell (steps 21a-21d): header tabs, home page with five tiles
+on one screen, fonts, one colour per reference book, responsive layout."""
 
 import re
 
@@ -26,28 +26,13 @@ def open_page(page: Page, width: int, route: str = "") -> None:
     page.evaluate("document.fonts.ready")
 
 
-def search_home(page: Page, query: str):
-    box = page.locator(".home input[type=search]")
-    box.fill(query)
-    expect(page.locator(".home .meta")).to_contain_text("found")
-    return box
-
-
-def codes(page: Page, scope: str) -> list[str]:
-    """Codes of all results in a block, after pressing "Show more" until everything is shown."""
-    more = page.locator(f"{scope} .moreb")
-    while more.count():
-        more.click()
-    return page.eval_on_selector_all(f"{scope} .code", "els => els.map(e => e.textContent)")
-
-
 # --- home: tiles ---
 
 
 def test_home_has_five_tiles_with_a_name_and_a_drawing_only(page: Page):
     open_page(page, DESKTOP)
     expect(page).to_have_title("Path Guide")
-    expect(page.get_by_role("heading", level=1)).to_have_text("Code or term")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Path Guide")
     expect(page.locator(".tile h2")).to_have_text(BOOKS)
     expect(page.locator(".tile .art svg")).to_have_count(5)
     # No counts of codes, systems or calculators: the only text besides the drawing is the name.
@@ -72,106 +57,35 @@ def test_tile_opens_its_book_in_its_colour(page: Page, name: str, route: str):
     expect(page.locator('.tab[aria-current="page"]')).to_have_text(name)
 
 
-# --- home: search over both classifiers ---
+@pytest.mark.parametrize(
+    "size",
+    [(1478, 703), (1280, 720), (1440, 900), (1024, 768), (820, 1180), (390, 844), (360, 740)],
+)
+def test_all_five_tiles_fit_one_screen_without_scrolling(page: Page, size: tuple[int, int]):
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.goto("/")
+    expect(page.locator(".tile")).to_have_count(5)
+    for tile in page.locator(".tile").all():
+        expect(tile).to_be_in_viewport(ratio=1)
+        assert tile.locator(".art").bounding_box()["height"] >= 60, "room for the drawing"
+    assert page.evaluate("document.documentElement.scrollHeight - innerHeight") <= 0
 
 
-def test_morphology_code_on_home(page: Page):
+def test_home_has_no_search(page: Page):
     open_page(page, DESKTOP)
-    search_home(page, "8140/3")
-    expect(page.locator(".tiles")).to_be_hidden()
-    expect(page.locator(".book-h")).to_have_text(["Morphology"])  # no empty Topography heading
-    found = codes(page, ".results")
-    assert "81400/3" in found and "8140A/3" in found
-    assert all(c.startswith("8140") and c.endswith("/3") for c in found)
-
-
-def test_topography_code_on_home(page: Page):
-    open_page(page, DESKTOP)
-    search_home(page, "C18.0")
-    expect(page.locator(".book-h")).to_have_text(["Topography"])
-    assert codes(page, ".results") == ["C18.0"]
-    expect(page.locator(".results .term")).to_have_text("Caecum")
-
-
-@pytest.mark.parametrize("query", ["mucinous", "gland"])
-def test_home_finds_the_same_codes_as_the_classifier_pages(page: Page, query: str):
-    open_page(page, DESKTOP)
-    search_home(page, query)
-    home = {b: codes(page, f'.results[data-book="{b}"]') for b in ("morphology", "topography")}
-    for book, found in home.items():
-        page.goto(f"/#{book}")
-        page.locator(".classifier input[type=search]").fill(query)
-        expect(page.locator(".classifier .meta")).to_have_text(f"{len(found)} found")
-        assert codes(page, ".classifier .results") == found
-    assert home["morphology"]
-
-
-def test_words_found_in_both_books_stand_under_two_headings(page: Page):
-    open_page(page, DESKTOP)
-    search_home(page, "gland")
-    expect(page.locator(".book-h")).to_have_text(["Morphology", "Topography"])
-    expect(page.locator('.results[data-book="morphology"] .card')).to_have_count(10)
-    page.locator('.results[data-book="topography"] .moreb').click()
-    expect(page.locator('.results[data-book="morphology"] .card')).to_have_count(10)
-    assert page.locator('.results[data-book="topography"] .card').count() > 10
-
-
-def test_home_cards_open_and_mark_the_matched_term(page: Page):
-    open_page(page, DESKTOP)
-    search_home(page, "malignancy")
-    card = page.locator(".card", has=page.locator(".code", has_text="80000/3"))
-    expect(card.locator(".row")).to_have_attribute("aria-expanded", "true")
-    expect(card.locator("li.hit")).to_have_text("Malignancy")
-    expect(card.locator("li.hit > .t")).to_have_css("background-color", "rgb(255, 227, 235)")
-    card.locator(".row").click()
-    expect(card.locator(".terms")).to_be_hidden()
-
-
-def test_ctrl_k_focuses_and_esc_brings_the_tiles_back(page: Page):
-    open_page(page, DESKTOP)
+    expect(page.locator(".tile")).to_have_count(5)
+    expect(page.locator("input")).to_have_count(0)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
     page.keyboard.press("Control+k")
-    box = page.locator(".home input[type=search]")
-    expect(box).to_be_focused()
-    page.keyboard.type("caecum")
-    expect(page.locator(".results .card").first).to_be_visible()
-    page.keyboard.press("Escape")
-    expect(box).to_have_value("")
-    expect(page.locator(".tiles")).to_be_visible()
-    expect(page.locator(".home .card")).to_have_count(0)
-
-
-def test_nothing_found_on_home(page: Page):
-    open_page(page, DESKTOP)
-    search_home(page, "zzzz qqq")
-    expect(page.locator(".home .browse")).to_have_text("Nothing found for “zzzz qqq”.")
-
-
-def test_home_says_when_the_data_does_not_load(page: Page):
-    page.route("**/data/topography.json", lambda route: route.fulfill(status=404, body="no"))
-    open_page(page, DESKTOP)
-    page.locator(".home input[type=search]").fill("caecum")
-    expect(page.locator(".home .browse")).to_contain_text("Could not load the data")
+    page.wait_for_timeout(100)
+    assert errors == []
 
 
 def test_path_guide_in_the_header_returns_to_the_tiles(page: Page):
     open_page(page, DESKTOP, "#morphology")
     page.locator(".brand").click()
-    expect(page.locator(".tiles")).to_be_visible()
-    search_home(page, "caecum")
-    page.locator(".brand").click()  # also from the results of the home page itself
-    expect(page.locator(".tiles")).to_be_visible()
-    expect(page.locator(".home input")).to_have_value("")
-
-
-@pytest.mark.parametrize("width", WIDTHS)
-def test_home_search_box_stays_visible(page: Page, width: int):
-    open_page(page, width)
-    box = search_home(page, "carcinoma")
-    assert box.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 16
-    page.mouse.wheel(0, 3000)
-    page.wait_for_timeout(200)
-    expect(box).to_be_in_viewport(ratio=1)
-    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    expect(page.locator(".tile")).to_have_count(5)
 
 
 # --- header ---
@@ -211,6 +125,19 @@ def test_phone_tabs_wrap_below_the_title_all_five_visible(page: Page, width: int
         box = tab.bounding_box()
         assert box["y"] >= title["y"] + title["height"]
         assert box["x"] >= 0 and box["x"] + box["width"] <= width
+
+
+@pytest.mark.parametrize("width", [TABLET, DESKTOP])
+def test_header_and_title_band_do_not_move_between_pages(page: Page, width: int):
+    seen = {}
+    for route in [*REF_ROUTES, "#tools/her2", "#tools/gleason", "#tools/counter"]:
+        open_page(page, width, route)
+        expect(page.locator(".hero h1")).to_be_visible()
+        seen[route] = page.evaluate(
+            "[...document.querySelectorAll('.top, .hero, .brand, .tab')].map(e => {"
+            "const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })"
+        )
+    assert all(v == seen["#morphology"] for v in seen.values()), seen
 
 
 # --- every page ---

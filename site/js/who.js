@@ -1,7 +1,7 @@
-// Path Guide: WHO groups viewer (browse only). Systems (side list; swipe strip on phones) ->
+// Path Guide: WHO groups viewer. Systems (list at the left edge; swipe strip on phones) ->
 // sections of the selected system (closed until opened; a system with one section opens it at
 // once) -> collapsible tree: headings toggle, entities show code + name, subtypes nested.
-// Text, codes and italic parts of names exactly as in site/data/who.json. URL: #who/<system>.
+// Search over all systems: viewer.js. Text, codes and italic parts of names exactly as in site/data/who.json. URL: #who/<system>.
 "use strict";
 
 (() => {
@@ -9,6 +9,9 @@
   let loading = null;
   const openSections = new Set(); // "system/section index", kept while the page is open
   const closedNodes = new Set(); // heading keys "system/section/path" collapsed by the user
+  const entries = []; // every section and line, for the search
+  let jumpTo = null; // found entry to show next
+  let hit = null; // line marked on the page (its node)
   let els = null;
 
   const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -21,6 +24,7 @@
       })
       .then((json) => {
         data = json;
+        data.systems.forEach((x, s) => x.sections.forEach((sec, si) => indexSection(x, s, sec, si)));
       })
       .catch((err) => {
         loading = null;
@@ -28,6 +32,39 @@
       });
     return loading;
   }
+
+  const href = (system) => `#who/${slug(system.name)}`;
+
+  function indexSection(system, s, sec, si) {
+    const under = norm(`${system.name} ${sec.title}`);
+    const unit = { system: system.name, name: sec.title, href: href(system), key: `${s}/${si}`, under };
+    entries.push({ unit, name: true, own: norm(sec.title), ctx: norm(system.name) });
+    const walk = (nodes, ctx, keys) =>
+      nodes.forEach((node, i) => {
+        const key = keys.length ? `${keys.at(-1)}.${i}` : `${unit.key}/${i}`;
+        const code = (node.code || "").toLowerCase();
+        const own = norm(`${code} ${node.text}`);
+        entries.push({ unit, node, keys, own, ctx, forms: code ? [code, code.replace("/", "")] : [] });
+        walk(node.items || [], `${ctx} ${norm(node.text)}`, [...keys, key]);
+      });
+    walk(sec.items, under, []);
+  }
+
+  const finder = createFinder({
+    entries: () => entries,
+    isCode: CLASSIFIERS.morphology.isCode,
+    rowsHtml: (rows, link) =>
+      rows
+        .map((e) => link(e, e.node.heading ? `<span class="wh">${esc(e.node.text)}</span>` : entHtml(e.node)))
+        .join(""),
+    open(entry) {
+      jumpTo = entry;
+      openSections.add(entry.unit.key);
+      for (const k of entry.keys || []) closedNodes.delete(k);
+      goTo(entry.unit.href, show);
+    },
+    show: () => show(),
+  });
 
   function currentSystem() {
     const part = decodeURIComponent(location.hash.slice(1)).split("/")[1] || "";
@@ -46,7 +83,12 @@
     return out + esc(t.slice(pos));
   }
 
+  const entHtml = (node, mark = "") =>
+    `<div class="ent${mark}"><span class="code">${esc(node.code || "")}</span>` +
+    `<span class="name">${nameHtml(node)}</span></div>`;
+
   function nodeHtml(node, key) {
+    const mark = node === hit ? " hit" : "";
     const kids = node.items || [];
     const sub = kids.length
       ? `<ul class="wkids"${closedNodes.has(key) && node.heading ? " hidden" : ""}>${kids
@@ -56,18 +98,15 @@
     if (node.heading) {
       if (!kids.length) {
         // A heading with nothing of its own, shown as in the source.
-        return `<li><div class="wh empty"><span>${esc(node.text)}</span></div></li>`;
+        return `<li><div class="wh empty${mark}"><span>${esc(node.text)}</span></div></li>`;
       }
       const open = !closedNodes.has(key);
       return (
-        `<li><button class="wh" type="button" data-node="${key}" aria-expanded="${open}">` +
+        `<li><button class="wh${mark}" type="button" data-node="${key}" aria-expanded="${open}">` +
         `<span>${esc(node.text)}</span>${CHEVRON}</button>${sub}</li>`
       );
     }
-    return (
-      `<li><div class="ent"><span class="code">${esc(node.code || "")}</span>` +
-      `<span class="name">${nameHtml(node)}</span></div>${sub}</li>`
-    );
+    return `<li>${entHtml(node, mark)}${sub}</li>`;
   }
 
   function sectionHtml(si, sec, s) {
@@ -75,8 +114,8 @@
     const open = openSections.has(key);
     return (
       `<section class="wsec" data-sec="${key}">` +
-      `<h2 class="wst"><button class="wsb" type="button" aria-expanded="${open}">` +
-      `<span>${esc(sec.title)}</span>${CHEVRON}</button></h2>` +
+      `<h3 class="wst"><button class="wsb" type="button" aria-expanded="${open}">` +
+      `<span>${esc(sec.title)}</span>${CHEVRON}</button></h3>` +
       (open
         ? `<div class="acts"><button type="button" data-all="1">Expand all</button>` +
           `<button type="button" data-all="0">Collapse all</button></div>` +
@@ -89,19 +128,31 @@
   function show() {
     const s = currentSystem();
     const system = data.systems[s];
+    const to = jumpTo;
+    jumpTo = null;
+    hit = to?.node ?? null;
     if (system.sections.length === 1) openSections.add(`${s}/0`);
     els.slots.innerHTML = data.systems
       .map(
         (x, i) =>
-          `<a class="slot" href="#who/${slug(x.name)}"${i === s ? ' aria-current="page"' : ""}>` +
+          `<a class="slot" href="${href(x)}"${i === s ? ' aria-current="page"' : ""}>` +
           `${esc(x.name)}</a>`,
       )
       .join("");
     els.title.textContent = system.name;
     els.secs.innerHTML = system.sections.map((sec, si) => sectionHtml(si, sec, s)).join("");
     fitSide();
-    keepVisible(els.slots, els.slots.querySelector("[aria-current]"));
+    finder.ready();
+    showCurrent();
+    if (to) {
+      window.scrollTo(0, 0);
+      showHit(
+        hit ? els.secs.querySelector(".hit") : els.secs.querySelector(`[data-sec="${to.unit.key}"] .wsb`),
+      );
+    }
   }
+
+  const showCurrent = () => keepVisible(els.slots, els.slots.querySelector("[aria-current]"));
 
   // Keys of every heading with children in a section (as used in nodeHtml).
   function headingKeys(items, secKey) {
@@ -154,20 +205,20 @@
     }
   }
 
-  VIEWS.who = (view) => {
-    view.innerHTML =
-      `<section class="who" aria-labelledby="who-title">` +
-      `<div class="hero plain"><div class="in"><h1 id="who-title">&nbsp;</h1></div></div>` +
-      `<div class="in cols"><nav class="side slots" aria-label="Systems"></nav>` +
-      `<div class="col wsecs"></div></div></section>`;
+  VIEWS.who = (view, ref) => {
+    view.innerHTML = viewerHtml(
+      ref, "who", "Search WHO groups by code or name", "8140/3 or adenocarcinoma", "Systems",
+      `<h2 class="ptitle"></h2><div class="wsecs"></div>`,
+    );
     els = {
-      title: view.querySelector("h1"),
+      title: view.querySelector(".ptitle"),
       slots: view.querySelector(".slots"),
       secs: view.querySelector(".wsecs"),
     };
     els.secs.addEventListener("click", onClick);
+    finder.wire(view);
+    wirePanel(view, showCurrent);
     load().then(show, (err) => {
-      els.title.textContent = "WHO groups";
       els.secs.innerHTML = errorHtml(err);
     });
   };
